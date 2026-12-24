@@ -1,113 +1,99 @@
-import React, { Fragment } from "react";
-import "./Cart.css";
-import CartItemCard from "./CartItemCard";
+import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { addItemsToCart, removeItemsFromCart } from "../../actions/cartAction";
-import { Typography, Button } from "@mui/material";
-import RemoveShoppingCartIcon from "@mui/icons-material/RemoveShoppingCart";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { addItemsToCart, removeItemsFromCart } from "../../actions/cartAction";
+import { rupees } from "../../utils/catalog";
+import MetaData from "../layout/MetaData";
+import "../layout/BigNotice.css";
+import "./Cart.css";
 
 const Cart = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
   const { cartItems } = useSelector((state) => state.cart);
+  const total = cartItems.reduce((sum, item) => sum + item.quantity * item.price, 0);
 
-  const increaseQuantity = (id, quantity, stock) => {
-    const newQty = quantity + 1;
-    if (stock <= quantity) return;
-    dispatch(addItemsToCart(id, newQty));
+  const change = async (item, quantity) => {
+    try {
+      await dispatch(addItemsToCart(item.product, quantity));
+    } catch {
+      toast.error("That didn't reach the shop. Please try again.");
+    }
   };
 
-  const decreaseQuantity = (id, quantity) => {
-    const newQty = quantity - 1;
-    if (1 >= quantity) return;
-    dispatch(addItemsToCart(id, newQty));
-  };
-
-  const deleteCartItems = (id) => {
-    dispatch(removeItemsFromCart(id));
-  };
-
-  const checkoutHandler = () => {
-   navigate("/login?redirect=/shipping");
-  };
+  if (cartItems.length === 0) {
+    return (
+      <div className="bigNotice">
+        <MetaData title="Your cart | QuickCart" />
+        <span aria-hidden="true">Zero</span>
+        <h1>Your cart is empty.</h1>
+        <p>Add something you like and it will wait for you here.</p>
+        <Link to="/products" className="btn">
+          Go to the shop
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <Fragment>
-      {cartItems.length === 0 ? (
-        <div className="emptyCart">
-          <RemoveShoppingCartIcon
-            style={{ fontSize: "4rem", padding: "1rem" }}
-          />
-          <Typography>No Product in Your Cart</Typography>
-          <Link to="/products">View Products</Link>
-        </div>
-      ) : (
-        <Fragment>
-          <div className="cartPage">
-            <div className="cartHeader">
-              <p>Product</p>
-              <p>Quantity</p>
-              <p>Subtotal</p>
-            </div>
+    <div className="wrap cartPage">
+      <MetaData title="Your cart | QuickCart" />
+      <h1 className="shopTitle">Your cart</h1>
 
-            {cartItems &&
-              cartItems.map((item) => (
-                <div className="cartContainer" key={item.product}>
-                  <CartItemCard item={item} deleteCartItems={deleteCartItems} />
-                  <div className="cartInput">
-                    <Button
-                      variant="outlined"
-                      onClick={() =>
-                        decreaseQuantity(item.product, item.quantity)
-                      }
-                    >
-                      -
-                    </Button>
-                    <input type="number" value={item.quantity} readOnly />
-                    <Button
-                      variant="outlined"
-                      onClick={() =>
-                        increaseQuantity(
-                          item.product,
-                          item.quantity,
-                          item.stock,
-                        )
-                      }
-                    >
-                      +
-                    </Button>
-                  </div>
-                  <p className="cartSubtotal">{`₹${item.price * item.quantity}`}</p>
-                </div>
-              ))}
-
-            <div className="cartGrossProfit">
-              <div></div>
-              <div className="cartGrossProfitBox">
-                <p>Gross Total</p>
-                <p>
-                  {`₹${cartItems.reduce(
-                    (acc, item) => acc + item.quantity * item.price,
-                    0,
-                  )}`}
-                </p>
+      <div className="cartBody">
+        <ul className="cartList">
+          {cartItems.map((item) => (
+            <li key={item.product}>
+              <Link to={`/product/${item.product}`} className="cartPicture" tabIndex={-1} aria-hidden="true">
+                <img src={item.image} alt="" width="120" height="120" />
+              </Link>
+              <div className="cartName">
+                <Link to={`/product/${item.product}`}>{item.name}</Link>
+                <p>{rupees(item.price)} each</p>
+                <button type="button" onClick={() => dispatch(removeItemsFromCart(item.product))}>
+                  Remove<span className="srOnly"> {item.name}</span>
+                </button>
               </div>
-              <div></div>
-              <div className="checkOutBtn">
-                <Button
-                  onClick={checkoutHandler}
-                  fullWidth
-                  sx={{ mt: 2, py: 1.2 }}
+              <div className="stepper">
+                <button
+                  type="button"
+                  aria-label={`One fewer ${item.name}`}
+                  disabled={item.quantity <= 1}
+                  onClick={() => change(item, item.quantity - 1)}
                 >
-                  Check Out
-                </Button>
+                  −
+                </button>
+                <output aria-label="Quantity">{item.quantity}</output>
+                <button
+                  type="button"
+                  aria-label={`One more ${item.name}`}
+                  disabled={item.quantity >= item.stock}
+                  onClick={() => change(item, item.quantity + 1)}
+                >
+                  +
+                </button>
               </div>
-            </div>
-          </div>
-        </Fragment>
-      )}
-    </Fragment>
+              <strong>{rupees(item.price * item.quantity)}</strong>
+            </li>
+          ))}
+        </ul>
+
+        <aside className="cartTotal panel">
+          <p>
+            Total <strong>{rupees(total)}</strong>
+          </p>
+          <p className="cartNote">
+            {total > 1000
+              ? "Shipping is free. 18% GST is added at checkout."
+              : `Shipping is ${rupees(200)}, or free over ${rupees(1000)}. 18% GST is added at checkout.`}
+          </p>
+          <button type="button" className="btn" onClick={() => navigate("/login?redirect=/shipping")}>
+            Check out
+          </button>
+        </aside>
+      </div>
+    </div>
   );
 };
 

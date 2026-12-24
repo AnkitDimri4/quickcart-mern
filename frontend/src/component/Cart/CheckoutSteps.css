@@ -1,34 +1,22 @@
-.MuiStepConnector-line {
-  height: 3px;
-  border: none;
-  background-color: #e0e0e0;
-  border-radius: 5px;
-  transition: background-color 0.3s ease;
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 36px 0 0;
+  list-style: none;
+  color: var(--soft);
 }
 
-.MuiStepConnector-root.Mui-active .MuiStepConnector-line,
-.MuiStepConnector-root.Mui-completed .MuiStepConnector-line {
-  background-color: #ff5722;
+.steps li {
+  padding-top: 12px;
+  border-top: 3px solid var(--line);
 }
 
-.MuiStepIcon-root {
-  transition: transform 0.3s ease, color 0.3s ease;
+.steps .done {
+  border-color: var(--signal);
 }
 
-.MuiStepIcon-root.Mui-active {
-  transform: scale(1.2);
-}
-
-.MuiStepIcon-root.Mui-completed {
-  transform: scale(1.1);
-}
-
-@media (max-width: 690px) {
-  .MuiStepper-root {
-    margin-top: 60px !important;
-  }
-
-  .MuiStepLabel-label {
-    font-size: 12px !important;
-  }
+.steps [aria-current] {
+  color: var(--text);
+  font-weight: 600;
 }

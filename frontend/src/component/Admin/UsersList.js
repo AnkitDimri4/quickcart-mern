@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid"; 
-import "./productList.css";
+import "./admin.css";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom"; 
 import { Button } from "@mui/material"; 
@@ -47,14 +47,14 @@ const UsersList = () => {
   }, [dispatch, error, deleteError, isDeleted, message, navigate]);
 
   const columns = [
-    { field: "id", headerName: "User ID", minWidth: 180,  flex: 0.8, headerClassName: "superHeader"},
-    { field: "email", headerName: "Email", minWidth: 200, flex: 1, headerClassName: "superHeader"},
-    { field: "name", headerName: "Name", minWidth: 150, flex: 0.5, headerClassName: "superHeader" },
+    { field: "id", headerName: "User ID", minWidth: 110,  flex: 0.8, headerClassName: "superHeader"},
+    { field: "email", headerName: "Email", minWidth: 150, flex: 1, headerClassName: "superHeader"},
+    { field: "name", headerName: "Name", minWidth: 110, flex: 0.5, headerClassName: "superHeader" },
     {
       field: "role",
       headerName: "Role",
       headerClassName: "superHeader",
-      minWidth: 150,
+      minWidth: 110,
       flex: 0.3,
       cellClassName: (params) =>
         params.value === "admin" ? "greenColor" : "redColor",
@@ -63,7 +63,7 @@ const UsersList = () => {
       field: "actions",
       headerName: "Actions",
       headerClassName: "superHeader",
-      minWidth: 150,
+      minWidth: 110,
       flex: 0.3,
       sortable: false,
       renderCell: (params) => (
@@ -90,18 +90,19 @@ const UsersList = () => {
 
   return (
     <Fragment>
-      <MetaData title="ALL USERS - Admin" />
+      <MetaData title="People - Admin" />
 
       <div className="dashboard">
         <SideBar />
         <div className="productListContainer">
-          <h1 id="productListHeading">ALL USERS</h1>
+          <h1 id="productListHeading">People</h1>
 
           <DataGrid
             rows={rows}
             columns={columns}
-            pageSize={10}
-            disableSelectionOnClick
+            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+            pageSizeOptions={[10, 25]}
+            disableRowSelectionOnClick
             autoHeight
           />
         </div>

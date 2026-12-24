@@ -1,74 +1,81 @@
-import React, { Fragment, useEffect } from "react";
-import { CgMouse } from "react-icons/cg";
+import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { clearErrors, getProduct } from "../../actions/productAction";
-import ProductCard from "./ProductCard.js";
-import MetaData from "../layout/MetaData";
-import Loader from "../layout/Loader/Loader";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { Link } from "react-router-dom";
+import { getProduct } from "../../actions/productAction";
+import { CATEGORIES } from "../../utils/catalog";
+import MetaData from "../layout/MetaData";
+import ProductPicture from "../Product/ProductPicture";
+import ProductCard from "./ProductCard";
+import ProductGhosts from "./ProductGhosts";
+import ShopError from "./ShopError";
+import Stage from "./Stage";
 import "./Home.css";
 
 const Home = () => {
   const dispatch = useDispatch();
-  const { loading, error, products } = useSelector((state) => state.products);
-  const { isAuthenticated } = useSelector((state) => state.user);
-  useEffect(() => {
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
+  const { loading, error, products = [], filteredProductsCount } = useSelector((state) => state.products);
 
-    dispatch(getProduct("", 1, [0, 1000000], "", 0));
-  }, [dispatch, error]);
+  useEffect(() => {
+    dispatch(getProduct());
+  }, [dispatch]);
+
+  const withPicture = products.filter((product) => product.images?.length);
+  const featured = withPicture.filter((product) => product.featured);
+  const onStage = (featured.length > 1 ? featured : withPicture).slice(0, 5);
 
   return (
-    <Fragment>
-      {loading ? (
-        <Loader />
+    <>
+      <MetaData title="QuickCart" />
+
+      {!loading && onStage.length > 0 ? (
+        <Stage products={onStage} />
       ) : (
-        <Fragment>
-          <MetaData title="QuickCart" />
-
-          {/* Banner */}
-          <div className="banner">
-            {!isAuthenticated && (
-              <div className="loginButtonWrapper">
-                <Link to="/login">
-                  <button className="loginButton">Login</button>
-                </Link>
-              </div>
-            )}
-
-            <p>Welcome to QuickCart</p>
-            <h1>FIND AMAZING PRODUCTS BELOW</h1>
-
-            <a href="#container">
-              <button>
-                Scroll <CgMouse />
-              </button>
-            </a>
+        <section className="heroPlain">
+          <div className="wrap heroText">
+            <h1>Good things, fast.</h1>
+            <p>Laptops, phones, cameras, shoes and clothes in one small shop.</p>
           </div>
-
-          {/* Featured Products */}
-          <h2 className="homeHeading">Featured Products</h2>
-
-          <div className="container" id="container">
-            {products && products.length > 0 ? (
-              products.map((product) => (
-                <ProductCard key={product._id} product={product} />
-              ))
-            ) : (
-              <p>No products found.</p>
-            )}
-          </div>
-        </Fragment>
+        </section>
       )}
-    </Fragment>
+
+      <section className="wrap homeSection">
+        <h2 className="pageTitle">Shop by kind</h2>
+        <div className="kinds">
+          {CATEGORIES.map(({ value, label }) => {
+            const example = withPicture.find((product) => product.category === value);
+            return (
+              <Link key={value} to={`/products?category=${value}`} className="kind">
+                {example && <ProductPicture product={example} />}
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="wrap homeSection">
+        <div className="homeHead">
+          <h2 className="pageTitle">On the shelves</h2>
+          {filteredProductsCount > 5 && <Link to="/products">See all {filteredProductsCount}</Link>}
+        </div>
+        {error ? (
+          <ShopError onRetry={() => dispatch(getProduct())} />
+        ) : loading ? (
+          <ProductGhosts count={4} />
+        ) : products.length > 0 ? (
+          <div className="products">
+            {products.slice(0, 5).map((product, i) => (
+              <ProductCard key={product._id} product={product} big={i === 0} />
+            ))}
+          </div>
+        ) : (
+          <div className="notice">
+            <p>The shelves are empty right now. Please look again later.</p>
+          </div>
+        )}
+      </section>
+    </>
   );
 };
 
 export default Home;
-
-

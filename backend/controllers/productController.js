@@ -4,6 +4,18 @@ const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
 const cloudinary = require("cloudinary");
 
+// The admin form sends one highlight per line, and one spec per line as "Label: value"
+const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
+const readLists = (body) => {
+  if (typeof body.highlights === "string") body.highlights = lines(body.highlights);
+  if (typeof body.specs === "string") {
+    body.specs = lines(body.specs).map((line) => {
+      const [label, ...value] = line.split(":");
+      return { label: label.trim(), value: value.join(":").trim() };
+    });
+  }
+};
+
 // Create Product -- Admin
 exports.createProduct = catchAsyncErrors(async (req, res, next) => {
   let images = [];
@@ -11,7 +23,7 @@ exports.createProduct = catchAsyncErrors(async (req, res, next) => {
   if (typeof req.body.images === "string") {
     images.push(req.body.images);
   } else {
-    images = req.body.images;
+    images = req.body.images || [];
   }
 
   const imagesLinks = [];
@@ -27,6 +39,7 @@ exports.createProduct = catchAsyncErrors(async (req, res, next) => {
     });
   }
 
+  readLists(req.body);
   req.body.images = imagesLinks;
   req.body.user = req.user.id;
 
@@ -38,57 +51,7 @@ exports.createProduct = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-// Get All Product
-// exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
-//   const resultPerPage = 8;
-//   const productsCount = await Product.countDocuments();
-
-//   const apiFeature = new ApiFeatures(Product.find(), req.query)
-//     .search()
-//     .filter();
-
-//   let products = await apiFeature.query;
-
-//   let filteredProductsCount = products.length;
-
-//   apiFeature.pagination(resultPerPage);
-
-//   products = await apiFeature.query;
-
-//   res.status(200).json({
-//     success: true,
-//     products,
-//     productsCount,
-//     resultPerPage,
-//     filteredProductsCount,
-//   });
-// });
-
-// exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
-//   const resultPerPage = 8;
-
-//   const productsCount = await Product.countDocuments();
-
-//   const apiFeature = new ApiFeatures(Product.find(), req.query)
-//     .search()
-//     .filter();
-
-//   const filteredProductsCount = await Product.countDocuments(
-//     apiFeature.query.getQuery()
-//   );
-
-//   apiFeature.pagination(resultPerPage);
-
-//   const products = await apiFeature.query;
-
-//   res.status(200).json({
-//     success: true,
-//     products,
-//     productsCount,
-//     resultPerPage,
-//     filteredProductsCount,
-//   });
-// });
+// Get All Products
 exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
   const resultPerPage = 8;
   const productsCount = await Product.countDocuments();
@@ -97,12 +60,12 @@ exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
     .search()
     .filter();
 
-  const filteredProducts = await apiFeature.query.clone();
-  const filteredProductsCount = filteredProducts.length;
+  const filteredProductsCount = await Product.countDocuments(apiFeature.query.getFilter());
 
-  apiFeature.pagination(resultPerPage);
+  apiFeature.sort().pagination(resultPerPage);
 
-  const products = await apiFeature.query.clone();
+  // The list doesn't show reviews, so they aren't sent
+  const products = await apiFeature.query.select("-reviews");
 
   res.status(200).json({
     success: true,
@@ -177,6 +140,7 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
     req.body.images = imagesLinks;
   }
 
+  readLists(req.body);
   product = await Product.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
     runValidators: true,
@@ -203,7 +167,7 @@ exports.deleteProduct = catchAsyncErrors(async (req, res, next) => {
     await cloudinary.v2.uploader.destroy(product.images[i].public_id);
   }
 
-  await product.remove();
+  await product.deleteOne();
 
   res.status(200).json({
     success: true,
@@ -224,6 +188,10 @@ exports.createProductReview = catchAsyncErrors(async (req, res, next) => {
 
   const product = await Product.findById(productId);
 
+  if (!product) {
+    return next(new ErrorHander("Product not found", 404));
+  }
+
   const isReviewed = product.reviews.find(
     (rev) => rev.user.toString() === req.user._id.toString(),
   );
@@ -231,22 +199,16 @@ exports.createProductReview = catchAsyncErrors(async (req, res, next) => {
   if (isReviewed) {
     product.reviews.forEach((rev) => {
       if (rev.user.toString() === req.user._id.toString())
-        ((rev.rating = rating), (rev.comment = comment));
+        ((rev.rating = review.rating), (rev.comment = comment));
     });
   } else {
     product.reviews.push(review);
-    product.numOfReviews = product.reviews.length;
   }
 
-  let avg = 0;
+  product.updateRating();
 
-  product.reviews.forEach((rev) => {
-    avg += rev.rating;
-  });
-
-  product.ratings = avg / product.reviews.length;
-
-  await product.save({ validateBeforeSave: false });
+  // Only what changed is checked, so a bad rating is refused
+  await product.save({ validateModifiedOnly: true });
 
   res.status(200).json({
     success: true,
@@ -275,39 +237,19 @@ exports.deleteReview = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHander("Product not found", 404));
   }
 
-  const reviews = product.reviews.filter(
-    (rev) => rev._id.toString() !== req.query.id.toString(),
-  );
+  const review = product.reviews.id(req.query.id);
 
-  let avg = 0;
-
-  reviews.forEach((rev) => {
-    avg += rev.rating;
-  });
-
-  let ratings = 0;
-
-  if (reviews.length === 0) {
-    ratings = 0;
-  } else {
-    ratings = avg / reviews.length;
+  if (!review) {
+    return next(new ErrorHander("Review not found", 404));
   }
 
-  const numOfReviews = reviews.length;
+  if (req.user.role !== "admin" && !review.user.equals(req.user._id)) {
+    return next(new ErrorHander("You can only delete your own review", 403));
+  }
 
-  await Product.findByIdAndUpdate(
-    req.query.productId,
-    {
-      reviews,
-      ratings,
-      numOfReviews,
-    },
-    {
-      new: true,
-      runValidators: true,
-      useFindAndModify: false,
-    },
-  );
+  review.deleteOne();
+  product.updateRating();
+  await product.save({ validateModifiedOnly: true });
 
   res.status(200).json({
     success: true,

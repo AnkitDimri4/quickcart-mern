@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "./sidebar.css";
-import logo from "../../images/Logo1.png";
+import { useNavigate } from "react-router-dom";
+import "./admin.css";
 
 import {
   List,
@@ -29,11 +28,6 @@ const Sidebar = () => {
 
   return (
     <div className="sidebar">
-      {/* Logo */}
-      <Link to="/">
-        <img src={logo} alt="QuickCart Logo" className="sidebarLogo" />
-      </Link>
-
       {/* Dashboard */}
       <List>
         <ListItemButton onClick={() => navigate("/admin/dashboard")}>

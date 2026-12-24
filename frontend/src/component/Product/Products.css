@@ -1,168 +1,164 @@
-
-/* PAGE HEADING */
-
-
-.productsHeading {
-  text-align: center;
-  margin: 3rem 0 2rem 0;
-  font-size: 2rem;
-  font-weight: 600;
-  color: #2c3e50;
-  position: relative;
+.shopPage {
+  padding-top: 56px;
 }
 
-.productsHeading::after {
-  content: "";
-  width: 70px;
-  height: 3px;
-  background: linear-gradient(90deg, #ff6a00, #ff3c00);
-  display: block;
-  margin: 10px auto 0;
-  border-radius: 10px;
-}
-
-
-/* WRAPPER */
-
-
-.productsWrapper {
+.shopHead {
   display: flex;
-  align-items: flex-start;
-  gap: 4rem;
-  padding: 2rem 4rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
-
-/* PRODUCTS MAIN CARD */
-
-.productsCard {
-  flex: 1;
-  background: #ffffff;
-  padding: 2rem;
-  border-radius: 16px;
-
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.08),
-    0 4px 10px rgba(0, 0, 0, 0.04);
+.shopTitle {
+  font-size: clamp(2.3rem, 8vw, 6.4rem);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
-
-/* FILTER SIDEBAR */
-
-
-.filterBox {
-  width: 260px;
-  flex-shrink: 0;
-  padding: 1.5rem;
-  position: sticky;
-  top: 120px;
-
-  background: #ffffff;
-  border-radius: 16px;
-
-  box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.08),
-    0 4px 10px rgba(0, 0, 0, 0.04);
+.shopHead p {
+  min-height: 1.6em;
+  color: var(--soft);
 }
 
-.filterBox .MuiTypography-root {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 32px 0;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--panel);
 }
 
-.categoryBox {
-  padding: 0;
-  margin: 1rem 0;
+.chips,
+.filterTools {
+  display: flex;
+  gap: 4px;
 }
 
-.category-link {
-  list-style: none;
-  padding: 8px 12px;
-  margin-bottom: 6px;
-  border-radius: 8px;
+.chips button,
+.filterToggle,
+.filterTools select {
+  height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--soft);
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-  font-size: 0.95rem;
-  color: #444;
-  transition: all 0.3s ease;
 }
 
-.category-link:hover {
-  background: rgba(255, 99, 71, 0.1);
-  color: tomato;
+.chips button:hover,
+.filterToggle:hover,
+.filterToggle[aria-expanded="true"],
+.filterTools select:hover {
+  background: var(--raised);
+  color: var(--text);
 }
 
-.filterBox > fieldset {
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
-  padding: 10px;
+.chips button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
 }
 
+.filterToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 
-/* PRODUCTS GRID */
+.filterTools select {
+  background: var(--panel);
+}
 
-
-.products {
+.filters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 2rem;
-  min-height: 40vh;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 24px 48px;
+  margin-bottom: 32px;
+  padding: 22px 30px;
 }
 
+.filters p {
+  font-weight: 600;
+}
 
-/* PAGINATION */
+.filters span:not([class]) {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
 
-
-.paginationBox {
+.pages {
   display: flex;
   justify-content: center;
-  margin: 3rem 0;
-}
-
-.pagination {
-  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 52px;
   padding: 0;
-}
-
-.page-item {
   list-style: none;
-  margin: 0 6px;
 }
 
-.page-link {
-  display: block;
-  padding: 8px 14px;
-  border-radius: 8px;
+.pages a {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   text-decoration: none;
-  background: #f5f5f5;
-  color: #444;
-  font-weight: 500;
-  transition: 0.3s ease;
 }
 
-.page-link:hover {
-  background: #ff6a00;
-  color: white;
+.pages a:hover {
+  border-color: var(--line-strong);
 }
 
-.pageItemActive .page-link {
-  background: linear-gradient(90deg, #ff6a00, #ff3c00);
-  color: white;
+.pages .current a {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 700;
 }
 
+.pages .disabled a {
+  color: #5a677d;
+  pointer-events: none;
+}
 
-@media screen and (max-width: 900px) {
-  .productsWrapper {
+@media (max-width: 1080px) {
+  .filterBar {
     flex-direction: column;
-    padding: 1.5rem;
+    align-items: stretch;
+    gap: 6px;
   }
 
-  .filterBox {
-    width: 100%;
-    position: static;
-    margin-bottom: 2rem;
+  .chips {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .products {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  .filterTools {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 760px) {
+  .shopPage {
+    padding-top: 32px;
+  }
+
+  .filterBar {
+    margin: 22px 0;
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 26px;
   }
 }

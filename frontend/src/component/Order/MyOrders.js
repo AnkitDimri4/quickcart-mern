@@ -1,12 +1,11 @@
 import React, { Fragment, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid";
-import "./myOrders.css";
+import { rupees } from "../../utils/catalog";
+import "../../styles/orders.css";
 import { useSelector, useDispatch } from "react-redux";
 import { clearErrors, myOrders } from "../../actions/orderAction";
 import Loader from "../layout/Loader/Loader";
 import { Link } from "react-router-dom";
-import { Typography } from "@mui/material"; 
-import LaunchIcon from "@mui/icons-material/Launch";
 import MetaData from "../layout/MetaData";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -15,7 +14,6 @@ const MyOrders = () => {
   const dispatch = useDispatch();
 
   const { loading, error, orders } = useSelector((state) => state.myOrders);
-  const { user } = useSelector((state) => state.user);
 
   useEffect(() => {
     if (error) {
@@ -49,8 +47,9 @@ const MyOrders = () => {
       headerName: "Amount",
       headerClassName: "superHeader",
       type: "number",
-      minWidth: 270,
+      minWidth: 150,
       flex: 0.5,
+      valueFormatter: ({ value }) => rupees(value),
     },
     {
       field: "actions",
@@ -61,7 +60,7 @@ const MyOrders = () => {
       sortable: false,
       renderCell: (params) => (
         <Link to={`/order/${params.row.id}`}>
-          <LaunchIcon />
+          Open
         </Link>
       ),
     },
@@ -76,20 +75,22 @@ const MyOrders = () => {
 
   return (
     <Fragment>
-      <MetaData title={`${user?.name}'s Orders`} />
+      <MetaData title={"Your orders | QuickCart"} />
 
       {loading ? (
         <Loader />
       ) : (
-        <div className="myOrdersPage">
-          <Typography id="myOrdersHeading">{user?.name}'s Orders</Typography>
+        <div className="wrap ordersPage">
+          <h1 className="shopTitle">Your orders</h1>
 
           <DataGrid
             rows={rows}
             columns={columns}
-            pageSize={10}
+            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+            pageSizeOptions={[10, 25]}
             autoHeight
-            disableSelectionOnClick
+            localeText={{ noRowsLabel: "No orders yet" }}
+            disableRowSelectionOnClick
             className="myOrdersTable"
           />
         </div>

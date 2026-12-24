@@ -31,20 +31,21 @@ import {
   CLEAR_ERRORS,
 } from "../constants/productConstants";
 
-// Get All Products
+// Get All Products. An empty highest price means no limit.
 export const getProduct =
-  (keyword = "", currentPage = 1, price = [0, 25000], category, ratings = 0) =>
+  (keyword = "", currentPage = 1, price = [0, ""], category = "", ratings = 0, sort = "featured") =>
   async (dispatch) => {
     try {
       dispatch({ type: ALL_PRODUCT_REQUEST });
 
-      let link = `/api/v1/products?keyword=${keyword}&page=${currentPage}&price[gte]=${price[0]}&price[lte]=${price[1]}&ratings[gte]=${ratings}`;
+      const query = new URLSearchParams({ page: currentPage, sort });
+      if (keyword) query.set("keyword", keyword);
+      if (category) query.set("category", category);
+      if (price[0] > 0) query.set("price[gte]", price[0]);
+      if (price[1] !== "") query.set("price[lte]", price[1]);
+      if (ratings > 0) query.set("ratings[gte]", ratings);
 
-      if (category) {
-        link = `/api/v1/products?keyword=${keyword}&page=${currentPage}&price[gte]=${price[0]}&price[lte]=${price[1]}&category=${category}&ratings[gte]=${ratings}`;
-      }
-
-      const { data } = await axios.get(link);
+      const { data } = await axios.get(`/api/v1/products?${query}`);
 
       dispatch({
         type: ALL_PRODUCT_SUCCESS,

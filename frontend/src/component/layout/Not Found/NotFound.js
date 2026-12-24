@@ -1,38 +1,18 @@
 import React from "react";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
-import { Typography, Button, Box } from "@mui/material"; // added Box for layout
 import { Link } from "react-router-dom";
-import "./NotFound.css";
+import MetaData from "../MetaData";
+import "../BigNotice.css";
 
-const NotFound = () => {
-  return (
-    <Box
-      className="PageNotFound"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      minHeight="80vh"
-      textAlign="center"
-      gap={3}
-    >
-      <ErrorOutlineIcon sx={{ fontSize: 100, color: "red" }} />
-
-      <Typography variant="h4" gutterBottom>
-        Page Not Found
-      </Typography>
-
-      <Button
-        variant="contained"
-        color="primary"
-        component={Link}
-        to="/"
-        sx={{ mt: 2 }}
-      >
-        Go to Home
-      </Button>
-    </Box>
-  );
-};
+const NotFound = () => (
+  <div className="bigNotice">
+    <MetaData title="Page not found | QuickCart" />
+    <span aria-hidden="true">404</span>
+    <h1>There's nothing on this shelf.</h1>
+    <p>The page may have moved, or the address has a typing mistake.</p>
+    <Link to="/products" className="btn">
+      Go to the shop
+    </Link>
+  </div>
+);
 
 export default NotFound;

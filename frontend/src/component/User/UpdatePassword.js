@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from "react";
-import "./UpdatePassword.css";
+import "../../styles/forms.css";
 import Loader from "../layout/Loader/Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { clearErrors, updatePassword } from "../../actions/userAction";
@@ -56,52 +56,53 @@ const UpdatePassword = () => {
       ) : (
         <Fragment>
           <MetaData title="Change Password" />
-          <div className="updatePasswordContainer">
-            <div className="updatePasswordBox">
-              <h2 className="updatePasswordHeading">Update Password</h2>
+          <div className="formPage">
+            <div className="formCard">
+              <h1 className="formTitle">Change your password</h1>
 
               <form
-                className="updatePasswordForm"
+                className="form"
                 onSubmit={updatePasswordSubmit}
               >
-                <div className="loginPassword">
+                <div>
                   <VpnKeyIcon />
                   <input
                     type="password"
                     placeholder="Old Password"
+                    aria-label="Old Password"
                     required
                     value={oldPassword}
                     onChange={(e) => setOldPassword(e.target.value)}
                   />
                 </div>
 
-                <div className="loginPassword">
+                <div>
                   <LockOpenIcon />
                   <input
                     type="password"
                     placeholder="New Password"
+                    aria-label="New Password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                   />
                 </div>
 
-                <div className="loginPassword">
+                <div>
                   <LockIcon />
                   <input
                     type="password"
                     placeholder="Confirm Password"
+                    aria-label="Confirm Password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                 </div>
 
-                <input
-                  type="submit"
-                  value="Change"
-                  className="updatePasswordBtn"
-                />
+                <button type="submit" className="btn">
+                  Change password
+                </button>
               </form>
             </div>
           </div>

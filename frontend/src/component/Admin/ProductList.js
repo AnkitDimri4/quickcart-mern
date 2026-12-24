@@ -1,6 +1,7 @@
 import React, { Fragment, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid"; 
-import "./productList.css";
+import "./admin.css";
+import { rupees } from "../../utils/catalog";
 import { useSelector, useDispatch } from "react-redux";
 import { clearErrors, getAdminProduct, deleteProduct } from "../../actions/productAction";
 import { Link, useNavigate } from "react-router-dom"; 
@@ -45,15 +46,15 @@ const ProductList = () => {
   }, [dispatch, error, deleteError, isDeleted, navigate]);
 
   const columns = [
-    { field: "id", headerName: "Product ID", minWidth: 200, flex: 0.5 , headerClassName: "superHeader"},
-    { field: "name", headerName: "Name", minWidth: 350, flex: 1 , headerClassName: "superHeader" },
-    { field: "stock", headerName: "Stock", type: "number", minWidth: 150, flex: 0.3 , headerClassName: "superHeader"},
-    { field: "price", headerName: "Price", type: "number", minWidth: 270, flex: 0.5, headerClassName: "superHeader" },
+    { field: "id", headerName: "Product ID", minWidth: 150, flex: 0.5 , headerClassName: "superHeader"},
+    { field: "name", headerName: "Name", minWidth: 150, flex: 1 , headerClassName: "superHeader" },
+    { field: "stock", headerName: "Stock", type: "number", minWidth: 110, flex: 0.3 , headerClassName: "superHeader"},
+    { field: "price", valueFormatter: ({ value }) => rupees(value), headerName: "Price", type: "number", minWidth: 110, flex: 0.5, headerClassName: "superHeader" },
     {
       field: "actions",
       headerName: "Actions",
       headerClassName: "superHeader",
-      minWidth: 150,
+      minWidth: 110,
       flex: 0.3,
       sortable: false,
       renderCell: (params) => (
@@ -80,16 +81,17 @@ const ProductList = () => {
 
   return (
     <Fragment>
-      <MetaData title="ALL PRODUCTS - Admin" />
+      <MetaData title="Products - Admin" />
       <div className="dashboard">
         <SideBar />
         <div className="productListContainer">
-          <h1 id="productListHeading">ALL PRODUCTS</h1>
+          <h1 id="productListHeading">Products</h1>
           <DataGrid
             rows={rows}
             columns={columns}
-            pageSize={10}
-            disableSelectionOnClick
+            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+            pageSizeOptions={[10, 25]}
+            disableRowSelectionOnClick
             autoHeight
             className="dataGrid"
           />

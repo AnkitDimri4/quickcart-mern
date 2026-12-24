@@ -1,33 +1,18 @@
 import React from "react";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import { Typography, Box, Button } from "@mui/material";
 import { Link } from "react-router-dom";
-import "./orderSuccess.css";
+import MetaData from "../layout/MetaData";
+import "../layout/BigNotice.css";
 
-const OrderSuccess = () => {
-  return (
-    <Box
-      className="orderSuccess"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      mt={10}
-    >
-      <CheckCircleIcon sx={{ fontSize: 80, color: "green", mb: 2 }} />
-      <Typography variant="h5" gutterBottom>
-        Your Order has been Placed Successfully
-      </Typography>
-      <Button
-        variant="contained"
-        color="primary"
-        component={Link}
-        to="/orders"
-      >
-        View Orders
-      </Button>
-    </Box>
-  );
-};
+const OrderSuccess = () => (
+  <div className="bigNotice">
+    <MetaData title="Order placed | QuickCart" />
+    <span aria-hidden="true">Done</span>
+    <h1>Your order is in.</h1>
+    <p>This is a demo shop, so nothing will really be sent. You can follow the order's status all the same.</p>
+    <Link to="/orders" className="btn">
+      See your orders
+    </Link>
+  </div>
+);
 
 export default OrderSuccess;

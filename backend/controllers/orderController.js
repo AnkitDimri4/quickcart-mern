@@ -2,6 +2,7 @@ const Order = require("../models/orderModel");
 const Product = require("../models/productModel");
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
+const { ORDER_STATUSES } = require("../utils/catalog");
 
 // Create new Order
 exports.newOrder = catchAsyncErrors(async (req, res, next) => {
@@ -44,6 +45,12 @@ exports.getSingleOrder = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHander("Order not found with this Id", 404));
   }
 
+  // The same answer as for a missing order, so nobody can look for other people's
+  const isOwner = order.user && order.user._id.equals(req.user._id);
+  if (!isOwner && req.user.role !== "admin") {
+    return next(new ErrorHander("Order not found with this Id", 404));
+  }
+
   res.status(200).json({
     success: true,
     order,
@@ -52,7 +59,7 @@ exports.getSingleOrder = catchAsyncErrors(async (req, res, next) => {
 
 // get logged in user  Orders
 exports.myOrders = catchAsyncErrors(async (req, res, next) => {
-  const orders = await Order.find({ user: req.user._id });
+  const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
 
   res.status(200).json({
     success: true,
@@ -62,7 +69,7 @@ exports.myOrders = catchAsyncErrors(async (req, res, next) => {
 
 // get all Orders -- Admin
 exports.getAllOrders = catchAsyncErrors(async (req, res, next) => {
-  const orders = await Order.find();
+  const orders = await Order.find().sort({ createdAt: -1 });
 
   let totalAmount = 0;
 
@@ -89,10 +96,15 @@ exports.updateOrder = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHander("You have already delivered this order", 400));
   }
 
+  // An order goes Processing, Shipped, Delivered, one step at a time
+  const nextStatus = ORDER_STATUSES[ORDER_STATUSES.indexOf(order.orderStatus) + 1];
+  if (req.body.status !== nextStatus) {
+    return next(new ErrorHander(`The next step for this order is ${nextStatus}`, 400));
+  }
+
   if (req.body.status === "Shipped") {
-    order.orderItems.forEach(async (o) => {
-      await updateStock(o.product, o.quantity);
-    });
+    await Promise.all(order.orderItems.map((o) => updateStock(o.product, o.quantity)));
+    order.shippedAt = Date.now();
   }
   order.orderStatus = req.body.status;
 
@@ -108,8 +120,9 @@ exports.updateOrder = catchAsyncErrors(async (req, res, next) => {
 
 async function updateStock(id, quantity) {
   const product = await Product.findById(id);
+  if (!product) return; // the product was deleted after the order
 
-  product.Stock -= quantity;
+  product.Stock = Math.max(0, product.Stock - quantity);
 
   await product.save({ validateBeforeSave: false });
 }
@@ -122,7 +135,7 @@ exports.deleteOrder = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHander("Order not found with this Id", 404));
   }
 
-  await order.remove();
+  await order.deleteOne();
 
   res.status(200).json({
     success: true,

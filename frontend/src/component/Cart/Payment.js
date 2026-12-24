@@ -2,7 +2,6 @@ import React, { Fragment, useEffect, useRef } from "react";
 import CheckoutSteps from "../Cart/CheckoutSteps";
 import { useSelector, useDispatch } from "react-redux";
 import MetaData from "../layout/MetaData";
-import { Typography } from "@mui/material";
 import { toast } from "react-toastify";
 import {
   CardNumberElement,
@@ -14,12 +13,21 @@ import {
 
 import axios from "../../axiosIn";
 
-import "./payment.css";
+import { rupees } from "../../utils/catalog";
+import "../../styles/forms.css";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import EventIcon from "@mui/icons-material/Event";
 import VpnKeyIcon from "@mui/icons-material/VpnKey";
 import { createOrder, clearErrors } from "../../actions/orderAction";
 import { useNavigate } from "react-router-dom"; 
+
+// Stripe draws these fields itself, so they take their colours from here
+const cardStyle = {
+  style: {
+    base: { color: "#eef2f9", fontSize: "16px", iconColor: "#a3afc2", "::placeholder": { color: "#a3afc2" } },
+    invalid: { color: "#ff8080", iconColor: "#ff8080" },
+  },
+};
 
 const Payment = () => {
   const orderInfo = JSON.parse(sessionStorage.getItem("orderInfo"));
@@ -108,31 +116,28 @@ const Payment = () => {
     <Fragment>
       <MetaData title="Payment" />
       <CheckoutSteps activeStep={2} />
-      <div className="paymentContainer">
-        <form className="paymentForm" onSubmit={submitHandler}>
-          <Typography variant="h5">Card Info</Typography>
+      <div className="formPage">
+        <form className="form formCard" onSubmit={submitHandler}>
+          <h1 className="formTitle">Pay by card</h1>
 
           <div>
             <CreditCardIcon />
-            <CardNumberElement className="paymentInput" />
+            <CardNumberElement className="paymentInput" options={cardStyle} />
           </div>
 
           <div>
             <EventIcon />
-            <CardExpiryElement className="paymentInput" />
+            <CardExpiryElement className="paymentInput" options={cardStyle} />
           </div>
 
           <div>
             <VpnKeyIcon />
-            <CardCvcElement className="paymentInput" />
+            <CardCvcElement className="paymentInput" options={cardStyle} />
           </div>
 
-          <input
-            type="submit"
-            value={`Pay - ₹${orderInfo?.totalPrice}`}
-            ref={payBtn}
-            className="paymentFormBtn"
-          />
+          <button type="submit" ref={payBtn} className="btn">
+            Pay {rupees(orderInfo?.totalPrice)}
+          </button>
         </form>
       </div>
     </Fragment>

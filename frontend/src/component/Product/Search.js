@@ -1,37 +1,39 @@
-import React, { useState, Fragment } from "react";
-import { useNavigate } from "react-router-dom"; 
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import MetaData from "../layout/MetaData";
-import "./Search.css";
 
 const Search = () => {
   const [keyword, setKeyword] = useState("");
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
-  const searchSubmitHandler = (e) => {
+  const search = (e) => {
     e.preventDefault();
-
-    if (keyword.trim()) {
-      navigate(`/products/${keyword}`);
-    } else {
-      navigate("/products");
-    }
+    const text = keyword.trim();
+    navigate(text ? `/products/${encodeURIComponent(text)}` : "/products");
   };
 
   return (
-    <Fragment>
-      <MetaData title="Search A Product -- QuickCart" />
-      <form className="searchBox" onSubmit={searchSubmitHandler}>
-        <input
-          type="text"
-          placeholder="Search a Product ..."
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-        />
-        <input type="submit" value="Search" />
-      </form>
-    </Fragment>
+    <div className="formPage">
+      <MetaData title="Search | QuickCart" />
+      <div className="formCard">
+        <h1 className="formTitle">Search the shop</h1>
+        <form className="form" onSubmit={search}>
+          <div>
+            <input
+              type="search"
+              placeholder="Laptop, shoes, Nimbus"
+              aria-label="Search products"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+          </div>
+          <button type="submit" className="btn">
+            Search
+          </button>
+        </form>
+      </div>
+    </div>
   );
 };
 
 export default Search;
-

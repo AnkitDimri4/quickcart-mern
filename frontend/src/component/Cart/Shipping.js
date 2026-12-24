@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from "react";
-import "./Shipping.css";
+import "../../styles/forms.css";
 import { useSelector, useDispatch } from "react-redux";
 import { saveShippingInfo } from "../../actions/cartAction";
 import MetaData from "../layout/MetaData";
@@ -33,7 +33,7 @@ const Shipping = () => {
   const shippingSubmit = (e) => {
     e.preventDefault();
 
-    if (phoneNo.length !== 10) {
+    if (!/^[0-9]{10}$/.test(phoneNo)) {
       toast.error("Phone Number should be 10 digits long");
       return;
     }
@@ -48,16 +48,17 @@ const Shipping = () => {
 
       <CheckoutSteps activeStep={0} />
 
-      <div className="shippingContainer">
-        <div className="shippingBox">
-          <h2 className="shippingHeading">Shipping Details</h2>
+      <div className="formPage">
+        <div className="formCard">
+          <h1 className="formTitle">Where should it go?</h1>
 
-          <form className="shippingForm" onSubmit={shippingSubmit}>
+          <form className="form" onSubmit={shippingSubmit}>
             <div>
               <HomeIcon />
               <input
                 type="text"
                 placeholder="Address"
+                    aria-label="Address"
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
@@ -69,6 +70,7 @@ const Shipping = () => {
               <input
                 type="text"
                 placeholder="City"
+                    aria-label="City"
                 required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -78,8 +80,10 @@ const Shipping = () => {
             <div>
               <PinDropIcon />
               <input
-                type="number"
-                placeholder="Pin Code"
+                type="text"
+                inputMode="numeric"
+                placeholder="PIN code"
+                    aria-label="PIN code"
                 required
                 value={pinCode}
                 onChange={(e) => setPinCode(e.target.value)}
@@ -89,8 +93,9 @@ const Shipping = () => {
             <div>
               <PhoneIcon />
               <input
-                type="number"
-                placeholder="Phone Number"
+                type="tel"
+                placeholder="Phone number"
+                    aria-label="Phone number"
                 required
                 value={phoneNo}
                 onChange={(e) => setPhoneNo(e.target.value)}
@@ -102,8 +107,12 @@ const Shipping = () => {
               <PublicIcon />
               <select
                 required
+                aria-label="Country"
                 value={country}
-                onChange={(e) => setCountry(e.target.value)}
+                onChange={(e) => {
+                  setCountry(e.target.value);
+                  setState("");
+                }}
               >
                 <option value="">Country</option>
                 {Country.getAllCountries().map((item) => (
@@ -119,6 +128,7 @@ const Shipping = () => {
                 <TransferWithinAStationIcon />
                 <select
                   required
+                  aria-label="State"
                   value={state}
                   onChange={(e) => setState(e.target.value)}
                 >
@@ -132,12 +142,9 @@ const Shipping = () => {
               </div>
             )}
 
-            <input
-              type="submit"
-              value="Continue"
-              className="shippingBtn"
-              disabled={state ? false : true}
-            />
+            <button type="submit" className="btn" disabled={!country || (!state && State.getStatesOfCountry(country).length > 0)}>
+                  Continue
+                </button>
           </form>
         </div>
       </div>

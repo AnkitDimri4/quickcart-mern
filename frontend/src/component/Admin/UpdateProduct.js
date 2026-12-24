@@ -13,12 +13,14 @@ import AccountTreeIcon from "@mui/icons-material/AccountTree";
 import DescriptionIcon from "@mui/icons-material/Description";
 import StorageIcon from "@mui/icons-material/Storage";
 import SpellcheckIcon from "@mui/icons-material/Spellcheck";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import SideBar from "./Sidebar";
 import { UPDATE_PRODUCT_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./newProduct.css";
+import "./admin.css";
+import { CATEGORIES } from "../../utils/catalog";
+import ExtraFields, { EMPTY_EXTRAS } from "./ExtraFields";
 
 const UpdateProduct = () => {
   const dispatch = useDispatch();
@@ -36,20 +38,11 @@ const UpdateProduct = () => {
   const [price, setPrice] = useState(0);
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
+  const [extras, setExtras] = useState(EMPTY_EXTRAS);
   const [stock, setStock] = useState(0);
   const [images, setImages] = useState([]);
   const [oldImages, setOldImages] = useState([]);
   const [imagesPreview, setImagesPreview] = useState([]);
-
-  const categories = [
-    "Laptop",
-    "Footwear",
-    "Bottom",
-    "Tops",
-    "Attire",
-    "Camera",
-    "SmartPhones",
-  ];
 
   useEffect(() => {
     if (!product || product._id !== productId) {
@@ -59,6 +52,13 @@ const UpdateProduct = () => {
       setDescription(product.description);
       setPrice(product.price);
       setCategory(product.category);
+      setExtras({
+        brand: product.brand || "",
+        accent: product.accent || EMPTY_EXTRAS.accent,
+        featured: Boolean(product.featured),
+        highlights: (product.highlights || []).join("\n"),
+        specs: (product.specs || []).map(({ label, value }) => `${label}: ${value}`).join("\n"),
+      });
       setStock(product.Stock);
       setOldImages(product.images);
     }
@@ -87,6 +87,7 @@ const UpdateProduct = () => {
     myForm.set("price", price);
     myForm.set("description", description);
     myForm.set("category", category);
+    Object.entries(extras).forEach(([key, value]) => myForm.set(key, value));
     myForm.set("Stock", stock);
 
     images.forEach((image) => {
@@ -158,7 +159,7 @@ const UpdateProduct = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <AttachMoneyIcon color="action" />
+                    <CurrencyRupeeIcon color="action" />
                   </InputAdornment>
                 ),
               }}
@@ -201,9 +202,9 @@ const UpdateProduct = () => {
               }}
             >
               <MenuItem value="">Choose Category</MenuItem>
-              {categories.map((cate) => (
-                <MenuItem key={cate} value={cate}>
-                  {cate}
+              {CATEGORIES.map(({ value, label }) => (
+                <MenuItem key={value} value={value}>
+                  {label}
                 </MenuItem>
               ))}
             </TextField>
@@ -227,7 +228,9 @@ const UpdateProduct = () => {
               }}
             />
 
-            {/* Upload Button */}
+            <ExtraFields extras={extras} onChange={setExtras} />
+
+            {/* Upload Button  */}
             <Button
               variant="outlined"
               component="label"

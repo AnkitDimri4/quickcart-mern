@@ -1,27 +1,225 @@
-* {
+/* QuickCart's look: a dark room, with every product on its own lit stage. */
+:root {
+  --bg: #0a0d13;
+  --panel: #11161f;
+  --raised: #18202d;
+  --line: #263041;
+  --line-strong: #6b7a93;
+  --text: #eef2f9;
+  --soft: #a3afc2;
+  --signal: #ff7a45;
+  --signal-ink: #140904;
+  --ice: #9fc3ff;
+  --good: #5fe0a6;
+  --bad: #ff8080;
+  --display: "Unbounded", "Geist", system-ui, sans-serif;
+  --body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wide: min(1240px, 100% - 40px);
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
-  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 90px;
 }
 
 body {
-  cursor: url("./images/cursor1.png"), auto;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* Chrome, Safari, Edge, Opera */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
   -webkit-appearance: none;
-  margin: 0;
 }
 
-/* Firefox */
 input[type="number"] {
-  --moz-appearance: textfield;
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .greenColor {
-  color: green !important;
+  color: var(--good) !important;
 }
+
 .redColor {
-  color: red !important;
+  color: var(--signal) !important;
+}
+
+/* Shared parts */
+.wrap {
+  width: var(--wide);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+
+.btn:hover {
+  background: #ff9468;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  background: var(--raised);
+  color: var(--soft);
+  cursor: not-allowed;
+}
+
+.btn.quiet {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn.quiet:hover {
+  border-color: var(--text);
+}
+
+.pageTitle {
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 72px 24px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.notice h1,
+.notice h2 {
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+.notice p {
+  max-width: 46ch;
+}
+
+/* The - 1 + control */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.stepper button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.stepper button:disabled {
+  color: #5a677d;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  min-width: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

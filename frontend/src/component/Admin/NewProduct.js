@@ -1,5 +1,7 @@
 import React, { Fragment, useEffect, useState } from "react";
-import "./newProduct.css";
+import "./admin.css";
+import { CATEGORIES } from "../../utils/catalog";
+import ExtraFields, { EMPTY_EXTRAS } from "./ExtraFields";
 import { useSelector, useDispatch } from "react-redux";
 import { clearErrors, createProduct } from "../../actions/productAction";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -10,7 +12,7 @@ import AccountTreeIcon from "@mui/icons-material/AccountTree";
 import DescriptionIcon from "@mui/icons-material/Description";
 import StorageIcon from "@mui/icons-material/Storage";
 import SpellcheckIcon from "@mui/icons-material/Spellcheck";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
 import Sidebar from "./Sidebar";
 import { NEW_PRODUCT_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify";
@@ -27,19 +29,10 @@ const NewProduct = () => {
   const [price, setPrice] = useState(0);
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
+  const [extras, setExtras] = useState(EMPTY_EXTRAS);
   const [Stock, setStock] = useState(0);
   const [images, setImages] = useState([]);
   const [imagesPreview, setImagesPreview] = useState([]);
-
-  const categories = [
-    "Laptop",
-    "Footwear",
-    "Bottom",
-    "Tops",
-    "Attire",
-    "Camera",
-    "SmartPhones",
-  ];
 
   useEffect(() => {
     if (error) {
@@ -62,6 +55,7 @@ const NewProduct = () => {
     myForm.set("price", price);
     myForm.set("description", description);
     myForm.set("category", category);
+    Object.entries(extras).forEach(([key, value]) => myForm.set(key, value));
     myForm.set("Stock", Stock);
 
     images.forEach((image) => {
@@ -133,7 +127,7 @@ const NewProduct = () => {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <AttachMoneyIcon color="action" />
+                    <CurrencyRupeeIcon color="action" />
                   </InputAdornment>
                 ),
               }}
@@ -176,9 +170,9 @@ const NewProduct = () => {
                 ),
               }}
             >
-              {categories.map((cate) => (
-                <MenuItem key={cate} value={cate}>
-                  {cate}
+              {CATEGORIES.map(({ value, label }) => (
+                <MenuItem key={value} value={value}>
+                  {label}
                 </MenuItem>
               ))}
             </TextField>
@@ -201,6 +195,8 @@ const NewProduct = () => {
                 ),
               }}
             />
+
+            <ExtraFields extras={extras} onChange={setExtras} />
 
             {/* File Upload */}
             <Button

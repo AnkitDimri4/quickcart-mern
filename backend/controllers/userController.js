@@ -6,38 +6,40 @@ const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
 const cloudinary = require("cloudinary");
 
+const NO_PICTURE = "default_avatar"; // the page shows its own placeholder for these
+
+// Only a picture chosen on the page is uploaded: never an address or a path sent in its place
+const isPicture = (avatar) => typeof avatar === "string" && /^data:image\/(png|jpe?g|webp|gif|avif);base64,/.test(avatar);
+
+const savePicture = async (avatar) => {
+  try {
+    const { public_id, secure_url } = await cloudinary.v2.uploader.upload(avatar, {
+      folder: "avatars",
+      width: 150,
+      crop: "scale",
+    });
+    return { public_id, url: secure_url };
+  } catch (error) {
+    console.error(error);
+    throw new ErrorHander("The picture couldn't be uploaded. Please try again.", 502);
+  }
+};
+
+const removePicture = async (user) => {
+  if (user.avatar.public_id !== NO_PICTURE) await cloudinary.v2.uploader.destroy(user.avatar.public_id);
+};
+
 // Register a User
 exports.registerUser = catchAsyncErrors(async (req, res, next) => {
   const { name, email, password, avatar } = req.body;
 
   // 1️ Check if user already exists
-  const existingUser = await User.findOne({ email });
+  const existingUser = await User.findOne({ email: String(email) });
   if (existingUser) {
     return next(new ErrorHander("Email is already registered", 400));
   }
 
-  let avatarData = {
-    public_id: "default_avatar",
-    url: "https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg",
-  };
-
-  if (avatar) {
-    try {
-      const myCloud = await cloudinary.v2.uploader.upload(avatar, {
-        folder: "avatars",
-        width: 150,
-        crop: "scale",
-      });
-
-      avatarData = {
-        public_id: myCloud.public_id,
-        url: myCloud.secure_url,
-      };
-    } catch (error) {
-      console.error(error);
-      return next(new ErrorHander("Avatar upload failed", 500));
-    }
-  }
+  const avatarData = isPicture(avatar) ? await savePicture(avatar) : { public_id: NO_PICTURE, url: "" };
 
   // 4️ Create user
   const user = await User.create({
@@ -62,7 +64,7 @@ exports.loginUser = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHander("Please Enter Email & Password", 400));
   }
 
-  const user = await User.findOne({ email }).select("+password");
+  const user = await User.findOne({ email: String(email) }).select("+password");
 
   if (!user) {
     return next(new ErrorHander("Invalid email or password", 401));
@@ -92,7 +94,7 @@ exports.logout = catchAsyncErrors(async (req, res, next) => {
 
 // Forgot Password
 exports.forgotPassword = catchAsyncErrors(async (req, res, next) => {
-  const user = await User.findOne({ email: req.body.email });
+  const user = await User.findOne({ email: String(req.body.email || "") });
 
   if (!user) {
     return next(new ErrorHander("User not found", 404));
@@ -141,7 +143,7 @@ exports.resetPassword = catchAsyncErrors(async (req, res, next) => {
   const user = await User.findOne({
     resetPasswordToken,
     resetPasswordExpire: { $gt: Date.now() },
-  });
+  }).select("+resetPasswordToken +resetPasswordExpire"); // read them, so they can be cleared below
 
   if (!user) {
     return next(
@@ -153,7 +155,7 @@ exports.resetPassword = catchAsyncErrors(async (req, res, next) => {
   }
 
   if (req.body.password !== req.body.confirmPassword) {
-    return next(new ErrorHander("Password does not password", 400));
+    return next(new ErrorHander("The two passwords don't match", 400));
   }
 
   user.password = req.body.password;
@@ -203,23 +205,10 @@ exports.updateProfile = catchAsyncErrors(async (req, res, next) => {
     email: req.body.email,
   };
 
-  if (req.body.avatar !== "") {
-    const user = await User.findById(req.user.id);
-
-    const imageId = user.avatar.public_id;
-
-    await cloudinary.v2.uploader.destroy(imageId);
-
-    const myCloud = await cloudinary.v2.uploader.upload(req.body.avatar, {
-      folder: "avatars",
-      width: 150,
-      crop: "scale",
-    });
-
-    newUserData.avatar = {
-      public_id: myCloud.public_id,
-      url: myCloud.secure_url,
-    };
+  if (isPicture(req.body.avatar)) {
+    // The new picture is saved before the old one goes, so a failed upload loses nothing
+    newUserData.avatar = await savePicture(req.body.avatar);
+    await removePicture(req.user);
   }
 
   const user = await User.findByIdAndUpdate(req.user.id, newUserData, {
@@ -288,11 +277,9 @@ exports.deleteUser = catchAsyncErrors(async (req, res, next) => {
     );
   }
 
-  const imageId = user.avatar.public_id;
+  await removePicture(user);
 
-  await cloudinary.v2.uploader.destroy(imageId);
-
-  await user.remove();
+  await user.deleteOne();
 
   res.status(200).json({
     success: true,

@@ -1,50 +1,53 @@
 import React from "react";
-import "./aboutSection.css";
-import { Typography, Avatar, Stack } from "@mui/material";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import CodeIcon from "@mui/icons-material/Code";
+import { Link } from "react-router-dom";
+import MetaData from "../MetaData";
+import "./About.css";
 
-const About = () => {
-  return (
-    <div className="aboutSection">
-      <div className="aboutSectionGradient"></div>
-      <div className="aboutSectionContainer">
-        <Typography variant="h3" component="h1" gutterBottom className="aboutTitle">
-          About QuickCart
-        </Typography>
+const PARTS = [
+  ["The shop", "Search, categories, price and rating filters, sorting, and a page for every product."],
+  ["The checkout", "A cart that remembers what you left in it, an address step, and card payment with Stripe."],
+  ["Your account", "Orders and their status, reviews, a profile picture, and password reset by email."],
+  ["The back office", "Admins add products, move orders along, manage people and remove reviews."],
+];
 
-        <div className="aboutCard">
-          <Avatar
-            src="../../../images/About.png"
-            alt="Founder"
-            sx={{ width: 160, height: 160, my: 2 }}
-          />
-          <Typography variant="h5">Ankit Dimri</Typography>
-          <Typography variant="body1" textAlign="center" className="aboutDescription">
-            QuickCart is a modern MERN-based e-commerce platform that allows users to explore, 
-            add to cart, and purchase products easily. It features a seamless user experience, 
-            fast performance, and reliable order management.
-          </Typography>
+const About = () => (
+  <div className="wrap aboutPage">
+    <MetaData title="About | QuickCart" />
+    <h1>A whole shop, built from scratch.</h1>
+    <p className="aboutLead">
+      QuickCart is a working online store made with MongoDB, Express, React and Node.js. Everything runs, from the
+      first search to the last order status. The products and brands are made up, and nothing is really sent.
+    </p>
 
-          <Stack direction="row" spacing={2} alignItems="center" className="brandLinks">
-            <a href="https://github.com/AnkitDimri4" target="_blank" rel="noreferrer">
-              <GitHubIcon />
-            </a>
-            <a href="https://linkedin.com/in/ankit-dimri-a6ab98263" target="_blank" rel="noreferrer">
-              <LinkedInIcon />
-            </a>
-            <a href="https://leetcode.com/u/user4612MW/" target="_blank" rel="noreferrer">
-              <CodeIcon />
-            </a>
-            <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer">
-              Portfolio
-            </a>
-          </Stack>
+    <dl className="ruledList">
+      {PARTS.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
         </div>
+      ))}
+    </dl>
+
+    <div className="aboutMaker">
+      <h2>Made by Ankit Dimri</h2>
+      <div>
+        <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer" className="btn">
+          See more work
+        </a>
+        <a
+          href="https://github.com/AnkitDimri4/quickcart-mern"
+          target="_blank"
+          rel="noreferrer"
+          className="btn quiet"
+        >
+          Read the code
+        </a>
+        <Link to="/contact" className="btn quiet">
+          Get in touch
+        </Link>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export default About;
