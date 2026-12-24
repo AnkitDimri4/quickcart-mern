@@ -20,9 +20,9 @@ const Contact = () => {
 
         <Button
           className="contactButton"
-          href="mailto:ankitdimri4@gmail.com"
+          href="mailto:dimri.ankitdimri@gmail.com"
         >
-          Email: ankitdimri4@gmail.com
+          Email: dimri.ankitdimri@gmail.com
         </Button>
 
         <Stack direction="row" spacing={2} className="contactLinks">

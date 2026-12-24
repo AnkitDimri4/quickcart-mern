@@ -89,6 +89,13 @@ npm start
 
 ---
 
+## Sample products
+
+When the database is new (no products and no accounts), the server adds the 14 sample products in
+`seed.js`, with their pictures from `samples/`. It never touches a shop that's in use.
+
+---
+
 ##  API Base URL
 
 ```
