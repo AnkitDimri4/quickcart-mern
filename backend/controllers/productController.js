@@ -3,16 +3,28 @@ const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
 const cloudinary = require("cloudinary");
+const { CATEGORIES } = require("../utils/catalog");
+const { sampleProducts } = require("../seed");
 
-// The admin form sends one highlight per line, and one spec per line as "Label: value"
+// The admin form sends one highlight per line, sizes with commas between them, and one spec per line as "Label: value"
 const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
 const readLists = (body) => {
   if (typeof body.highlights === "string") body.highlights = lines(body.highlights);
+  if (typeof body.sizes === "string") {
+    body.sizes = [...new Set(body.sizes.split(",").map((size) => size.trim()).filter(Boolean))];
+  }
   if (typeof body.specs === "string") {
     body.specs = lines(body.specs).map((line) => {
       const [label, ...value] = line.split(":");
       return { label: label.trim(), value: value.join(":").trim() };
     });
+  }
+};
+
+// A sample's picture is a file on this server, so there's nothing to remove from Cloudinary
+const removePictures = async ({ images }) => {
+  for (const { public_id } of images) {
+    if (!public_id.startsWith("samples/")) await cloudinary.v2.uploader.destroy(public_id);
   }
 };
 
@@ -76,6 +88,38 @@ exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// Each kind of product in the shop: how many there are, and one to show for it
+exports.getKinds = catchAsyncErrors(async (req, res, next) => {
+  const kinds = await Promise.all(
+    CATEGORIES.map(async (category) => {
+      const [count, example] = await Promise.all([
+        Product.countDocuments({ category }),
+        Product.findOne({ category }).sort({ featured: -1, createdAt: -1 }).select("name accent images"),
+      ]);
+      return { category, count, example };
+    })
+  );
+
+  res.status(200).json({
+    success: true,
+    kinds: kinds.filter(({ count }) => count > 0),
+  });
+});
+
+// Add the sample products that aren't in the shop yet -- Admin
+// Products already there are left exactly as they are
+exports.addSamples = catchAsyncErrors(async (req, res, next) => {
+  const samples = sampleProducts(req.user._id);
+  const taken = await Product.find({ name: { $in: samples.map(({ name }) => name) } }).select("name");
+  const names = new Set(taken.map(({ name }) => name));
+  const added = await Product.insertMany(samples.filter(({ name }) => !names.has(name)));
+
+  res.status(201).json({
+    success: true,
+    added: added.length,
+  });
+});
+
 // Get All Product (Admin)
 exports.getAdminProducts = catchAsyncErrors(async (req, res, next) => {
   const products = await Product.find();
@@ -120,9 +164,7 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
 
   if (images !== undefined) {
     // Deleting Images From Cloudinary
-    for (let i = 0; i < product.images.length; i++) {
-      await cloudinary.v2.uploader.destroy(product.images[i].public_id);
-    }
+    await removePictures(product);
 
     const imagesLinks = [];
 
@@ -163,9 +205,7 @@ exports.deleteProduct = catchAsyncErrors(async (req, res, next) => {
   }
 
   // Deleting Images From Cloudinary
-  for (let i = 0; i < product.images.length; i++) {
-    await cloudinary.v2.uploader.destroy(product.images[i].public_id);
-  }
+  await removePictures(product);
 
   await product.deleteOne();
 

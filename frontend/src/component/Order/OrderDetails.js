@@ -99,10 +99,10 @@ const OrderDetails = () => {
               <Typography>Order Items:</Typography>
               <div className="orderDetailsCartItemsContainer">
                 {order?.orderItems?.map((item) => (
-                  <div key={item.product}>
+                  <div key={item.product + (item.size || "")}>
                     <img src={item.image} alt={item.name} />
                     <Link to={`/product/${item.product}`}>
-                      {item.name}
+                      {item.name}{item.size && `, size ${item.size}`}
                     </Link>
                     <span>
                       {item.quantity} × {rupees(item.price)} ={" "}

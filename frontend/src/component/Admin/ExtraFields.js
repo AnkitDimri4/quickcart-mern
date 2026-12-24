@@ -1,7 +1,7 @@
 import React from "react";
 import { Checkbox, FormControlLabel, TextField } from "@mui/material";
 
-export const EMPTY_EXTRAS = { brand: "", accent: "#4a7dff", featured: false, highlights: "", specs: "" };
+export const EMPTY_EXTRAS = { brand: "", accent: "#4a7dff", featured: false, highlights: "", specs: "", sizes: "" };
 
 // The product's brand, colour, selling points and facts: the same for a new or an old product
 const ExtraFields = ({ extras, onChange }) => {
@@ -30,6 +30,14 @@ const ExtraFields = ({ extras, onChange }) => {
         helperText="One on each line, such as Weight: 1.3 kg"
         value={extras.specs}
         onChange={set("specs")}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Sizes"
+        helperText="With commas between them, such as S, M, L. Leave it empty if there's only one."
+        value={extras.sizes}
+        onChange={set("sizes")}
       />
       <TextField
         fullWidth

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import useAddToCart from "../../utils/useAddToCart";
 import useScrollProgress from "../../utils/useScrollProgress";
 import { rupees } from "../../utils/catalog";
+import Photo from "../Product/Photo";
 
 // The home page's stage. It holds still while you scroll: each product takes its turn, its
 // name passes behind it, and the room changes to its colour.
@@ -45,7 +46,7 @@ const Stage = ({ products }) => {
             aria-hidden="true"
           >
             <span className="heroWord">{item.name}</span>
-            <img
+            <Photo
               className={item.images[0].cutout ? "heroProduct" : "heroProduct framed"}
               src={item.images[0].url}
               alt=""
@@ -58,7 +59,7 @@ const Stage = ({ products }) => {
         <div className="wrap heroFoot">
           <div className="heroText">
             <h1>Good things, fast.</h1>
-            <p>Laptops, phones, cameras, shoes and clothes in one small shop.</p>
+            <p>Laptops, headphones, watches, shoes and clothes in one small shop.</p>
             <Link to="/products" className="heroLink">
               Browse everything
             </Link>
@@ -69,9 +70,20 @@ const Stage = ({ products }) => {
               <strong>{product.name}</strong>
               <span>{rupees(product.price)}</span>
             </Link>
-            <button type="button" className="btn light" disabled={product.Stock < 1} onClick={() => addToCart(product)}>
-              {product.Stock < 1 ? "Sold out" : "Add to cart"}
-            </button>
+            {product.sizes?.length > 0 && product.Stock > 0 ? (
+              <Link to={`/product/${product._id}`} className="btn light">
+                Choose a size
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="btn light"
+                disabled={product.Stock < 1}
+                onClick={() => addToCart(product)}
+              >
+                {product.Stock < 1 ? "Sold out" : "Add to cart"}
+              </button>
+            )}
           </div>
 
           <div className="heroRail" role="group" aria-label="Products on the stage">

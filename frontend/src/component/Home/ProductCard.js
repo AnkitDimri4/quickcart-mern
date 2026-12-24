@@ -26,15 +26,21 @@ const ProductCard = ({ product, big }) => {
       </Link>
       <div className="cardFoot">
         <span className="cardPrice">{rupees(product.price)}</span>
-        <button
-          type="button"
-          className="cardAdd"
-          disabled={soldOut}
-          aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to your cart`}
-          onClick={() => addToCart(product)}
-        >
-          {soldOut ? "Sold out" : <AddIcon />}
-        </button>
+        {product.sizes?.length > 0 && !soldOut ? (
+          <Link to={`/product/${product._id}`} className="cardAdd" aria-label={`Choose a size of ${product.name}`}>
+            Sizes
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className="cardAdd"
+            disabled={soldOut}
+            aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to your cart`}
+            onClick={() => addToCart(product)}
+          >
+            {soldOut ? "Sold out" : <AddIcon />}
+          </button>
+        )}
       </div>
     </article>
   );

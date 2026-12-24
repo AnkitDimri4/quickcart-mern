@@ -130,9 +130,9 @@ const ProcessOrder = () => {
                   <Typography>Items</Typography>
                   <div className="confirmCartItemsContainer">
                     {order?.orderItems?.map((item) => (
-                      <div key={item.product}>
+                      <div key={item.product + (item.size || "")}>
                         <img src={item.image} alt="Product" />
-                        <Link to={`/product/${item.product}`}>{item.name}</Link>{" "}
+                        <Link to={`/product/${item.product}`}>{item.name}{item.size && `, size ${item.size}`}</Link>{" "}
                         <span>
                           {item.quantity} × {rupees(item.price)} = <b>{rupees(item.price * item.quantity)}</b>
                         </span>

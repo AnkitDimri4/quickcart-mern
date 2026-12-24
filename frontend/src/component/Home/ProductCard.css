@@ -103,6 +103,13 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
+a.cardAdd {
+  padding: 0 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .cardAdd:hover:not(:disabled) {
   background: var(--signal);
   border-color: var(--signal);

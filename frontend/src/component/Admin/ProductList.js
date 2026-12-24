@@ -1,4 +1,5 @@
-import React, { Fragment, useEffect } from "react";
+import React, { Fragment, useEffect, useState } from "react";
+import axios from "../../axiosIn";
 import { DataGrid } from "@mui/x-data-grid"; 
 import "./admin.css";
 import { rupees } from "../../utils/catalog";
@@ -20,6 +21,19 @@ const ProductList = () => {
 
   const { error, products } = useSelector((state) => state.products);
   const { error: deleteError, isDeleted } = useSelector((state) => state.product);
+
+  const [adding, setAdding] = useState(false);
+  const addSamples = async () => {
+    setAdding(true);
+    try {
+      const { data } = await axios.post("/api/v1/admin/products/samples");
+      toast.success(data.added ? `Added ${data.added} sample products` : "The sample products are already here");
+      dispatch(getAdminProduct());
+    } catch (err) {
+      toast.error(err.response?.data?.message || "That didn't reach the shop. Please try again.");
+    }
+    setAdding(false);
+  };
 
   const deleteProductHandler = (id) => {
     dispatch(deleteProduct(id));
@@ -85,7 +99,12 @@ const ProductList = () => {
       <div className="dashboard">
         <SideBar />
         <div className="productListContainer">
-          <h1 id="productListHeading">Products</h1>
+          <div className="adminHead">
+            <h1 id="productListHeading">Products</h1>
+            <button type="button" className="btn quiet" disabled={adding} onClick={addSamples}>
+              {adding ? "Adding..." : "Add sample products"}
+            </button>
+          </div>
           <DataGrid
             rows={rows}
             columns={columns}

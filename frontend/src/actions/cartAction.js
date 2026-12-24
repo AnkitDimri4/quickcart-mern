@@ -6,7 +6,7 @@ import {
 import axios from "../axiosIn";
 
 // Add to Cart
-export const addItemsToCart = (id, quantity) => async (dispatch, getState) => {
+export const addItemsToCart = (id, quantity, size) => async (dispatch, getState) => {
   const { data } = await axios.get(`/api/v1/product/${id}`);
 
   dispatch({
@@ -15,9 +15,10 @@ export const addItemsToCart = (id, quantity) => async (dispatch, getState) => {
       product: data.product._id,
       name: data.product.name,
       price: data.product.price,
-      image: data.product.images[0].url,
+      image: data.product.images[0]?.url,
       stock: data.product.Stock,
       quantity,
+      ...(size && { size }),
     },
   });
 
@@ -25,10 +26,10 @@ export const addItemsToCart = (id, quantity) => async (dispatch, getState) => {
 };
 
 // REMOVE FROM CART
-export const removeItemsFromCart = (id) => async (dispatch, getState) => {
+export const removeItemsFromCart = (line) => async (dispatch, getState) => {
   dispatch({
     type: REMOVE_CART_ITEM,
-    payload: id,
+    payload: line,
   });
 
   localStorage.setItem("cartItems", JSON.stringify(getState().cart.cartItems));

@@ -60,9 +60,9 @@ const ConfirmOrder = () => {
             <div className="confirmCartItemsContainer">
               {cartItems &&
                 cartItems.map((item) => (
-                  <div key={item.product}>
+                  <div key={item.product + (item.size || "")}>
                     <img src={item.image} alt="" />
-                    <Link to={`/product/${item.product}`}>{item.name}</Link>
+                    <Link to={`/product/${item.product}`}>{item.name}{item.size && `, size ${item.size}`}</Link>
                     <span>
                       {item.quantity} × {rupees(item.price)} ={" "}
                       <b>{rupees(item.price * item.quantity)}</b>

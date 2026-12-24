@@ -31,6 +31,15 @@
   letter-spacing: -0.05em;
 }
 
+.adminHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-bottom: 24px;
+}
+
 .dashboardSummary {
   display: grid;
   grid-template-columns: 1.4fr 2fr;

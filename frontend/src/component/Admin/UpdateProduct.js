@@ -58,6 +58,7 @@ const UpdateProduct = () => {
         featured: Boolean(product.featured),
         highlights: (product.highlights || []).join("\n"),
         specs: (product.specs || []).map(({ label, value }) => `${label}: ${value}`).join("\n"),
+        sizes: (product.sizes || []).join(", "),
       });
       setStock(product.Stock);
       setOldImages(product.images);

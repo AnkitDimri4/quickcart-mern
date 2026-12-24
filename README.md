@@ -75,8 +75,8 @@
 * Role-Based Authorization (User & Admin)
 * Cloudinary Image Storage for Products & Profiles
 * Error Handling Middleware
-* Products with a brand, highlights, specs and an accent colour
-* 14 sample products added to a new, empty database
+* Products with a brand, highlights, specs, sizes and an accent colour, in 10 categories
+* 20 sample products, added to a new, empty database by the server or to a shop in use by an admin's click
 * Production-ready API structure
 
 ---

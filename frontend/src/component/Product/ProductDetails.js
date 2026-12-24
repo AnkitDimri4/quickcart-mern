@@ -11,6 +11,8 @@ import useScrollProgress from "../../utils/useScrollProgress";
 import ShopError from "../Home/ShopError";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
+import MoreLikeThis from "./MoreLikeThis";
+import Photo from "./Photo";
 import ReviewCard from "./ReviewCard";
 import "./ProductDetails.css";
 
@@ -24,6 +26,7 @@ const ProductDetails = () => {
   const { isAuthenticated } = useSelector((state) => state.user);
 
   const [quantity, setQuantity] = useState(1);
+  const [size, setSize] = useState("");
   const [picture, setPicture] = useState(0);
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(0);
@@ -31,6 +34,7 @@ const ProductDetails = () => {
 
   useEffect(() => {
     setQuantity(1);
+    setSize("");
     setPicture(0);
     dispatch(getProductDetails(id));
   }, [dispatch, id]);
@@ -88,8 +92,13 @@ const ProductDetails = () => {
   }
   if (!ready) return <Loader />;
 
-  const { images = [], highlights = [], specs = [], reviews = [], Stock } = product;
+  const { images = [], highlights = [], specs = [], sizes = [], reviews = [], Stock } = product;
   const soldOut = Stock < 1;
+
+  const add = () => {
+    if (sizes.length > 0 && !size) return toast.info("Please choose a size first");
+    return addToCart(product, quantity, size);
+  };
 
   return (
     <div className="detailsPage">
@@ -108,7 +117,7 @@ const ProductDetails = () => {
         <Link to={`/products?category=${product.category}`} className="backLink wrap">
           All {categoryLabel(product.category).toLowerCase()}
         </Link>
-        <img
+        <Photo
           key={picture}
           className={images[picture]?.cutout ? "showcaseImg" : "showcaseImg framed"}
           src={images[picture]?.url}
@@ -122,6 +131,23 @@ const ProductDetails = () => {
             <h1>{product.name}</h1>
           </div>
           <div className="buy">
+            {sizes.length > 0 && (
+              <fieldset className="sizes">
+                <legend>Size</legend>
+                {sizes.map((option) => (
+                  <label key={option}>
+                    <input
+                      type="radio"
+                      name="size"
+                      value={option}
+                      checked={size === option}
+                      onChange={() => setSize(option)}
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             <div>
               <p className="buyPrice">{rupees(product.price)}</p>
               <p>{soldOut ? "Sold out" : Stock <= 5 ? `Only ${Stock} left` : "In stock"}</p>
@@ -149,7 +175,7 @@ const ProductDetails = () => {
               type="button"
               className="btn light"
               disabled={soldOut}
-              onClick={() => addToCart(product, quantity)}
+              onClick={add}
             >
               {soldOut ? "Sold out" : "Add to cart"}
             </button>
@@ -167,7 +193,7 @@ const ProductDetails = () => {
               aria-pressed={i === picture}
               onClick={() => setPicture(i)}
             >
-              <img src={image.url} alt="" />
+              <Photo src={image.url} />
             </button>
           ))}
         </div>
@@ -225,6 +251,8 @@ const ProductDetails = () => {
           <p className="noReviews">No reviews yet. Yours could be the first.</p>
         )}
       </section>
+
+      <MoreLikeThis product={product} />
 
       <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs">
         <DialogTitle>Review {product.name}</DialogTitle>

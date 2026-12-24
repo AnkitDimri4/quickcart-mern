@@ -3,6 +3,7 @@ import {
   REMOVE_CART_ITEM,
   SAVE_SHIPPING_INFO,
 } from "../constants/cartConstants";
+import { sameLine } from "../utils/catalog";
 
 export const cartReducer = (
   state = { cartItems: [], shippingInfo: {} },
@@ -12,15 +13,13 @@ export const cartReducer = (
     case ADD_TO_CART:
       const item = action.payload;
 
-      const isItemExist = state.cartItems.find(
-        (i) => i.product === item.product
-      );
+      const isItemExist = state.cartItems.find((i) => sameLine(i, item));
 
       if (isItemExist) {
         return {
           ...state,
           cartItems: state.cartItems.map((i) =>
-            i.product === isItemExist.product ? item : i
+            sameLine(i, item) ? item : i
           ),
         };
       } else {
@@ -33,7 +32,7 @@ export const cartReducer = (
     case REMOVE_CART_ITEM:
       return {
         ...state,
-        cartItems: state.cartItems.filter((i) => i.product !== action.payload),
+        cartItems: state.cartItems.filter((i) => !sameLine(i, action.payload)),
       };
 
     case SAVE_SHIPPING_INFO:

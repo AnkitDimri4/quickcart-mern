@@ -1,4 +1,6 @@
 import React from "react";
+import { categoryLabel } from "../../utils/catalog";
+import Photo from "./Photo";
 import "./ProductPicture.css";
 
 // A product on its lit stage. A cut-out picture stands free; any other fills the stage.
@@ -16,7 +18,14 @@ const ProductPicture = ({ product, index = 0, word, alt = "", children, ...rest 
           {word}
         </span>
       )}
-      {picture && <img src={picture.url} alt={alt} loading="lazy" width="800" height="800" />}
+      <Photo
+        src={picture?.url}
+        alt={alt}
+        loading="lazy"
+        width="800"
+        height="800"
+        fallback={<span className="stageMissing">{categoryLabel(product.category)}</span>}
+      />
       {children}
     </div>
   );

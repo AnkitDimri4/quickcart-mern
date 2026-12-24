@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const { CATEGORIES } = require("../utils/catalog");
+const { ACCENTS, CATEGORIES } = require("../utils/catalog");
 
 const imageSchema = new mongoose.Schema({
   public_id: { type: String, required: true },
@@ -85,10 +85,20 @@ const productSchema = new mongoose.Schema(
       validate: [Number.isInteger, "Stock must be a whole number"],
       default: 1,
     },
+    // Sizes to choose from, such as "M" or "UK 9". Empty for a product that has only one.
+    sizes: {
+      type: [{ type: String, trim: true, maxLength: 12 }],
+      validate: [
+        (list) => list.length <= 15 && new Set(list).size === list.length,
+        "Up to 15 sizes, each listed once",
+      ],
+    },
     // The colour the product is lit with, such as "#ff5c39"
     accent: {
       type: String,
-      default: "#4a7dff",
+      default() {
+        return ACCENTS[this.category] || "#4a7dff";
+      },
       match: [/^#[0-9a-f]{6}$/i, "A colour looks like #ff5c39"],
     },
     // Featured products come first on the home page

@@ -12,7 +12,7 @@ const Footer = () => (
           <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer">
             Ankit Dimri
           </a>
-          . The brands are made up, and nothing is really sold or shipped.
+          . Nothing is really sold or shipped.
         </p>
       </div>
       <nav aria-label="Categories">

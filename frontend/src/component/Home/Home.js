@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import axios from "../../axiosIn";
 import { getProduct } from "../../actions/productAction";
-import { CATEGORIES } from "../../utils/catalog";
+import { CATEGORIES, categoryLabel } from "../../utils/catalog";
 import MetaData from "../layout/MetaData";
 import ProductPicture from "../Product/ProductPicture";
 import ProductCard from "./ProductCard";
@@ -13,10 +14,16 @@ import "./Home.css";
 
 const Home = () => {
   const dispatch = useDispatch();
+  const [kinds, setKinds] = useState(null);
   const { loading, error, products = [], filteredProductsCount } = useSelector((state) => state.products);
 
   useEffect(() => {
     dispatch(getProduct());
+    // Without this list the page still shows every kind, only with no pictures
+    axios
+      .get("/api/v1/kinds")
+      .then(({ data }) => setKinds(data.kinds))
+      .catch(() => {});
   }, [dispatch]);
 
   const withPicture = products.filter((product) => product.images?.length);
@@ -33,7 +40,7 @@ const Home = () => {
         <section className="heroPlain">
           <div className="wrap heroText">
             <h1>Good things, fast.</h1>
-            <p>Laptops, phones, cameras, shoes and clothes in one small shop.</p>
+            <p>Laptops, headphones, watches, shoes and clothes in one small shop.</p>
           </div>
         </section>
       )}
@@ -41,15 +48,15 @@ const Home = () => {
       <section className="wrap homeSection">
         <h2 className="pageTitle">Shop by kind</h2>
         <div className="kinds">
-          {CATEGORIES.map(({ value, label }) => {
-            const example = withPicture.find((product) => product.category === value);
-            return (
-              <Link key={value} to={`/products?category=${value}`} className="kind">
-                {example && <ProductPicture product={example} />}
-                <span>{label}</span>
-              </Link>
-            );
-          })}
+          {(kinds || CATEGORIES.map(({ value }) => ({ category: value }))).map(({ category, count, example }) => (
+            <Link key={category} to={`/products?category=${category}`} className="kind">
+              <ProductPicture product={{ ...example, category }} />
+              <span>
+                {categoryLabel(category)}
+                {count > 0 && <small>{count}</small>}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
