@@ -43,9 +43,9 @@ const userSchema = new mongoose.Schema({
   resetPasswordExpire: { type: Date, select: false },
 }, { timestamps: true });
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
   // Without the return, saving anything else on the account hashed the password again
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password")) return;
 
   this.password = await bcrypt.hash(this.password, 10);
 });

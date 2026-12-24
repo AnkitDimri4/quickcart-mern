@@ -184,9 +184,8 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
 
   readLists(req.body);
   product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
-    useFindAndModify: false,
   });
 
   res.status(200).json({
