@@ -76,12 +76,12 @@ export const userReducer = (state = { user: {} }, action) => {
         error: action.payload,
       };
 
+    // Not signed in: that's normal, so there's no message to show
     case LOAD_USER_FAIL:
       return {
         loading: false,
         isAuthenticated: false,
         user: null,
-        error: action.payload,
       };
 
     case LOGOUT_FAIL:

@@ -1,142 +1,184 @@
-import React, { Fragment, useEffect, useState } from "react";
-import "./Products.css";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { clearErrors, getProduct } from "../../actions/productAction";
-import Loader from "../layout/Loader/Loader";
-import ProductCard from "../Home/ProductCard";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import Pagination from "react-js-pagination";
-import { Slider, Typography } from "@mui/material";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useParams } from "react-router-dom";
+import { Slider } from "@mui/material";
+import TuneIcon from "@mui/icons-material/Tune";
+import { getProduct } from "../../actions/productAction";
+import { CATEGORIES, categoryLabel, rupees } from "../../utils/catalog";
 import MetaData from "../layout/MetaData";
+import ProductCard from "../Home/ProductCard";
+import ProductGhosts from "../Home/ProductGhosts";
+import ShopError from "../Home/ShopError";
+import "./Products.css";
 
-const categories = [
-  "Laptop",
-  "Footwear",
-  "Bottom",
-  "Tops",
-  "Attire",
-  "Camera",
-  "SmartPhones",
-];
+const MAX_PRICE = 50000; // the slider's end, which means "and above"
+const ANY_PRICE = [0, MAX_PRICE];
 
 const Products = () => {
   const dispatch = useDispatch();
-  const { keyword } = useParams();
+  const navigate = useNavigate();
+  const { keyword = "" } = useParams();
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category") || "";
+  const sort = params.get("sort") || "featured";
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [price, setPrice] = useState([0, 1000000]);
-  const [category, setCategory] = useState("");
-  const [ratings, setRatings] = useState(0);
+  const [page, setPage] = useState(1);
+  const [slider, setSlider] = useState(ANY_PRICE); // moves with the handle
+  const [price, setPrice] = useState(ANY_PRICE); // set when it's let go, so each drag asks once
+  const [rating, setRating] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
 
-  const {
-    products,
-    loading,
-    error,
-    resultPerPage,
-    filteredProductsCount,
-  } = useSelector((state) => state.products);
+  const { products = [], loading, error, resultPerPage, filteredProductsCount } = useSelector(
+    (state) => state.products
+  );
 
-  const setCurrentPageNo = (e) => setCurrentPage(e);
-  const priceHandler = (event, newPrice) => setPrice(newPrice);
+  const load = () =>
+    dispatch(
+      getProduct(keyword, page, [price[0], price[1] === MAX_PRICE ? "" : price[1]], category, rating, sort)
+    );
 
-  useEffect(() => {
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
-    dispatch(getProduct(keyword || "", currentPage, price, category, ratings));
-  }, [dispatch, keyword, currentPage, price, category, ratings, error]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => void load(), [dispatch, keyword, page, price, category, rating, sort]);
+  useEffect(() => setPage(1), [keyword, category, sort, price, rating]);
+
+  const choose = (name, value) => {
+    const next = new URLSearchParams(params);
+    value ? next.set(name, value) : next.delete(name);
+    setParams(next);
+  };
+
+  const clear = () => {
+    setSlider(ANY_PRICE);
+    setPrice(ANY_PRICE);
+    setRating(0);
+    navigate("/products");
+  };
+
+  const title = keyword ? `Results for "${keyword}"` : category ? categoryLabel(category) : "All products";
 
   return (
-    <Fragment>
-      <MetaData title="PRODUCTS -- QuickCart" />
-      <h2 className="productsHeading">Products</h2>
+    <div className="wrap shopPage">
+      <MetaData title={`${title} | QuickCart`} />
 
-      <div className="productsWrapper">
-        {/* FILTER SIDEBAR */}
-        <div className="filterBox">
-          <Typography>Price</Typography>
-          <Slider
-            value={price}
-            onChange={priceHandler}
-            valueLabelDisplay="auto"
-            min={0}
-            max={1000000}
-          />
+      <div className="shopHead">
+        <h1 className="shopTitle">{title}</h1>
+        <p aria-live="polite">
+          {loading || error ? " " : `${filteredProductsCount} product${filteredProductsCount === 1 ? "" : "s"}`}
+        </p>
+      </div>
 
-          <Typography>Categories</Typography>
-          <ul className="categoryBox">
-            {categories.map((cate) => (
-              <li
-                className="category-link"
-                key={cate}
-                onClick={() => {
-                  setCategory(cate);
-                  setCurrentPage(1); 
-                }}
-              >
-                {cate}
-              </li>
-            ))}
-          </ul>
-
-          <fieldset>
-            <Typography component="legend">Ratings Above</Typography>
-            <Slider
-              value={ratings}
-              onChange={(e, newRating) => {
-                setRatings(newRating);
-                setCurrentPage(1);
-              }}
-              valueLabelDisplay="auto"
-              min={0}
-              max={5}
-            />
-          </fieldset>
+      <div className="filterBar">
+        <div className="chips" role="group" aria-label="Kind of product">
+          <button type="button" aria-pressed={!category} onClick={() => choose("category", "")}>
+            Everything
+          </button>
+          {CATEGORIES.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={category === value}
+              onClick={() => choose("category", value)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-
-        {/* PRODUCTS CARD */}
-        <div className="productsCard">
-          {loading ? (
-            <Loader />
-          ) : (
-            <div className="products">
-              {products && products.length > 0 ? (
-                products.map((product) => (
-                  <ProductCard key={product._id} product={product} />
-                ))
-              ) : (
-                <p>No products found.</p>
-              )}
-            </div>
-          )}
+        <div className="filterTools">
+          <button
+            type="button"
+            className="filterToggle"
+            aria-expanded={showFilters}
+            aria-controls="filters"
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            <TuneIcon fontSize="small" /> Filters
+          </button>
+          <select aria-label="Sort by" value={sort} onChange={(e) => choose("sort", e.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price, low to high</option>
+            <option value="price-high">Price, high to low</option>
+            <option value="rating">Best rated</option>
+          </select>
         </div>
       </div>
 
-      {/* PAGINATION */}
-      {resultPerPage < filteredProductsCount && (
-        <div className="paginationBox">
-          <Pagination
-            activePage={currentPage}
-            itemsCountPerPage={resultPerPage}
-            totalItemsCount={filteredProductsCount}
-            onChange={setCurrentPageNo}
-            nextPageText="Next"
-            prevPageText="Prev"
-            firstPageText="1st"
-            lastPageText="Last"
-            itemClass="page-item"
-            linkClass="page-link"
-            activeClass="pageItemActive"
-            activeLinkClass="pageLinkActive"
-          />
+      {showFilters && (
+        <div id="filters" className="filters panel">
+          <div>
+            <p id="priceLabel">Price</p>
+            <Slider
+              value={slider}
+              onChange={(e, value) => setSlider(value)}
+              onChangeCommitted={(e, value) => setPrice(value)}
+              min={0}
+              max={MAX_PRICE}
+              step={500}
+              aria-labelledby="priceLabel"
+              getAriaValueText={rupees}
+            />
+            <span>
+              {rupees(slider[0])} to {rupees(slider[1])}
+              {slider[1] === MAX_PRICE && " and above"}
+            </span>
+          </div>
+          <div>
+            <p id="ratingLabel">Lowest rating</p>
+            <Slider
+              value={rating}
+              onChange={(e, value) => setRating(value)}
+              min={0}
+              max={5}
+              marks
+              aria-labelledby="ratingLabel"
+            />
+            <span>{rating ? `${rating} stars and up` : "Any rating"}</span>
+          </div>
+          <button type="button" className="btn quiet" onClick={clear}>
+            Clear filters
+          </button>
         </div>
       )}
-    </Fragment>
+
+      {error ? (
+        <ShopError onRetry={load} />
+      ) : loading ? (
+        <ProductGhosts />
+      ) : products.length > 0 ? (
+        <div className="products">
+          {products.map((product, i) => (
+            <ProductCard key={product._id} product={product} big={i === 0 && products.length > 4} />
+          ))}
+        </div>
+      ) : (
+        <div className="notice panel">
+          <h2>Nothing matches</h2>
+          <p>Try a wider price range, or look through everything.</p>
+          <button type="button" className="btn" onClick={clear}>
+            Show all products
+          </button>
+        </div>
+      )}
+
+      {!loading && !error && resultPerPage < filteredProductsCount && (
+        <Pagination
+          activePage={page}
+          itemsCountPerPage={resultPerPage}
+          totalItemsCount={filteredProductsCount}
+          onChange={(next) => {
+            setPage(next);
+            window.scrollTo(0, 0);
+          }}
+          innerClass="pages"
+          hideFirstLastPages
+          prevPageText="Previous"
+          nextPageText="Next"
+          activeClass="current"
+        />
+      )}
+    </div>
   );
 };
 
 export default Products;
-

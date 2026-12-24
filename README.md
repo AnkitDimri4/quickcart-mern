@@ -61,8 +61,9 @@
 * React Router Navigation
 * Material UI Components
 * Toast Notifications
-* Carousel Product Display
-* Modern Ecommerce UI Layout
+* Home page stage: each product in its own light, with its name sliding behind it
+* Dark theme across every page, with less motion for people who ask for it
+* Checkout and admin pages load only when they're opened
 
 ---
 
@@ -74,6 +75,8 @@
 * Role-Based Authorization (User & Admin)
 * Cloudinary Image Storage for Products & Profiles
 * Error Handling Middleware
+* Products with a brand, highlights, specs, sizes and an accent colour, in 10 categories
+* 20 sample products, added to a new, empty database by the server or to a shop in use by an admin's click
 * Production-ready API structure
 
 ---

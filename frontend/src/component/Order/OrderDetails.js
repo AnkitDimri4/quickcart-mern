@@ -1,5 +1,6 @@
 import React, { Fragment, useEffect } from "react";
-import "./orderDetails.css";
+import { rupees } from "../../utils/catalog";
+import "../../styles/orders.css";
 import { useSelector, useDispatch } from "react-redux";
 import MetaData from "../layout/MetaData";
 import { Link, useParams } from "react-router-dom"; 
@@ -33,7 +34,7 @@ const OrderDetails = () => {
       ) : (
         <Fragment>
           <MetaData title="Order Details" />
-          <div className="orderDetailsPage">
+          <div className="wrap orderDetailsPage">
             <div className="orderDetailsContainer">
               <Typography component="h1">
                 Order #{order?._id}
@@ -76,7 +77,7 @@ const OrderDetails = () => {
 
                 <div>
                   <p>Amount:</p>
-                  <span>₹{order?.totalPrice}</span>
+                  <span>{rupees(order?.totalPrice)}</span>
                 </div>
               </div>
 
@@ -98,14 +99,14 @@ const OrderDetails = () => {
               <Typography>Order Items:</Typography>
               <div className="orderDetailsCartItemsContainer">
                 {order?.orderItems?.map((item) => (
-                  <div key={item.product}>
+                  <div key={item.product + (item.size || "")}>
                     <img src={item.image} alt={item.name} />
                     <Link to={`/product/${item.product}`}>
-                      {item.name}
+                      {item.name}{item.size && `, size ${item.size}`}
                     </Link>
                     <span>
-                      {item.quantity} X ₹{item.price} ={" "}
-                      <b>₹{item.price * item.quantity}</b>
+                      {item.quantity} × {rupees(item.price)} ={" "}
+                      <b>{rupees(item.price * item.quantity)}</b>
                     </span>
                   </div>
                 ))}

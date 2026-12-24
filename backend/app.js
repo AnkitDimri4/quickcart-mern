@@ -3,6 +3,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const bodyParser = require("body-parser");
 const fileUpload = require("express-fileupload");
+const path = require("path");
 
 require("dotenv").config();
 
@@ -26,6 +27,9 @@ app.use(
     credentials: true,
   })
 );
+
+// The sample products' pictures (seed.js)
+app.use("/samples", express.static(path.join(__dirname, "samples"), { maxAge: "7d" }));
 
 // Routes
 app.use("/api/v1", require("./routes/productRoute"));

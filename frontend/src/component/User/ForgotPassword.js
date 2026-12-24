@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect } from "react";
-import "./ForgotPassword.css";
-import { Button } from "@mui/material"; 
+import "../../styles/forms.css";
 import Loader from "../layout/Loader/Loader";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import { useDispatch, useSelector } from "react-redux";
@@ -44,19 +43,20 @@ const ForgotPassword = () => {
         <Fragment>
           <MetaData title="Forgot Password" />
 
-          <div className="forgotPasswordContainer">
-            <div className="forgotPasswordBox">
-              <h2 className="forgotPasswordHeading">Forgot Password</h2>
+          <div className="formPage">
+            <div className="formCard">
+              <h1 className="formTitle">Reset your password</h1>
 
               <form
-                className="forgotPasswordForm"
+                className="form"
                 onSubmit={forgotPasswordSubmit}
               >
-                <div className="forgotPasswordEmail">
+                <div>
                   <MailOutlineIcon />
                   <input
                     type="email"
                     placeholder="Email"
+                    aria-label="Email"
                     required
                     name="email"
                     value={email}
@@ -64,13 +64,9 @@ const ForgotPassword = () => {
                   />
                 </div>
 
-                <Button
-                  type="submit"
-                  variant="contained"
-                  className="forgotPasswordBtn"
-                >
-                  Send
-                </Button>
+                <button type="submit" className="btn">
+                  Email me a link
+                </button>
               </form>
             </div>
           </div>

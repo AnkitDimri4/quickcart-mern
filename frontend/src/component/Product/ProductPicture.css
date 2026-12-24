@@ -1,0 +1,46 @@
+.stageBox {
+  --accent: #4a7dff;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in oklab, var(--accent) 78%, #0a0d13),
+    color-mix(in oklab, var(--accent) 26%, #0a0d13) 72%
+  );
+}
+
+.stageBox img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.stageBox.cutout img {
+  object-fit: contain;
+}
+
+.stageWord {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  font: 700 clamp(4rem, 9vw, 8rem) / 1 var(--display);
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--accent) 45%, #fff);
+  opacity: 0;
+  transform: translate(30%, -55%);
+  transition: transform 0.9s var(--ease), opacity 0.4s;
+}
+
+/* In place of a picture whose file is missing */
+.stageMissing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 1.3rem/1.2 var(--display);
+  letter-spacing: -0.04em;
+  color: color-mix(in oklab, var(--accent) 38%, #fff);
+}

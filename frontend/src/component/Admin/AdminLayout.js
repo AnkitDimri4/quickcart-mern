@@ -1,7 +1,7 @@
 // AdminLayout.js
 import React from "react";
 import Sidebar from "./Sidebar";
-import "./dashboard.css"; // Keep your dashboard styling
+import "./admin.css";
 
 const AdminLayout = ({ children }) => {
   return (

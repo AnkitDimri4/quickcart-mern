@@ -1,35 +1,19 @@
-// import { Navigate, useLocation } from "react-router-dom";
-// import { useSelector } from "react-redux";
-
-// const ProtectedRoute = ({ children, isAdmin }) => {
-//   const { isAuthenticated, user } = useSelector((state) => state.user);
-//   const location = useLocation();
-
-//   if (!isAuthenticated) {
-//     // Redirect to login and remember where we came from
-//     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
-//   }
-
-//   if (isAdmin && user.role !== "admin") {
-//     return <Navigate to="/" replace />;
-//   }
-
-//   return children;
-// };
-
-// export default ProtectedRoute;
-
 import React from "react";
-import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
+import Loader from "../layout/Loader/Loader";
 
-const ProtectedRoute = ({ children }) => {
-  const { isAuthenticated } = useSelector((state) => state.user);
+const ProtectedRoute = ({ children, isAdmin }) => {
+  const { isAuthenticated, loading, user } = useSelector((state) => state.user);
   const location = useLocation();
 
   if (!isAuthenticated) {
+    // Still asking the server who this is, right after the page opened
+    if (loading !== false) return <Loader />;
     return <Navigate to={`/login?redirect=${location.pathname}`} replace />;
   }
+
+  if (isAdmin && user?.role !== "admin") return <Navigate to="/" replace />;
 
   return children;
 };

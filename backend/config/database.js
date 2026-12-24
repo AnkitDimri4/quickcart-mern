@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { addSampleProducts } = require("../seed");
 
 const connectDatabase = () => {
   mongoose
@@ -9,6 +10,8 @@ const connectDatabase = () => {
     })
     .then((data) => {
       console.log(`Mongodb connected with server: ${data.connection.host}`);
+      // The shop works without them, so a failure here is only noted
+      return addSampleProducts().catch((err) => console.log(`Sample products not added: ${err.message}`));
     });
 };
 

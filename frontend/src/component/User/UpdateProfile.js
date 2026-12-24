@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from "react";
-import "./UpdateProfile.css";
+import "../../styles/forms.css";
 import Loader from "../layout/Loader/Loader";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import FaceIcon from "@mui/icons-material/Face";
@@ -29,7 +29,7 @@ const UpdateProfile = () => {
     const myForm = new FormData();
     myForm.set("name", name);
     myForm.set("email", email);
-    myForm.set("avatar", avatar);
+    myForm.set("avatar", avatar || ""); // empty keeps the current picture
 
     dispatch(updateProfile(myForm));
   };
@@ -44,7 +44,7 @@ const UpdateProfile = () => {
       }
     };
 
-    reader.readAsDataURL(e.target.files[0]);
+    if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
   };
 
   useEffect(() => {
@@ -74,20 +74,23 @@ const UpdateProfile = () => {
       ) : (
         <Fragment>
           <MetaData title="Update Profile" />
-          <div className="updateProfileContainer">
-            <div className="updateProfileBox">
-              <h2 className="updateProfileHeading">Update Profile</h2>
+          <div className="formPage">
+            <div className="formCard">
+              <h1 className="formTitle">Edit your profile</h1>
 
               <form
-                className="updateProfileForm"
+                className="form"
                 encType="multipart/form-data"
                 onSubmit={updateProfileSubmit}
               >
-                <div className="updateProfileName">
+                <div>
                   <FaceIcon />
                   <input
                     type="text"
                     placeholder="Name"
+                    aria-label="Name"
+                    minLength="4"
+                    maxLength="30"
                     required
                     name="name"
                     value={name}
@@ -95,11 +98,12 @@ const UpdateProfile = () => {
                   />
                 </div>
 
-                <div className="updateProfileEmail">
+                <div>
                   <MailOutlineIcon />
                   <input
                     type="email"
                     placeholder="Email"
+                    aria-label="Email"
                     required
                     name="email"
                     value={email}
@@ -107,7 +111,7 @@ const UpdateProfile = () => {
                   />
                 </div>
 
-                <div id="updateProfileImage">
+                <div className="avatarPick">
                   <img src={avatarPreview} alt="Avatar Preview" />
                   <input
                     type="file"
@@ -117,11 +121,9 @@ const UpdateProfile = () => {
                   />
                 </div>
 
-                <input
-                  type="submit"
-                  value="Update"
-                  className="updateProfileBtn"
-                />
+                <button type="submit" className="btn">
+                  Save changes
+                </button>
               </form>
             </div>
           </div>

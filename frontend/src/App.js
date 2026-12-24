@@ -1,25 +1,20 @@
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import "./App.css";
-import React, { useEffect, useState } from "react";
-// import { BrowserRouter as Routes, Route } from "react-router-dom";
-import { Routes, Route } from "react-router-dom";
-import WebFont from "webfontloader";
+import React, { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
-
-import axios from "./axiosIn";
-
+import { ThemeProvider } from "@mui/material/styles";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
+import axios from "./axiosIn";
 import store from "./store";
+import theme from "./theme";
 import { loadUser } from "./actions/userAction";
 
 import Header from "./component/layout/Header/Header";
 import Footer from "./component/layout/Footer/Footer";
-import UserOptions from "./component/layout/Header/UserOptions";
+import Loader from "./component/layout/Loader/Loader";
 import ProtectedRoute from "./component/Route/ProtectedRoute";
 
 import Home from "./component/Home/Home";
@@ -33,119 +28,113 @@ import UpdatePassword from "./component/User/UpdatePassword";
 import ForgotPassword from "./component/User/ForgotPassword";
 import ResetPassword from "./component/User/ResetPassword";
 import Cart from "./component/Cart/Cart";
-import Shipping from "./component/Cart/Shipping";
-import ConfirmOrder from "./component/Cart/ConfirmOrder";
-import Payment from "./component/Cart/Payment";
 import OrderSuccess from "./component/Cart/OrderSuccess";
-import MyOrders from "./component/Order/MyOrders";
 import OrderDetails from "./component/Order/OrderDetails";
-
-import Dashboard from "./component/Admin/Dashboard";
-import ProductList from "./component/Admin/ProductList";
-import NewProduct from "./component/Admin/NewProduct";
-import UpdateProduct from "./component/Admin/UpdateProduct";
-import OrderList from "./component/Admin/OrderList";
-import ProcessOrder from "./component/Admin/ProcessOrder";
-import UsersList from "./component/Admin/UsersList";
-import UpdateUser from "./component/Admin/UpdateUser";
-import ProductReviews from "./component/Admin/ProductReviews";
-// import AdminLayout from "./component/Admin/AdminLayout"; 
-
 import Contact from "./component/layout/Contact/Contact";
 import About from "./component/layout/About/About";
 import NotFound from "./component/layout/Not Found/NotFound";
 
-import { useLocation } from "react-router-dom";
+// Checkout and the back office load when they're opened, so the shop itself starts faster
+const Shipping = lazy(() => import("./component/Cart/Shipping"));
+const ConfirmOrder = lazy(() => import("./component/Cart/ConfirmOrder"));
+const Payment = lazy(() => import("./component/Cart/Payment"));
+const Dashboard = lazy(() => import("./component/Admin/Dashboard"));
+const ProductList = lazy(() => import("./component/Admin/ProductList"));
+const NewProduct = lazy(() => import("./component/Admin/NewProduct"));
+const UpdateProduct = lazy(() => import("./component/Admin/UpdateProduct"));
+const OrderList = lazy(() => import("./component/Admin/OrderList"));
+const ProcessOrder = lazy(() => import("./component/Admin/ProcessOrder"));
+const UsersList = lazy(() => import("./component/Admin/UsersList"));
+const UpdateUser = lazy(() => import("./component/Admin/UpdateUser"));
+const ProductReviews = lazy(() => import("./component/Admin/ProductReviews"));
+const MyOrders = lazy(() => import("./component/Order/MyOrders"));
 
 function App() {
   const location = useLocation();
-  const { isAuthenticated, user } = useSelector((state) => state.user);
+  const { isAuthenticated } = useSelector((state) => state.user);
   const [stripeApiKey, setStripeApiKey] = useState("");
 
   useEffect(() => {
-    WebFont.load({
-      google: { families: ["Roboto", "Droid Sans", "Chilanka"] },
-    });
-
     store.dispatch(loadUser());
-    getStripeApiKey();
-
-    const handleContextMenu = (e) => e.preventDefault();
-    window.addEventListener("contextmenu", handleContextMenu);
-    return () => window.removeEventListener("contextmenu", handleContextMenu);
   }, []);
 
-  const getStripeApiKey = async () => {
-    try {
-      const { data } = await axios.get("/api/v1/stripeapikey", {
-        withCredentials: true,
-      });
-      setStripeApiKey(data.stripeApiKey);
-    } catch (error) {
-      toast.error("Stripe API key fetch failed");
-    }
-  };
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
-  const stripePromise = stripeApiKey ? loadStripe(stripeApiKey) : null;
+  // Only a signed-in customer can pay, and the server only gives them the key
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    axios
+      .get("/api/v1/stripeapikey")
+      .then(({ data }) => setStripeApiKey(data.stripeApiKey))
+      .catch(() => toast.error("Card payment isn't available right now"));
+  }, [isAuthenticated]);
+
+  const stripePromise = useMemo(() => (stripeApiKey ? loadStripe(stripeApiKey) : null), [stripeApiKey]);
 
   return (
-    <>      
+    <ThemeProvider theme={theme}>
       <Header />
-      {isAuthenticated && <UserOptions user={user} />}
+      <main>
+        <Suspense fallback={<Loader />}>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Home />} />
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:keyword" element={<Products />} />
+            <Route path="/search" element={<Search />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/login" element={<LoginSignUp />} />
+            <Route path="/password/forgot" element={<ForgotPassword />} />
+            <Route path="/password/reset/:token" element={<ResetPassword />} />
+            <Route path="/cart" element={<Cart />} />
 
-      {/* <ToastContainer position="top-right" /> */}
+            {/* Protected Routes */}
+            <Route path="/account" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route path="/me/update" element={<ProtectedRoute><UpdateProfile /></ProtectedRoute>} />
+            <Route path="/password/update" element={<ProtectedRoute><UpdatePassword /></ProtectedRoute>} />
+            <Route path="/shipping" element={<ProtectedRoute><Shipping /></ProtectedRoute>} />
+            <Route path="/order/confirm" element={<ProtectedRoute><ConfirmOrder /></ProtectedRoute>} />
+            <Route path="/orders" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
+            <Route path="/order/:id" element={<ProtectedRoute><OrderDetails /></ProtectedRoute>} />
 
-      <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<Home />} />
-        <Route path="/product/:id" element={<ProductDetails />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:keyword" element={<Products />} />
-        <Route path="/search" element={<Search />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/login" element={<LoginSignUp />} />
-        <Route path="/password/forgot" element={<ForgotPassword />} />
-        <Route path="/password/reset/:token" element={<ResetPassword />} />
-        <Route path="/cart" element={<Cart />} />
+            <Route
+              path="/process/payment"
+              element={
+                <ProtectedRoute>
+                  {stripePromise ? (
+                    <Elements stripe={stripePromise}>
+                      <Payment />
+                    </Elements>
+                  ) : (
+                    <Loader />
+                  )}
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/success" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
 
-        {/* Protected Routes */}
-        <Route path="/account" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/me/update" element={<ProtectedRoute><UpdateProfile /></ProtectedRoute>} />
-        <Route path="/password/update" element={<ProtectedRoute><UpdatePassword /></ProtectedRoute>} />
-        <Route path="/shipping" element={<ProtectedRoute><Shipping /></ProtectedRoute>} />
-        <Route path="/order/confirm" element={<ProtectedRoute><ConfirmOrder /></ProtectedRoute>} />
-        <Route path="/orders" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
-        <Route path="/order/:id" element={<ProtectedRoute><OrderDetails /></ProtectedRoute>} />
+            {/* Admin Routes */}
+            <Route path="/admin/dashboard" element={<ProtectedRoute isAdmin><Dashboard /></ProtectedRoute>} />
+            <Route path="/admin/products" element={<ProtectedRoute isAdmin><ProductList /></ProtectedRoute>} />
+            <Route path="/admin/product" element={<ProtectedRoute isAdmin><NewProduct /></ProtectedRoute>} />
+            <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><UpdateProduct /></ProtectedRoute>} />
+            <Route path="/admin/orders" element={<ProtectedRoute isAdmin><OrderList /></ProtectedRoute>} />
+            <Route path="/admin/order/:id" element={<ProtectedRoute isAdmin><ProcessOrder /></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute isAdmin><UsersList /></ProtectedRoute>} />
+            <Route path="/admin/user/:id" element={<ProtectedRoute isAdmin><UpdateUser /></ProtectedRoute>} />
+            <Route path="/admin/reviews" element={<ProtectedRoute isAdmin><ProductReviews /></ProtectedRoute>} />
 
-        {stripePromise && (
-          <Route path="/process/payment" element={   <ProtectedRoute> <Elements stripe={stripePromise}>   <Payment /> </Elements>   </ProtectedRoute> }/>
-        )}
-        {/* {stripePromise && ( <Elements stripe={stripePromise}> <Routes><Route path="/process/payment" element={   <ProtectedRoute>     <Payment />   </ProtectedRoute>  }/></Routes> </Elements> )} */}
-        {/* <Route path="/process/payment" element={ <ProtectedRoute>   <Elements stripe={stripePromise}>     <Payment /> </Elements> </ProtectedRoute>}/> */}
-
-        <Route path="/success" element={<ProtectedRoute>  <OrderSuccess /></ProtectedRoute>} />
-
-        {/* Admin Routes */}
-        <Route path="/admin/dashboard" element={<ProtectedRoute isAdmin><Dashboard /></ProtectedRoute>} />
-        <Route path="/admin/products" element={<ProtectedRoute isAdmin><ProductList /></ProtectedRoute>} />
-        <Route path="/admin/product" element={<ProtectedRoute isAdmin><NewProduct /></ProtectedRoute>} />
-        <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><UpdateProduct /></ProtectedRoute>} />
-        <Route path="/admin/orders" element={<ProtectedRoute isAdmin><OrderList /></ProtectedRoute>} />
-        <Route path="/admin/order/:id" element={<ProtectedRoute isAdmin><ProcessOrder /></ProtectedRoute>} />
-        <Route path="/admin/users" element={<ProtectedRoute isAdmin><UsersList /></ProtectedRoute>} />
-        <Route path="/admin/user/:id" element={<ProtectedRoute isAdmin><UpdateUser /></ProtectedRoute>} />
-        <Route path="/admin/reviews" element={<ProtectedRoute isAdmin><ProductReviews /></ProtectedRoute>} />
-
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-
-      {/* {location.pathname === "/" && <Footer />} */}
-      {["/", "/products"].includes(location.pathname) && <Footer />}
-      </>
-
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+    </ThemeProvider>
   );
 }
 
 export default App;
-

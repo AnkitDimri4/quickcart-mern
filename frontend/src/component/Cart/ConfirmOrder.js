@@ -2,7 +2,8 @@ import React, { Fragment } from "react";
 import CheckoutSteps from "../Cart/CheckoutSteps";
 import { useSelector } from "react-redux";
 import MetaData from "../layout/MetaData";
-import "./ConfirmOrder.css";
+import { rupees } from "../../utils/catalog";
+import "../../styles/orders.css";
 import { Link, useNavigate } from "react-router-dom"; 
 import { Typography } from "@mui/material";
 
@@ -18,7 +19,7 @@ const ConfirmOrder = () => {
 
   const shippingCharges = subtotal > 1000 ? 0 : 200;
 
-  const tax = subtotal * 0.18;
+  const tax = Math.round(subtotal * 18) / 100;
 
   const totalPrice = subtotal + tax + shippingCharges;
 
@@ -37,7 +38,7 @@ const ConfirmOrder = () => {
       <div className="confirmOrderPage">
         <div>
           <div className="confirmshippingArea">
-            <Typography variant="h6">Shipping Info</Typography>
+            <Typography variant="h6">Going to</Typography>
             <div className="confirmshippingAreaBox">
               <div>
                 <p>Name:</p>
@@ -55,16 +56,16 @@ const ConfirmOrder = () => {
           </div>
 
           <div className="confirmCartItems">
-            <Typography variant="h6">Your Cart Items:</Typography>
+            <Typography variant="h6">What you're buying</Typography>
             <div className="confirmCartItemsContainer">
               {cartItems &&
                 cartItems.map((item) => (
-                  <div key={item.product}>
-                    <img src={item.image} alt="Product" />
-                    <Link to={`/product/${item.product}`}>{item.name}</Link>
+                  <div key={item.product + (item.size || "")}>
+                    <img src={item.image} alt="" />
+                    <Link to={`/product/${item.product}`}>{item.name}{item.size && `, size ${item.size}`}</Link>
                     <span>
-                      {item.quantity} X ₹{item.price} ={" "}
-                      <b>₹{item.price * item.quantity}</b>
+                      {item.quantity} × {rupees(item.price)} ={" "}
+                      <b>{rupees(item.price * item.quantity)}</b>
                     </span>
                   </div>
                 ))}
@@ -74,19 +75,19 @@ const ConfirmOrder = () => {
 
         <div>
           <div className="orderSummary">
-            <Typography variant="h6">Order Summary</Typography>
+            <Typography variant="h6">Summary</Typography>
             <div>
               <div>
                 <p>Subtotal:</p>
-                <span>₹{subtotal}</span>
+                <span>{rupees(subtotal)}</span>
               </div>
               <div>
-                <p>Shipping Charges:</p>
-                <span>₹{shippingCharges}</span>
+                <p>Shipping:</p>
+                <span>{shippingCharges ? rupees(shippingCharges) : "Free"}</span>
               </div>
               <div>
                 <p>GST:</p>
-                <span>₹{tax}</span>
+                <span>{rupees(tax)}</span>
               </div>
             </div>
 
@@ -94,10 +95,12 @@ const ConfirmOrder = () => {
               <p>
                 <b>Total:</b>
               </p>
-              <span>₹{totalPrice}</span>
+              <span>{rupees(totalPrice)}</span>
             </div>
 
-            <button onClick={proceedToPayment}>Proceed To Payment</button>
+            <button type="button" className="btn" onClick={proceedToPayment}>
+              Go to payment
+            </button>
           </div>
         </div>
       </div>

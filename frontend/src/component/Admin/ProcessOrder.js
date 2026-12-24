@@ -10,7 +10,9 @@ import { getOrderDetails, clearErrors, updateOrder } from "../../actions/orderAc
 import { UPDATE_ORDER_RESET } from "../../constants/orderConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./processOrder.css";
+import { rupees } from "../../utils/catalog";
+import "../../styles/orders.css";
+import "./admin.css";
 import { useNavigate } from "react-router-dom";
 
 const ProcessOrder = () => {
@@ -106,7 +108,7 @@ const ProcessOrder = () => {
 
                     <div>
                       <p>Amount:</p>
-                      <span>{order?.totalPrice}</span>
+                      <span>{rupees(order?.totalPrice)}</span>
                     </div>
                   </div>
 
@@ -125,14 +127,14 @@ const ProcessOrder = () => {
                 </div>
 
                 <div className="confirmCartItems">
-                  <Typography>Your Cart Items:</Typography>
+                  <Typography>Items</Typography>
                   <div className="confirmCartItemsContainer">
                     {order?.orderItems?.map((item) => (
-                      <div key={item.product}>
+                      <div key={item.product + (item.size || "")}>
                         <img src={item.image} alt="Product" />
-                        <Link to={`/product/${item.product}`}>{item.name}</Link>{" "}
+                        <Link to={`/product/${item.product}`}>{item.name}{item.size && `, size ${item.size}`}</Link>{" "}
                         <span>
-                          {item.quantity} X ₹{item.price} = <b>₹{item.price * item.quantity}</b>
+                          {item.quantity} × {rupees(item.price)} = <b>{rupees(item.price * item.quantity)}</b>
                         </span>
                       </div>
                     ))}

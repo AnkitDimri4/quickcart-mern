@@ -89,6 +89,15 @@ npm start
 
 ---
 
+## Sample products
+
+When the database is new (no products and no accounts), the server adds the 20 sample products in
+`seed.js`, with their pictures from `samples/`. It never touches a shop that's in use.
+An admin can add the ones that aren't there yet with **Add sample products** on the admin Products page
+(`POST /api/v1/admin/products/samples`).
+
+---
+
 ##  API Base URL
 
 ```

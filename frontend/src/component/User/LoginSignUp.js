@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useEffect } from "react";
+import "../../styles/forms.css";
 import "./LoginSignUp.css";
 import Loader from "../layout/Loader/Loader";
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -33,7 +34,7 @@ const LoginSignUp = () => {
   const [user, setUser] = useState({ name: "", email: "", password: "" });
   const { name, email, password } = user;
 
-  const [avatar, setAvatar] = useState("/Profile.png");
+  const [avatar, setAvatar] = useState("");
   const [avatarPreview, setAvatarPreview] = useState("/Profile.png");
 
   const redirect =
@@ -65,7 +66,7 @@ const LoginSignUp = () => {
           setAvatar(reader.result);
         }
       };
-      reader.readAsDataURL(e.target.files[0]);
+      if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
     } else {
       setUser({ ...user, [e.target.name]: e.target.value });
     }
@@ -78,7 +79,7 @@ const LoginSignUp = () => {
     }
 
     if (isAuthenticated) {
-      navigate(redirect);
+      navigate(redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : "/account");
     }
   }, [dispatch, error, isAuthenticated, navigate, redirect]);
 
@@ -87,39 +88,33 @@ const LoginSignUp = () => {
       {loading ? (
         <Loader />
       ) : (
-        <div className="LoginSignUpContainer">
-          <div className="LoginSignUpBox">
-            <h2 className="authHeading">
-              {activeTab === "login" ? "Welcome Back" : "Create Account"}
-            </h2>
+        <div className="signInPage">
+          <div className="signInArt" aria-hidden="true">
+            <span>Hello</span>
+          </div>
+          <div className="signInForms">
+            <h1 className="formTitle">{activeTab === "login" ? "Welcome back" : "Make an account"}</h1>
 
             {/* TABS */}
             <div className="authTabs">
-              <span
-                className={activeTab === "login" ? "activeTab" : ""}
-                onClick={() => setActiveTab("login")}
-              >
-                Login
-              </span>
+              <button type="button" aria-pressed={activeTab === "login"} onClick={() => setActiveTab("login")}>
+                Sign in
+              </button>
 
-              <span className="divider">|</span>
-
-              <span
-                className={activeTab === "register" ? "activeTab" : ""}
-                onClick={() => setActiveTab("register")}
-              >
-                Register
-              </span>
+              <button type="button" aria-pressed={activeTab === "register"} onClick={() => setActiveTab("register")}>
+                New here
+              </button>
             </div>
 
             {/* LOGIN FORM */}
             {activeTab === "login" && (
-              <form className="loginForm" onSubmit={loginSubmit}>
+              <form className="form" onSubmit={loginSubmit}>
                 <div>
                   <MailOutlineIcon />
                   <input
                     type="email"
                     placeholder="Email"
+                    aria-label="Email"
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
@@ -131,16 +126,17 @@ const LoginSignUp = () => {
                   <input
                     type="password"
                     placeholder="Password"
+                    aria-label="Password"
                     required
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                   />
                 </div>
 
-                <Link to="/password/forgot">Forget Password ?</Link>
+                <Link to="/password/forgot">Forgot your password?</Link>
 
-                <button type="submit" className="loginBtn">
-                  Login
+                <button type="submit" className="btn">
+                  Sign in
                 </button>
               </form>
             )}
@@ -148,7 +144,7 @@ const LoginSignUp = () => {
             {/* REGISTER FORM */}
             {activeTab === "register" && (
               <form
-                className="signUpForm"
+                className="form"
                 encType="multipart/form-data"
                 onSubmit={registerSubmit}
               >
@@ -157,6 +153,9 @@ const LoginSignUp = () => {
                   <input
                     type="text"
                     placeholder="Name"
+                    aria-label="Name"
+                    minLength="4"
+                    maxLength="30"
                     required
                     name="name"
                     value={name}
@@ -169,6 +168,7 @@ const LoginSignUp = () => {
                   <input
                     type="email"
                     placeholder="Email"
+                    aria-label="Email"
                     required
                     name="email"
                     value={email}
@@ -180,7 +180,9 @@ const LoginSignUp = () => {
                   <LockOpenIcon />
                   <input
                     type="password"
-                    placeholder="Password"
+                    placeholder="Password, 8 characters or more"
+                    aria-label="Password, 8 characters or more"
+                    minLength="8"
                     required
                     name="password"
                     value={password}
@@ -188,7 +190,7 @@ const LoginSignUp = () => {
                   />
                 </div>
 
-                <div id="registerImage">
+                <div className="avatarPick">
                   <img src={avatarPreview} alt="Avatar Preview" />
                   <input
                     type="file"
@@ -198,8 +200,8 @@ const LoginSignUp = () => {
                   />
                 </div>
 
-                <button type="submit" className="signUpBtn">
-                  Register
+                <button type="submit" className="btn">
+                  Create account
                 </button>
               </form>
             )}

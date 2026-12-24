@@ -1,55 +1,185 @@
-.speedDial {
-  position: fixed;
-  right: 3vmax;
-  top: 3vmax;
-  animation: floatIn 0.6s ease forwards;
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 13, 19, 0.95);
+  border-bottom: 1px solid var(--line);
 }
 
-@keyframes floatIn {
-  from {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(40);
-  }
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 72px;
 }
 
-.speedDialIcon {
-  width: 54px;
-  height: 54px; 
+.wordmark {
+  font: 600 1.15rem/1 var(--display);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--signal);
+}
+
+.siteNav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.siteNav a {
+  color: var(--soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.siteNav a:hover {
+  color: var(--text);
+}
+
+.siteNav a.active {
+  color: var(--text);
+  border-color: var(--signal);
+}
+
+.headerSearch {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(300px, 100%);
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--soft);
+}
+
+.headerSearch:focus-within {
+  border-color: var(--ice);
+}
+
+.headerSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+}
+
+.headerSearch input::placeholder {
+  color: var(--soft);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.iconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  background: var(--raised);
+}
+
+.cartCount {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font: 700 12px/20px var(--body);
+  text-align: center;
+}
+
+.signIn {
+  padding: 10px 6px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.signIn:hover {
+  color: var(--signal);
+}
+
+.avatarBtn {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.avatarBtn img {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  transition: all 0.9s ease-in;
 }
 
-.speedDialIcon:hover {
-  transform: scale(1.3);
+.menuBtn {
+  display: none;
 }
 
-.menuBurger {
-  width: 40px;
-  height: 40px;
-  position: fixed;
-  top: 30px;
-  left: 30 px;
+@media (max-width: 860px) {
+  .headerRow {
+    height: 64px;
+  }
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  border-radius: 50%; 
-  cursor: pointer;
-  z-index: 1000;
-  transform: scale(0.6);
+  .menuBtn {
+    display: grid;
+  }
 
-  transition: all 0.5s ease;
-  box-shadow: 0 10px 40px rgba(231, 229, 229, 0.904);
-}
-.menuBurger:hover {
-  transform: scale(0.9);
-    backdrop-filter: blur(30px);
-  box-shadow: 0 20 45px rgba(225, 220, 220, 0.818);
+  .siteNav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 16px 20px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .siteNav.open {
+    display: flex;
+  }
+
+  .siteNav a {
+    font-size: 1.1rem;
+    padding: 12px 0;
+  }
+
+  .headerSearch {
+    order: -1;
+    width: 100%;
+    margin: 0 0 8px;
+    height: 50px;
+  }
 }

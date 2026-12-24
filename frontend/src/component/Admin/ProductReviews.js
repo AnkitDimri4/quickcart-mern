@@ -1,6 +1,6 @@
 import React, { Fragment, useEffect, useState } from "react";
 import { DataGrid } from "@mui/x-data-grid"; // MUI v5 DataGrid
-import "./productReviews.css";
+import "./admin.css";
 import { useSelector, useDispatch } from "react-redux";
 import { clearErrors, getAllReviews, deleteReviews } from "../../actions/productAction";
 import { Button } from "@mui/material"; 
@@ -58,21 +58,21 @@ const ProductReviews = () => {
   }, [dispatch, error, deleteError, isDeleted, navigate, productId]);
 
   const columns = [
-    { field: "id", headerName: "Review ID", minWidth: 200, flex: 0.5 },
-    { field: "user", headerName: "User", minWidth: 200, flex: 0.6 },
-    { field: "comment", headerName: "Comment", minWidth: 350, flex: 1 },
+    { field: "id", headerName: "Review ID", minWidth: 150, flex: 0.5 },
+    { field: "user", headerName: "User", minWidth: 150, flex: 0.6 },
+    { field: "comment", headerName: "Comment", minWidth: 150, flex: 1 },
     {
       field: "rating",
       headerName: "Rating",
       type: "number",
-      minWidth: 180,
+      minWidth: 110,
       flex: 0.4,
       cellClassName: (params) => (params.value >= 3 ? "greenColor" : "redColor"),
     },
     {
       field: "actions",
       headerName: "Actions",
-      minWidth: 150,
+      minWidth: 110,
       flex: 0.3,
       sortable: false,
       renderCell: (params) => (
@@ -94,13 +94,13 @@ const ProductReviews = () => {
 
   return (
     <Fragment>
-      <MetaData title="ALL REVIEWS - Admin" />
+      <MetaData title="Reviews - Admin" />
 
       <div className="dashboard">
         <SideBar />
         <div className="productReviewsContainer">
           <form className="productReviewsForm" onSubmit={productReviewsSubmitHandler}>
-            <h1 className="productReviewsFormHeading">ALL REVIEWS</h1>
+            <h1 className="productReviewsFormHeading">Reviews</h1>
 
             <div>
               <StarIcon />
@@ -126,12 +126,13 @@ const ProductReviews = () => {
             <DataGrid
               rows={rows}
               columns={columns}
-              pageSize={10}
-              disableSelectionOnClick
+              initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+            pageSizeOptions={[10, 25]}
+              disableRowSelectionOnClick
               autoHeight
             />
           ) : (
-            <h1 className="productReviewsFormHeading">No Reviews Found</h1>
+            <p>Paste a product's ID to see its reviews.</p>
           )}
         </div>
       </div>

@@ -1,108 +1,58 @@
 const mongoose = require("mongoose");
+const { ORDER_STATUSES } = require("../utils/catalog");
 
-const orderSchema = new mongoose.Schema({
-  shippingInfo: {
-    address: {
-      type: String,
-      required: true,
-    },
-    city: {
-      type: String,
-      required: true,
-    },
+const text = (maxLength) => ({ type: String, required: true, trim: true, maxLength });
+const money = { type: Number, required: true, default: 0, min: 0 };
 
-    state: {
+const orderSchema = new mongoose.Schema(
+  {
+    shippingInfo: {
+      address: text(300),
+      city: text(100),
+      state: text(100),
+      country: text(100),
+      // Text, not numbers: codes and phone numbers can start with 0 or +
+      pinCode: { ...text(12), match: [/^[A-Za-z0-9 -]{3,12}$/, "Please enter a valid PIN code"] },
+      phoneNo: { ...text(16), match: [/^\+?[0-9 -]{7,16}$/, "Please enter a valid phone number"] },
+    },
+    // The name, price and picture are copied, so an old order still reads right after the
+    // product changes
+    orderItems: {
+      type: [
+        {
+          name: { type: String, required: true },
+          price: { type: Number, required: true, min: 0 },
+          quantity: { type: Number, required: true, min: 1, validate: [Number.isInteger, "Quantity must be a whole number"] },
+          image: { type: String, required: true },
+          size: { type: String, trim: true, maxLength: 12 }, // only for a product that has sizes
+          product: { type: mongoose.Schema.ObjectId, ref: "Product", required: true },
+        },
+      ],
+      validate: [(list) => list.length > 0, "An order needs at least one product"],
+    },
+    user: { type: mongoose.Schema.ObjectId, ref: "User", required: true },
+    paymentInfo: {
+      id: { type: String, required: true },
+      status: { type: String, required: true },
+    },
+    paidAt: { type: Date, required: true },
+    itemsPrice: money,
+    taxPrice: money,
+    shippingPrice: money,
+    totalPrice: money,
+    orderStatus: {
       type: String,
       required: true,
+      enum: { values: ORDER_STATUSES, message: "{VALUE} isn't an order status" },
+      default: "Processing",
     },
+    shippedAt: Date,
+    deliveredAt: Date,
+  },
+  { timestamps: true }
+);
 
-    country: {
-      type: String,
-      required: true,
-    },
-    pinCode: {
-      type: Number,
-      required: true,
-    },
-    phoneNo: {
-      type: Number,
-      required: true,
-    },
-  },
-  orderItems: [
-    {
-      name: {
-        type: String,
-        required: true,
-      },
-      price: {
-        type: Number,
-        required: true,
-      },
-      quantity: {
-        type: Number,
-        required: true,
-      },
-      image: {
-        type: String,
-        required: true,
-      },
-      product: {
-        type: mongoose.Schema.ObjectId,
-        ref: "Product",
-        required: true,
-      },
-    },
-  ],
-  user: {
-    type: mongoose.Schema.ObjectId,
-    ref: "User",
-    required: true,
-  },
-  paymentInfo: {
-    id: {
-      type: String,
-      required: true,
-    },
-    status: {
-      type: String,
-      required: true,
-    },
-  },
-  paidAt: {
-    type: Date,
-    required: true,
-  },
-  itemsPrice: {
-    type: Number,
-    required: true,
-    default: 0,
-  },
-  taxPrice: {
-    type: Number,
-    required: true,
-    default: 0,
-  },
-  shippingPrice: {
-    type: Number,
-    required: true,
-    default: 0,
-  },
-  totalPrice: {
-    type: Number,
-    required: true,
-    default: 0,
-  },
-  orderStatus: {
-    type: String,
-    required: true,
-    default: "Processing",
-  },
-  deliveredAt: Date,
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+orderSchema.index({ user: 1, createdAt: -1 }); // a customer's own orders, newest first
+orderSchema.index({ orderStatus: 1, createdAt: -1 });
 
 module.exports = mongoose.model("Order", orderSchema);

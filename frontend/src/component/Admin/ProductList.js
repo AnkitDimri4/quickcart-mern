@@ -1,6 +1,8 @@
-import React, { Fragment, useEffect } from "react";
+import React, { Fragment, useEffect, useState } from "react";
+import axios from "../../axiosIn";
 import { DataGrid } from "@mui/x-data-grid"; 
-import "./productList.css";
+import "./admin.css";
+import { rupees } from "../../utils/catalog";
 import { useSelector, useDispatch } from "react-redux";
 import { clearErrors, getAdminProduct, deleteProduct } from "../../actions/productAction";
 import { Link, useNavigate } from "react-router-dom"; 
@@ -19,6 +21,19 @@ const ProductList = () => {
 
   const { error, products } = useSelector((state) => state.products);
   const { error: deleteError, isDeleted } = useSelector((state) => state.product);
+
+  const [adding, setAdding] = useState(false);
+  const addSamples = async () => {
+    setAdding(true);
+    try {
+      const { data } = await axios.post("/api/v1/admin/products/samples");
+      toast.success(data.added ? `Added ${data.added} sample products` : "The sample products are already here");
+      dispatch(getAdminProduct());
+    } catch (err) {
+      toast.error(err.response?.data?.message || "That didn't reach the shop. Please try again.");
+    }
+    setAdding(false);
+  };
 
   const deleteProductHandler = (id) => {
     dispatch(deleteProduct(id));
@@ -45,15 +60,15 @@ const ProductList = () => {
   }, [dispatch, error, deleteError, isDeleted, navigate]);
 
   const columns = [
-    { field: "id", headerName: "Product ID", minWidth: 200, flex: 0.5 , headerClassName: "superHeader"},
-    { field: "name", headerName: "Name", minWidth: 350, flex: 1 , headerClassName: "superHeader" },
-    { field: "stock", headerName: "Stock", type: "number", minWidth: 150, flex: 0.3 , headerClassName: "superHeader"},
-    { field: "price", headerName: "Price", type: "number", minWidth: 270, flex: 0.5, headerClassName: "superHeader" },
+    { field: "id", headerName: "Product ID", minWidth: 150, flex: 0.5 , headerClassName: "superHeader"},
+    { field: "name", headerName: "Name", minWidth: 150, flex: 1 , headerClassName: "superHeader" },
+    { field: "stock", headerName: "Stock", type: "number", minWidth: 110, flex: 0.3 , headerClassName: "superHeader"},
+    { field: "price", valueFormatter: ({ value }) => rupees(value), headerName: "Price", type: "number", minWidth: 110, flex: 0.5, headerClassName: "superHeader" },
     {
       field: "actions",
       headerName: "Actions",
       headerClassName: "superHeader",
-      minWidth: 150,
+      minWidth: 110,
       flex: 0.3,
       sortable: false,
       renderCell: (params) => (
@@ -80,16 +95,22 @@ const ProductList = () => {
 
   return (
     <Fragment>
-      <MetaData title="ALL PRODUCTS - Admin" />
+      <MetaData title="Products - Admin" />
       <div className="dashboard">
         <SideBar />
         <div className="productListContainer">
-          <h1 id="productListHeading">ALL PRODUCTS</h1>
+          <div className="adminHead">
+            <h1 id="productListHeading">Products</h1>
+            <button type="button" className="btn quiet" disabled={adding} onClick={addSamples}>
+              {adding ? "Adding..." : "Add sample products"}
+            </button>
+          </div>
           <DataGrid
             rows={rows}
             columns={columns}
-            pageSize={10}
-            disableSelectionOnClick
+            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
+            pageSizeOptions={[10, 25]}
+            disableRowSelectionOnClick
             autoHeight
             className="dataGrid"
           />

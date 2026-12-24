@@ -1,5 +1,5 @@
 import React, { Fragment, useState, useEffect } from "react";
-import "./ResetPassword.css";
+import "../../styles/forms.css";
 import Loader from "../layout/Loader/Loader";
 import { useDispatch, useSelector } from "react-redux";
 import { clearErrors, resetPassword } from "../../actions/userAction";
@@ -51,12 +51,12 @@ const ResetPassword = () => {
       ) : (
         <Fragment>
           <MetaData title="Change Password" />
-          <div className="resetPasswordContainer">
-            <div className="resetPasswordBox">
-              <h2 className="resetPasswordHeading">Update Password</h2>
+          <div className="formPage">
+            <div className="formCard">
+              <h1 className="formTitle">Choose a new password</h1>
 
               <form
-                className="resetPasswordForm"
+                className="form"
                 onSubmit={resetPasswordSubmit}
               >
                 <div>
@@ -64,28 +64,28 @@ const ResetPassword = () => {
                   <input
                     type="password"
                     placeholder="New Password"
+                    aria-label="New Password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
 
-                <div className="loginPassword">
+                <div>
                   <LockIcon />
                   <input
                     type="password"
                     placeholder="Confirm Password"
+                    aria-label="Confirm Password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                   />
                 </div>
 
-                <input
-                  type="submit"
-                  value="Update"
-                  className="resetPasswordBtn"
-                />
+                <button type="submit" className="btn">
+                  Save password
+                </button>
               </form>
             </div>
           </div>

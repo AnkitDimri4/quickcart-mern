@@ -26,16 +26,14 @@ const Profile = () => {
           <div className="profileContainer">
             <div className="profileCard">
               <div className="profileLeft">
-                <h1>My Profile</h1>
-                <img src={user?.avatar?.url} alt={user?.name} />
-                <Link to="/me/update">Edit Profile</Link>
+                
+                <img src={user?.avatar?.url || "/Profile.png"} alt="" />
+                <h1>{user?.name}</h1>
+                <Link to="/me/update">Edit profile</Link>
               </div>
 
               <div className="profileRight">
-                <div className="profileInfo">
-                  <h4>Full Name</h4>
-                  <p>{user?.name}</p>
-                </div>
+                
 
                 <div className="profileInfo">
                   <h4>Email</h4>
@@ -43,13 +41,13 @@ const Profile = () => {
                 </div>
 
                 <div className="profileInfo">
-                  <h4>Joined On</h4>
+                  <h4>Here since</h4>
                   <p>{user?.createdAt?.substring(0, 10)}</p>
                 </div>
 
                 <div className="profileActions">
-                  <Link to="/orders">My Orders</Link>
-                  <Link to="/password/update">Change Password</Link>
+                  <Link to="/orders">Your orders</Link>
+                  <Link to="/password/update">Change password</Link>
                 </div>
               </div>
             </div>

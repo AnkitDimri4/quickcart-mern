@@ -1,0 +1,179 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 44px;
+  width: var(--wide);
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.sidebar {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+
+.sidebar .MuiListItemButton-root {
+  border-radius: 14px;
+}
+
+.sidebar .MuiListItemIcon-root {
+  min-width: 40px;
+}
+
+.dashboardContainer h1,
+.productListContainer h1,
+.productReviewsContainer h1,
+.createProductForm h1,
+.updateOrderForm h1 {
+  margin-bottom: 24px;
+  font: 600 clamp(1.7rem, 3.6vw, 2.6rem) / 1.15 var(--display);
+  letter-spacing: -0.05em;
+}
+
+.adminHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-bottom: 24px;
+}
+
+.dashboardSummary {
+  display: grid;
+  grid-template-columns: 1.4fr 2fr;
+  gap: 14px;
+}
+
+.dashboardSummary > div:first-child,
+.dashboardSummaryBox2 a {
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.dashboardSummary > div:first-child {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+.dashboardSummary strong,
+.dashboardSummaryBox2 p:last-child {
+  font: 600 1.9rem/1.4 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboardSummaryBox2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.dashboardSummaryBox2 a:hover {
+  background: var(--raised);
+}
+
+.dashboardSummaryBox2 p:first-child {
+  color: var(--soft);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.charts > div {
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.createProductForm,
+.updateOrderForm {
+  max-width: 620px;
+}
+
+.dashboard .confirmOrderPage {
+  width: 100%;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 40px;
+}
+
+.updateOrderForm h1 {
+  font-size: 1.5rem;
+}
+
+.updateOrderForm > div,
+.productReviewsForm > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  margin-bottom: 14px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  color: var(--soft);
+}
+
+.updateOrderForm select,
+.productReviewsForm input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+}
+
+.updateOrderForm option {
+  background: var(--panel);
+}
+
+.productReviewsForm {
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.imagePreviewContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.imagePreviewContainer img {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--raised);
+}
+
+@media (max-width: 960px) {
+  .dashboard,
+  .dashboard .confirmOrderPage,
+  .dashboardSummary,
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard {
+    gap: 24px;
+  }
+
+  .sidebar {
+    position: static;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .dashboardSummaryBox2 a {
+    padding: 16px;
+  }
+}
