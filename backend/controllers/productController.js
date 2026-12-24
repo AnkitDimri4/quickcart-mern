@@ -94,7 +94,7 @@ exports.getKinds = catchAsyncErrors(async (req, res, next) => {
     CATEGORIES.map(async (category) => {
       const [count, example] = await Promise.all([
         Product.countDocuments({ category }),
-        Product.findOne({ category }).sort({ featured: -1, createdAt: -1 }).select("name accent images"),
+        Product.findOne({ category }).sort({ featured: -1, createdAt: -1 }).select("name category accent images"),
       ]);
       return { category, count, example };
     })
