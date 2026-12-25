@@ -14,7 +14,7 @@
 }
 
 .sidebar .MuiListItemButton-root {
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .sidebar .MuiListItemIcon-root {
@@ -27,8 +27,8 @@
 .createProductForm h1,
 .updateOrderForm h1 {
   margin-bottom: 24px;
-  font: 600 clamp(1.7rem, 3.6vw, 2.6rem) / 1.15 var(--display);
-  letter-spacing: -0.05em;
+  font: 820 clamp(2.8rem, 5.4vw, 4.8rem)/0.92 var(--display);
+  font-stretch: 68%;
 }
 
 .adminHead {
@@ -55,8 +55,8 @@
 }
 
 .dashboardSummary > div:first-child {
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--text);
+  color: #fff;
 }
 
 .dashboardSummary strong,
@@ -117,7 +117,7 @@
   margin-bottom: 14px;
   padding: 0 16px;
   border: 1px solid var(--line-strong);
-  border-radius: 16px;
+  border-radius: var(--radius);
   color: var(--soft);
 }
 
@@ -150,7 +150,7 @@
 .imagePreviewContainer img {
   width: 84px;
   height: 84px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   object-fit: cover;
   background: var(--raised);
 }
@@ -193,7 +193,7 @@
   min-height: 64px;
   padding: 0 20px;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--panel);
   text-align: left;
   cursor: pointer;
@@ -221,7 +221,7 @@
   margin: 16px 0 24px;
   padding: 12px;
   border: 1px solid var(--line-strong);
-  border-radius: 18px;
+  border-radius: var(--radius);
   overflow-y: auto;
 }
 
@@ -236,7 +236,7 @@
   gap: 12px;
   min-height: 44px;
   padding: 0 8px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
@@ -247,7 +247,7 @@
 .pickProducts input {
   width: 18px;
   height: 18px;
-  accent-color: var(--signal);
+  accent-color: var(--green);
 }
 
 .pickProducts b {

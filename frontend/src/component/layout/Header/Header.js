@@ -30,19 +30,18 @@ const Header = () => {
     <header className="siteHeader">
       <div className="wrap headerRow">
         <Link to="/" className="wordmark" aria-label="QuickCart, home">
-          Quick<span>Cart</span>
+          QuickCart
         </Link>
 
         <nav id="siteNav" className={open ? "siteNav open" : "siteNav"} aria-label="Main">
           <NavLink to="/products">Shop</NavLink>
           <NavLink to="/collections">Collections</NavLink>
           <NavLink to="/about">About</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
           <form className="headerSearch" role="search" onSubmit={search}>
             <SearchIcon fontSize="small" />
             <input
               type="search"
-              placeholder="Search products"
+              placeholder="Search"
               aria-label="Search products"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}

@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import MetaData from "../MetaData";
+import ApartWindow from "./ApartWindow";
+import "../../Product/Products.css";
 import "./About.css";
 
 const PARTS = [
@@ -11,15 +13,28 @@ const PARTS = [
 ];
 
 const About = () => (
-  <div className="wrap aboutPage">
+  <div className="aboutPage">
     <MetaData title="About | QuickCart" />
-    <h1>A whole shop, built from scratch.</h1>
-    <p className="aboutLead">
+    <div className="wrap aboutTop">
+      <h1 className="shopTitle">A whole shop, built from scratch.</h1>
+      <p className="aboutLead">
       QuickCart is a working online store made with MongoDB, Express, React and Node.js. Everything runs, from the
       first search to the last order status. It's a demo, so nothing is really sold or sent.
-    </p>
+      </p>
+    </div>
 
-    <dl className="ruledList">
+    <figure className="aboutWindow">
+      <ApartWindow />
+      <figcaption className="wrap">
+        <h2>Every window is a set of flat pictures.</h2>
+        <p>
+          They stand at their real depth behind the glass, so walking past makes them shift the way real things do. The
+          browser does it with CSS alone, without a 3D library.
+        </p>
+      </figcaption>
+    </figure>
+
+    <dl className="wrap ruledList">
       {PARTS.map(([name, text]) => (
         <div key={name}>
           <dt>{name}</dt>
@@ -28,8 +43,8 @@ const About = () => (
       ))}
     </dl>
 
-    <p className="aboutCredits">
-      The product pictures were made for this shop from free 3D models. The running shoe is by Shopify, and the
+    <p className="wrap aboutCredits">
+      The product photos and the street were made for this shop from free 3D models. The running shoe is by Shopify, and the
       chronograph and the sunglasses are by Darmstadt Graphics Group, all{" "}
       <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
         CC BY 4.0
@@ -44,7 +59,7 @@ const About = () => (
       </a>
     </p>
 
-    <div className="aboutMaker">
+    <div className="wrap aboutMaker">
       <h2>Made by Ankit Dimri</h2>
       <div>
         <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer" className="btn">

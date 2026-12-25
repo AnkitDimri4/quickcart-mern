@@ -1,18 +1,20 @@
-import React, { Fragment, useEffect } from "react";
-import { DataGrid } from "@mui/x-data-grid";
-import { rupees } from "../../utils/catalog";
-import "../../styles/orders.css";
-import { useSelector, useDispatch } from "react-redux";
-import { clearErrors, myOrders } from "../../actions/orderAction";
-import Loader from "../layout/Loader/Loader";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import MetaData from "../layout/MetaData";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { clearErrors, myOrders } from "../../actions/orderAction";
+import { rupees } from "../../utils/catalog";
+import Loader from "../layout/Loader/Loader";
+import MetaData from "../layout/MetaData";
+import WallNotice from "../layout/WallNotice";
+import Photo from "../Product/Photo";
+import "../Product/Products.css";
+import "../../styles/orders.css";
+
+const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 const MyOrders = () => {
   const dispatch = useDispatch();
-
   const { loading, error, orders } = useSelector((state) => state.myOrders);
 
   useEffect(() => {
@@ -23,79 +25,45 @@ const MyOrders = () => {
     dispatch(myOrders());
   }, [dispatch, error]);
 
-  const columns = [
-    { field: "id", headerName: "Order ID", minWidth: 300, flex: 1, headerClassName: "superHeader" },
-    {
-      field: "status",
-      headerName: "Status",
-      headerClassName: "superHeader",
-      minWidth: 150,
-      flex: 0.5,
-      cellClassName: (params) =>
-        params.value === "Delivered" ? "greenColor" : "redColor",
-    },
-    {
-      field: "itemsQty",
-      headerName: "Items Qty",
-      type: "number",
-      headerClassName: "superHeader",
-      minWidth: 150,
-      flex: 0.3,
-    },
-    {
-      field: "amount",
-      headerName: "Amount",
-      headerClassName: "superHeader",
-      type: "number",
-      minWidth: 150,
-      flex: 0.5,
-      valueFormatter: ({ value }) => rupees(value),
-    },
-    {
-      field: "actions",
-      headerName: "Actions",
-      headerClassName: "superHeader",
-      minWidth: 150,
-      flex: 0.3,
-      sortable: false,
-      renderCell: (params) => (
-        <Link to={`/order/${params.row.id}`}>
-          Open
+  if (loading || !orders) return <Loader />;
+  if (orders.length === 0) {
+    return (
+      <WallNotice page="Your orders" title="No orders yet.">
+        <p>When you buy something, you can follow it from here.</p>
+        <Link to="/products" className="btn light">
+          Go to the shop
         </Link>
-      ),
-    },
-  ];
-
-  const rows = orders?.map((item) => ({
-    id: item._id,
-    itemsQty: item.orderItems.length,
-    status: item.orderStatus,
-    amount: item.totalPrice,
-  })) || [];
+      </WallNotice>
+    );
+  }
 
   return (
-    <Fragment>
-      <MetaData title={"Your orders | QuickCart"} />
-
-      {loading ? (
-        <Loader />
-      ) : (
-        <div className="wrap ordersPage">
-          <h1 className="shopTitle">Your orders</h1>
-
-          <DataGrid
-            rows={rows}
-            columns={columns}
-            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
-            pageSizeOptions={[10, 25]}
-            autoHeight
-            localeText={{ noRowsLabel: "No orders yet" }}
-            disableRowSelectionOnClick
-            className="myOrdersTable"
-          />
-        </div>
-      )}
-    </Fragment>
+    <div className="wrap shopPage">
+      <MetaData title="Your orders | QuickCart" />
+      <h1 className="shopTitle">Your orders</h1>
+      <ul className="orderList">
+        {orders.map(({ _id, orderItems, createdAt, orderStatus, totalPrice }) => (
+          <li key={_id}>
+            <Link to={`/order/${_id}`}>
+              <span className="orderPictures">
+                {orderItems.slice(0, 4).map((item, i) => (
+                  <Photo key={`${item.product}${i}`} src={item.image} width="960" height="1200" />
+                ))}
+              </span>
+              <span className="orderWords">
+                <strong>
+                  {orderItems[0].name}
+                  {orderItems.length > 1 && ` and ${orderItems.length - 1} more`}
+                </strong>
+                {day.format(new Date(createdAt))}
+              </span>
+              <span className={orderStatus === "Delivered" ? "orderState there" : "orderState"}>{orderStatus}</span>
+              <b>{rupees(totalPrice)}</b>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };
 

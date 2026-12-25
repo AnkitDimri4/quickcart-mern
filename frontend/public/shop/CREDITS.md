@@ -20,4 +20,7 @@ All three are in https://github.com/KhronosGroup/glTF-Sample-Assets
 
 ## Made for QuickCart
 
-- `headphones-*`, `phone-*`, and the clothes (`*.svg`)
+- `headphones-*`, `phone-*`, and the shop street itself (`street/`): its walls, windows, floors and lights
+
+Every photo was set up, lit and rendered in Blender for this shop. Only the five sample collections have a
+window on the street; any other collection is shown with the photos of its products.

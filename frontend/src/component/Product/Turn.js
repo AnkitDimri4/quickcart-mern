@@ -4,8 +4,8 @@ import "./Turn.css";
 const file = (folder, i) => `${folder}/${String(i + 1).padStart(2, "0")}.webp`;
 
 // The product, photographed all the way round. Dragging sideways, or the arrow keys, turns it.
-// The pictures load when it comes near the screen.
-const Turn = ({ folder, frames, name }) => {
+// `still` is the same view as the first picture, only sharper. The rest load when it's near the screen.
+const Turn = ({ folder, frames, still, name }) => {
   const box = useRef(null);
   const drag = useRef(null);
   const [near, setNear] = useState(false);
@@ -72,7 +72,7 @@ const Turn = ({ folder, frames, name }) => {
       onPointerCancel={up}
       onKeyDown={key}
     >
-      {near && <img src={file(folder, at)} alt="" width="640" height="640" draggable="false" />}
+      <img src={at === 0 ? still : file(folder, at)} alt="" width="960" height="1200" draggable="false" />
       <p>{ready ? "Drag to turn it" : "Loading every side"}</p>
     </div>
   );

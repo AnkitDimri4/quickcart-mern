@@ -5,7 +5,6 @@ const imageSchema = new mongoose.Schema({
   public_id: { type: String, required: true },
   url: { type: String, required: true },
   // True for a picture with no background, which can stand in front of large type
-  cutout: { type: Boolean, default: false },
 });
 
 const reviewSchema = new mongoose.Schema(

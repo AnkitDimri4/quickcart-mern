@@ -1,151 +1,86 @@
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 32px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 44px 16px;
 }
 
 .productCard {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
 }
 
-/* The heart sits on the picture, but isn't part of the link */
+.cardLink {
+  display: block;
+  text-decoration: none;
+}
+
+/* The heart and the add button aren't part of the link */
 .productCard > .saveBtn {
   position: absolute;
   top: 10px;
   right: 10px;
 }
 
+.cardLink .priceTag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-size: 1.05rem;
+}
+
 @media (hover: hover) {
+  .cardLink:hover .shot img {
+    transform: scale(1.04);
+  }
+
   .cardLink:hover .two img {
     opacity: 0;
   }
 
-  .cardLink:hover .two .stageSecond {
+  .cardLink:hover .two .shotSecond {
     opacity: 1;
   }
 }
 
-.cardOffer {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #fff;
-  color: #0e1116;
-  font-size: 0.9rem;
-  font-weight: 650;
+.productCard h3 {
+  margin-top: 14px;
+  padding-right: 92px;
+  font: 640 1.08rem/1.3 var(--body);
+  letter-spacing: 0;
 }
 
-.cardColours {
+.cardMore {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  padding-right: 92px;
+  color: var(--soft);
+  font-size: 0.95rem;
 }
 
-.cardColours i {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+.cardMore span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardMore .cardColours i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(20, 23, 28, 0.35);
   border-radius: 50%;
 }
 
-.cardLink {
-  flex: 1;
-  text-decoration: none;
-}
-
-.productCard .stageBox {
-  aspect-ratio: 1 / 1.08;
-  margin-bottom: 14px;
-  border-radius: var(--radius);
-}
-
-.cardLink:hover .stageBox img {
-  transform: scale(1.07) rotate(-2deg);
-}
-
-.cardLink:hover .stageWord,
-.cardLink:focus-visible .stageWord {
-  opacity: 1;
-  transform: translate(-12%, -55%);
-}
-
-/* One product gets a tile as big as four */
-@media (min-width: 1000px) {
-  .productCard.big {
-    grid-area: span 2 / span 2;
-  }
-
-  .productCard.big .cardLink {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .productCard.big .stageBox {
-    flex: 1;
-    aspect-ratio: auto;
-    min-height: 0;
-  }
-
-  .productCard.big img {
-    position: absolute;
-    inset: 0;
-  }
-
-  .productCard.big h3 {
-    font: 600 1.6rem/1.2 var(--display);
-    letter-spacing: -0.04em;
-  }
-}
-
-.cardBrand {
-  color: var(--soft);
-  font-size: 0.9rem;
-}
-
-.productCard h3 {
-  font: 600 1.06rem/1.35 var(--body);
-  letter-spacing: -0.01em;
-}
-
-.cardRating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  color: var(--soft);
-  font-size: 0.85rem;
-}
-
-.cardFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  margin-top: 6px;
-}
-
-.cardPrice s {
-  margin-left: 8px;
-  color: var(--soft);
-  font-size: 0.92rem;
-  font-weight: 400;
-}
-
-.cardPrice {
-  font-size: 1.1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
 .cardAdd {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   display: grid;
   place-items: center;
   min-width: 44px;
   height: 44px;
+  padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: none;
@@ -153,29 +88,28 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
-a.cardAdd {
-  padding: 0 16px;
+a.cardAdd,
+.cardAdd:disabled {
+  padding: 0 15px;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 620;
   text-decoration: none;
 }
 
 .cardAdd:hover:not(:disabled) {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--signal-ink);
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }
 
 .cardAdd:disabled {
-  padding: 0 14px;
   border-color: var(--line);
   color: var(--soft);
-  font-size: 0.85rem;
+  cursor: not-allowed;
 }
 
 /* Shown while the products load */
-.ghost .stageBox {
-  background: var(--raised);
+.ghost .shot {
   animation: ghost 1.2s ease-in-out infinite alternate;
 }
 
@@ -183,13 +117,13 @@ a.cardAdd {
   display: block;
   height: 14px;
   width: 70%;
-  margin-top: 8px;
-  border-radius: 7px;
+  margin-top: 14px;
   background: var(--raised);
 }
 
 .ghost i + i {
   width: 35%;
+  margin-top: 8px;
 }
 
 @keyframes ghost {
@@ -198,17 +132,38 @@ a.cardAdd {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .products {
     grid-template-columns: 1fr 1fr;
-    gap: 26px 14px;
-  }
-
-  .productCard .stageBox {
-    border-radius: 16px;
+    gap: 30px 10px;
   }
 
   .productCard h3 {
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
+
+  .productCard h3,
+  .cardMore {
+    padding-right: 0;
+  }
+
+  .productCard {
+    padding-bottom: 54px;
+  }
+
+  .cardAdd {
+    right: auto;
+    left: 0;
+  }
+
+  .cardLink .priceTag {
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.95rem;
+  }
+}
+
+.ghostNote {
+  margin-bottom: 24px;
+  color: var(--soft);
 }

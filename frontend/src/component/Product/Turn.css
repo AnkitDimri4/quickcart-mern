@@ -1,18 +1,10 @@
 .turn {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: min(76svh, 660px);
-  margin-top: 80px;
-  border-radius: 34px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
+  background: var(--raised);
   touch-action: pan-y;
   user-select: none;
-  background: radial-gradient(
-    ellipse 60% 50% at 50% 58%,
-    color-mix(in oklab, var(--accent, #4a7dff) 72%, #0a0d13),
-    var(--panel) 100%
-  );
 }
 
 .turn.ready {
@@ -23,25 +15,23 @@
   cursor: grabbing;
 }
 
+.turn:focus-visible {
+  outline-offset: -4px;
+}
+
 .turn img {
-  width: min(66svh, 92%);
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
 }
 
 .turn p {
   position: absolute;
-  bottom: 24px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: rgba(10, 13, 19, 0.72);
-  font-weight: 600;
-}
-
-@media (max-width: 860px) {
-  .turn {
-    height: 420px;
-    margin-top: 48px;
-    border-radius: 26px;
-  }
+  bottom: 18px;
+  left: 18px;
+  padding: 8px 14px;
+  background: #fff;
+  font-weight: 620;
+  pointer-events: none;
 }

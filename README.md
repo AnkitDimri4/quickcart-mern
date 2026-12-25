@@ -79,7 +79,7 @@
 * Products with a brand, highlights, specs, sizes and an accent colour, in 13 categories
 * Collections: hand-picked groups of products with a page of their own, run from the admin pages
 * Colours with their own pictures, offers with the old price crossed out, and saved items for signed-in customers
-* 30 sample products and 6 collections, added to a new, empty database by the server or to a shop in use by an admin's click
+* 24 sample products and 5 collections, added to a new, empty database by the server or to a shop in use by an admin's click
 * Production-ready API structure
 
 ---

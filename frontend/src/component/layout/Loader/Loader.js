@@ -12,7 +12,9 @@ const Loader = () => {
 
   return (
     <div className="loading" role="status">
-      <div className="loadingBar" />
+      <span className="priceTag" aria-hidden="true">
+        One moment
+      </span>
       <p>{slow ? "Waking up the shop. This can take up to a minute." : "Loading"}</p>
     </div>
   );

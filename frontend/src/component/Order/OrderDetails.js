@@ -1,121 +1,96 @@
-import React, { Fragment, useEffect } from "react";
-import { choiceText, lineKey, rupees } from "../../utils/catalog";
-import "../../styles/orders.css";
-import { useSelector, useDispatch } from "react-redux";
-import MetaData from "../layout/MetaData";
-import { Link, useParams } from "react-router-dom"; 
-import { Typography } from "@mui/material";
-import { getOrderDetails, clearErrors } from "../../actions/orderAction";
-import Loader from "../layout/Loader/Loader";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { clearErrors, getOrderDetails } from "../../actions/orderAction";
+import { choiceText, lineKey } from "../../utils/catalog";
+import Receipt from "../Cart/Receipt";
+import Loader from "../layout/Loader/Loader";
+import MetaData from "../layout/MetaData";
+import Photo from "../Product/Photo";
+import "../Product/Products.css";
+import "../Cart/Checkout.css";
+import "../../styles/orders.css";
+
+const STEPS = ["Processing", "Shipped", "Delivered"];
+const NEWS = ["Getting it ready.", "On its way.", "It's with you."];
 
 const OrderDetails = () => {
   const dispatch = useDispatch();
-  const { id: orderId } = useParams();
-
-  const { order, error, loading } = useSelector(
-    (state) => state.orderDetails
-  );
+  const { id } = useParams();
+  const { order, error, loading } = useSelector((state) => state.orderDetails);
 
   useEffect(() => {
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
     }
+    dispatch(getOrderDetails(id));
+  }, [dispatch, error, id]);
 
-    dispatch(getOrderDetails(orderId));
-  }, [dispatch, error, orderId]);
+  if (loading || order?._id !== id) return <Loader />;
+
+  const { orderItems, orderStatus, shippingInfo = {}, user, paymentInfo, createdAt } = order;
+  const { address, city, state, pinCode, country, phoneNo } = shippingInfo;
+  const step = Math.max(0, STEPS.indexOf(orderStatus));
 
   return (
-    <Fragment>
-      {loading ? (
-        <Loader />
-      ) : (
-        <Fragment>
-          <MetaData title="Order Details" />
-          <div className="wrap orderDetailsPage">
-            <div className="orderDetailsContainer">
-              <Typography component="h1">
-                Order #{order?._id}
-              </Typography>
-
-              <Typography>Shipping Info</Typography>
-              <div className="orderDetailsContainerBox">
-                <div>
-                  <p>Name:</p>
-                  <span>{order?.user?.name}</span>
-                </div>
-                <div>
-                  <p>Phone:</p>
-                  <span>{order?.shippingInfo?.phoneNo}</span>
-                </div>
-                <div>
-                  <p>Address:</p>
-                  <span>
-                    {order?.shippingInfo &&
-                      `${order.shippingInfo.address}, ${order.shippingInfo.city}, ${order.shippingInfo.state}, ${order.shippingInfo.pinCode}, ${order.shippingInfo.country}`}
-                  </span>
-                </div>
-              </div>
-
-              <Typography>Payment</Typography>
-              <div className="orderDetailsContainerBox">
-                <div>
-                  <p
-                    className={
-                      order?.paymentInfo?.status === "succeeded"
-                        ? "greenColor"
-                        : "redColor"
-                    }
-                  >
-                    {order?.paymentInfo?.status === "succeeded"
-                      ? "PAID"
-                      : "NOT PAID"}
-                  </p>
-                </div>
-
-                <div>
-                  <p>Amount:</p>
-                  <span>{rupees(order?.totalPrice)}</span>
-                </div>
-              </div>
-
-              <Typography>Order Status</Typography>
-              <div className="orderDetailsContainerBox">
-                <div>
-                  <p
-                    className={
-                      order?.orderStatus === "Delivered" ? "greenColor" : "redColor"
-                    }
-                  >
-                    {order?.orderStatus}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="orderDetailsCartItems">
-              <Typography>Order Items:</Typography>
-              <div className="orderDetailsCartItemsContainer">
-                {order?.orderItems?.map((item) => (
-                  <div key={lineKey(item)}>
-                    <img src={item.image} alt={item.name} />
-                    <Link to={`/product/${item.product}`}>
-                      {item.name}{choiceText(item) && ` (${choiceText(item)})`}
-                    </Link>
-                    <span>
-                      {item.quantity} × {rupees(item.price)} ={" "}
-                      <b>{rupees(item.price * item.quantity)}</b>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <div className="counterPage">
+      <MetaData title="Your order | QuickCart" />
+      <div className="counterMain">
+        <ol className="steps" aria-label="Order status">
+          {STEPS.map((name, i) => (
+            <li key={name} className={i < step ? "done" : ""} aria-current={i === step ? "step" : undefined}>
+              {name}
+            </li>
+          ))}
+        </ol>
+        <h1 className="shopTitle">{NEWS[step]}</h1>
+        <div className="orderThings">
+          {orderItems.map((item) => (
+            <Link key={lineKey(item)} to={`/product/${item.product}`}>
+              <Photo src={item.image} width="960" height="1200" />
+              {item.name}
+              <small>
+                {[item.quantity > 1 && `${item.quantity} of them`, choiceText(item)].filter(Boolean).join(", ")}
+              </small>
+            </Link>
+          ))}
+        </div>
+        <dl className="facts">
+          <div>
+            <dt>Going to</dt>
+            <dd>{user?.name}</dd>
           </div>
-        </Fragment>
-      )}
-    </Fragment>
+          <div>
+            <dt>Address</dt>
+            <dd>{[address, city, state, pinCode, country].filter(Boolean).join(", ")}</dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{phoneNo}</dd>
+          </div>
+          <div>
+            <dt>Order number</dt>
+            <dd>{id}</dd>
+          </div>
+        </dl>
+        <Link to="/orders" className="backLink">
+          All your orders
+        </Link>
+      </div>
+      <Receipt
+        items={orderItems}
+        date={createdAt}
+        paid={paymentInfo?.status === "succeeded"}
+        sums={{
+          subtotal: order.itemsPrice,
+          shippingCharges: order.shippingPrice,
+          tax: order.taxPrice,
+          totalPrice: order.totalPrice,
+        }}
+      />
+    </div>
   );
 };
 

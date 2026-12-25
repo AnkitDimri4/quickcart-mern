@@ -2,8 +2,8 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import MetaData from "../layout/MetaData";
+import WallNotice from "../layout/WallNotice";
 import ProductCard from "../Home/ProductCard";
-import "../layout/BigNotice.css";
 import "../Product/Products.css";
 
 const Saved = () => {
@@ -11,15 +11,12 @@ const Saved = () => {
 
   if (products.length === 0) {
     return (
-      <div className="bigNotice">
-        <MetaData title="Saved | QuickCart" />
-        <span aria-hidden="true">Later</span>
-        <h1>Nothing saved yet.</h1>
+      <WallNotice page="Saved" title="Nothing saved yet.">
         <p>Press the heart on anything you like, and it will be here on every device you sign in with.</p>
-        <Link to="/products" className="btn">
+        <Link to="/products" className="btn light">
           Go to the shop
         </Link>
-      </div>
+      </WallNotice>
     );
   }
 
@@ -29,7 +26,7 @@ const Saved = () => {
       <div className="shopHead savedHead">
         <h1 className="shopTitle">Saved</h1>
         <p>
-          {products.length} product{products.length === 1 ? "" : "s"}
+          {products.length} thing{products.length === 1 ? "" : "s"}
         </p>
       </div>
       <div className="products">

@@ -5,51 +5,37 @@ import { rupees } from "../../utils/catalog";
 import Photo from "../Product/Photo";
 import "./ColourRoom.css";
 
-// One product that comes in several colours. Choosing one changes the product and the room.
+// The product that comes in the most colours, each photographed in a room of its own.
+// Choosing a colour opens its room wider.
 const ColourRoom = () => {
   const { data } = useFetch("/api/v1/products?colours=1");
   const [chosen, setChosen] = useState(0);
-  const product = data?.products[0];
+  const [product] = [...(data?.products || [])].sort((a, b) => b.colors.length - a.colors.length);
   if (!product) return null;
 
-  const color = product.colors[chosen];
-
+  const { colors, images } = product;
   return (
-    <section className="colourRoom" style={{ "--accent": color.hex }}>
-      <div className="wrap">
-        <div>
-          <h2>Pick a colour, change the room.</h2>
-          <p>
-            {product.name} comes in {product.colors.length} colours, for {rupees(product.price)}.
-          </p>
-          <div className="colourNames" role="group" aria-label="Colour">
-            {product.colors.map(({ name, hex }, i) => (
-              <button key={name} type="button" aria-pressed={i === chosen} onClick={() => setChosen(i)}>
-                <i style={{ background: hex }} />
-                {name}
-              </button>
-            ))}
-          </div>
-          <Link to={`/product/${product._id}?colour=${encodeURIComponent(color.name)}`} className="btn light">
-            See it in {color.name.toLowerCase()}
-          </Link>
-        </div>
-        <div className="colourPictures">
-          {product.colors.map(({ name, picture }, i) => (
-            <Photo
-              key={name}
-              className={i === chosen ? "on" : ""}
-              src={product.images[picture]?.url}
-              alt={i === chosen ? `${product.name} in ${name.toLowerCase()}` : ""}
-              loading="lazy"
-              width="800"
-              height="800"
-            />
-          ))}
-        </div>
+    <section className="colourRoom">
+      <div className="wrap homeHead">
+        <h2 className="pageTitle">One {categoryWord(product.name)}, {inWords(colors.length)} moods.</h2>
+        <p>
+          {product.name}, {rupees(product.price)}. <Link to={address(product, colors[chosen])}>See it in {colors[chosen].name.toLowerCase()}</Link>
+        </p>
+      </div>
+      <div className="rooms" role="group" aria-label="Colour">
+        {colors.map((color, i) => (
+          <button key={color.name} type="button" aria-pressed={i === chosen} onClick={() => setChosen(i)}>
+            <Photo src={images[color.picture]?.url} loading="lazy" width="880" height="1100" />
+            <span>{color.name}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
 };
+
+const inWords = (n) => ["no", "one", "two", "three", "four", "five", "six"][n] || n;
+const categoryWord = (name) => name.split(" ").pop().toLowerCase();
+const address = ({ _id }, { name }) => `/product/${_id}?colour=${encodeURIComponent(name)}`;
 
 export default ColourRoom;

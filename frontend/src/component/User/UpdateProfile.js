@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearErrors, updateProfile, loadUser } from "../../actions/userAction";
 import { toast } from "react-toastify";
 import { UPDATE_PROFILE_RESET } from "../../constants/userConstants";
+import FormArt from "../layout/FormArt";
 import MetaData from "../layout/MetaData";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom"; // v6
@@ -75,6 +76,7 @@ const UpdateProfile = () => {
         <Fragment>
           <MetaData title="Update Profile" />
           <div className="formPage">
+            <FormArt window={2} />
             <div className="formCard">
               <h1 className="formTitle">Edit your profile</h1>
 

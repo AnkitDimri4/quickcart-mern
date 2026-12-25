@@ -1,0 +1,48 @@
+.wallNotice {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  margin-top: calc(var(--head) * -1);
+  overflow: hidden;
+  background: var(--night);
+  color: #fffdf6;
+}
+
+.wallNotice > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.wallNotice .wrap {
+  position: relative;
+  padding: 120px 0 72px;
+}
+
+.wallNotice h1 {
+  max-width: 8.4ch;
+  font-size: clamp(4.4rem, 15vw, 13rem);
+  font-weight: 850;
+  font-stretch: 64%;
+  line-height: 0.82;
+  letter-spacing: -0.018em;
+}
+
+.wallNotice p {
+  max-width: 42ch;
+  margin: 26px 0;
+  font-size: 1.15rem;
+}
+
+.wallNotice :focus-visible {
+  outline-color: var(--tag);
+}
+
+/* These pages run straight into the footer */
+main:has(.wallNotice, .counterPage, .formPage) + .siteFooter {
+  margin-top: 0;
+}

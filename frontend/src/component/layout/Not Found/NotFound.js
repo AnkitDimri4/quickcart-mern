@@ -1,18 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import MetaData from "../MetaData";
-import "../BigNotice.css";
+import WallNotice from "../WallNotice";
 
 const NotFound = () => (
-  <div className="bigNotice">
-    <MetaData title="Page not found | QuickCart" />
-    <span aria-hidden="true">404</span>
-    <h1>There's nothing on this shelf.</h1>
+  <WallNotice page="Page not found" title="Nothing in this window.">
     <p>The page may have moved, or the address has a typing mistake.</p>
-    <Link to="/products" className="btn">
-      Go to the shop
+    <Link to="/" className="btn light">
+      Back to the street
     </Link>
-  </div>
+  </WallNotice>
 );
 
 export default NotFound;

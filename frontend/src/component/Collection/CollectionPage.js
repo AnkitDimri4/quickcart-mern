@@ -6,7 +6,7 @@ import Loader from "../layout/Loader/Loader";
 import NotFound from "../layout/Not Found/NotFound";
 import ProductCard from "../Home/ProductCard";
 import ShopError from "../Home/ShopError";
-import Cover from "./Cover";
+import WindowPicture from "./WindowPicture";
 import "./Collections.css";
 
 const CollectionPage = () => {
@@ -17,46 +17,48 @@ const CollectionPage = () => {
   if (status === 404) return <NotFound />;
   if (error) {
     return (
-      <div className="wrap homeSection">
+      <div className="wrap">
         <ShopError onRetry={retry} />
       </div>
     );
   }
   if (!data) return <Loader />;
 
-  const { name, line, story, accent, products } = data.collection;
+  const { name, line, story, products } = data.collection;
+  const cover = products.map((product) => ({ ...product, image: product.images[0] }));
   const list = all?.collections || [];
   const next = list.length > 1 && list[(list.findIndex((item) => item.slug === slug) + 1) % list.length];
 
   return (
-    <div style={{ "--accent": accent }}>
+    <div className="collectionPage">
       <MetaData title={`${name} | QuickCart`} />
       <header className="collectionHero">
-        <Cover pictures={products.slice(0, 4).map((product) => ({ ...product, image: product.images[0] }))} />
-        <div className="wrap">
-          <Link to="/collections" className="backLink">
-            All collections
-          </Link>
-          <h1>{name}</h1>
-        </div>
+        <WindowPicture collection={{ slug, cover }} />
+        <h1 className="wrap">{name}</h1>
       </header>
 
       <div className="wrap collectionStory">
         <p>{line}</p>
-        {story && <p>{story}</p>}
+        <div>
+          {story && <p>{story}</p>}
+          <Link to="/collections" className="backLink">
+            All the windows
+          </Link>
+        </div>
       </div>
 
       <div className="wrap products">
-        {products.map((product, i) => (
-          <ProductCard key={product._id} product={product} big={i === 0 && products.length > 4} />
+        {products.map((product) => (
+          <ProductCard key={product._id} product={product} />
         ))}
       </div>
 
       {next && (
-        <Link to={`/collections/${next.slug}`} className="nextCollection" style={{ "--accent": next.accent }}>
+        <Link to={`/collections/${next.slug}`} className="windowList nextWindow">
+          <WindowPicture collection={next} />
           <span className="wrap">
-            <small>Next collection</small>
             <strong>{next.name}</strong>
+            <span>The next window along</span>
           </span>
         </Link>
       )}

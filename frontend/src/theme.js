@@ -3,24 +3,24 @@ import { createTheme } from "@mui/material/styles";
 // The same colours as the variables in App.css, for the Material UI parts
 const theme = createTheme({
   palette: {
-    mode: "dark",
-    primary: { main: "#ff7a45", contrastText: "#140904" },
-    secondary: { main: "#9fc3ff" },
-    success: { main: "#5fe0a6" },
-    error: { main: "#ff8080" },
-    background: { default: "#0a0d13", paper: "#141a25" },
-    text: { primary: "#eef2f9", secondary: "#a3afc2" },
-    divider: "#263041",
+    mode: "light",
+    primary: { main: "#14171c", contrastText: "#ffffff" },
+    secondary: { main: "#12503d" },
+    success: { main: "#17714a" },
+    error: { main: "#b3261e" },
+    background: { default: "#f6f7f7", paper: "#ffffff" },
+    text: { primary: "#14171c", secondary: "#555e65" },
+    divider: "#d9dddd",
   },
-  shape: { borderRadius: 12 },
+  shape: { borderRadius: 6 },
   typography: {
-    fontFamily: '"Geist", system-ui, sans-serif',
+    fontFamily: '"Archivo Variable", system-ui, sans-serif',
     button: { textTransform: "none", fontWeight: 600 },
   },
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
     MuiButton: { defaultProps: { disableElevation: true }, styleOverrides: { root: { borderRadius: 999 } } },
-    MuiRating: { styleOverrides: { iconFilled: { color: "#ffc27a" }, iconEmpty: { color: "#46536a" } } },
+    MuiRating: { styleOverrides: { iconFilled: { color: "#d99a00" }, iconEmpty: { color: "#c3c9cb" } } },
   },
 });
 

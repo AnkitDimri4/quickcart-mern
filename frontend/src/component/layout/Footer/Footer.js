@@ -1,46 +1,60 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "../../../utils/catalog";
 import "./Footer.css";
 
-const Footer = () => (
-  <footer className="siteFooter">
-    <div className="wrap footerRow">
-      <div className="footerAbout">
-        <p>
-          A demo shop built by{" "}
-          <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer">
-            Ankit Dimri
+const clock = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+
+const Footer = () => {
+  const [time, setTime] = useState(() => clock.format(new Date()));
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(clock.format(new Date())), 20000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <footer className="siteFooter">
+      <img
+        className="footStreet"
+        src="/shop/street/foot.webp"
+        alt="The QuickCart shop at night, with its sign and five windows lit"
+        width="2400"
+        height="1200"
+        loading="lazy"
+      />
+      <div className="wrap footRow">
+        <div className="footNote">
+          <h2>It&rsquo;s {time} in Dehradun. The lights stay on.</h2>
+          <p>
+            QuickCart is a demo shop built by{" "}
+            <a href="https://portfolio-nine-orcin-33.vercel.app/" target="_blank" rel="noreferrer">
+              Ankit Dimri
+            </a>
+            . Nothing is really sold or shipped.
+          </p>
+        </div>
+        <nav aria-label="Categories" className="footKinds">
+          {CATEGORIES.map(({ value, label }) => (
+            <Link key={value} to={`/products?category=${value}`}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="More">
+          <Link to="/collections">Collections</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+          <a href="https://github.com/AnkitDimri4/quickcart-mern" target="_blank" rel="noreferrer">
+            Code on GitHub
           </a>
-          . Nothing is really sold or shipped.
-        </p>
+          <a href="https://linkedin.com/in/ankit-dimri-a6ab98263" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        </nav>
       </div>
-      <nav aria-label="Categories">
-        <h2>Shop</h2>
-        {CATEGORIES.map(({ value, label }) => (
-          <Link key={value} to={`/products?category=${value}`}>
-            {label}
-          </Link>
-        ))}
-      </nav>
-      <nav aria-label="More">
-        <h2>More</h2>
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
-        <a href="https://github.com/AnkitDimri4/quickcart-mern" target="_blank" rel="noreferrer">
-          Code on GitHub
-        </a>
-        <a href="https://linkedin.com/in/ankit-dimri-a6ab98263" target="_blank" rel="noreferrer">
-          LinkedIn
-        </a>
-      </nav>
-    </div>
-    <svg className="footerMark" viewBox="0 0 1000 178" role="img" aria-label="QuickCart">
-      <text x="500" y="150" textAnchor="middle" textLength="984" lengthAdjust="spacingAndGlyphs">
-        QuickCart
-      </text>
-    </svg>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export default Footer;

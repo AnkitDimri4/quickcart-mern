@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from "react";
 import "../../styles/forms.css";
 import "./LoginSignUp.css";
+import FormArt from "../layout/FormArt";
 import Loader from "../layout/Loader/Loader";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
@@ -88,11 +89,9 @@ const LoginSignUp = () => {
       {loading ? (
         <Loader />
       ) : (
-        <div className="signInPage">
-          <div className="signInArt" aria-hidden="true">
-            <span>Hello</span>
-          </div>
-          <div className="signInForms">
+        <div className="formPage">
+          <FormArt window={1} />
+          <div className="formCard">
             <h1 className="formTitle">{activeTab === "login" ? "Welcome back" : "Make an account"}</h1>
 
             {/* TABS */}

@@ -3,32 +3,23 @@ import { categoryLabel } from "../../utils/catalog";
 import Photo from "./Photo";
 import "./ProductPicture.css";
 
-// A product on its lit stage. A cut-out picture stands free; any other fills the stage.
-// `word` is large type that slides in behind it. With `second`, pointing at it shows the next
-// picture of the same colour.
-const ProductPicture = ({ product, index = 0, word, second, alt = "", children, ...rest }) => {
+// A product's photo. The shop's own photos fill the frame; any other is shown whole, on plain paper.
+// With `second`, pointing at it shows the next photo of the same colour.
+const ProductPicture = ({ product, index = 0, second, alt = "", children, ...rest }) => {
   const picture = product.images?.[index];
   const other = second && product.colors?.[1]?.picture !== index + 1 && product.images?.[index + 1];
+  const ours = picture?.url?.startsWith("/shop/");
   return (
-    <div
-      className={`stageBox${picture?.cutout ? " cutout" : ""}${other ? " two" : ""}`}
-      style={{ "--accent": product.accent || undefined }}
-      {...rest}
-    >
-      {word && (
-        <span className="stageWord" aria-hidden="true">
-          {word}
-        </span>
-      )}
+    <div className={`shot${ours ? "" : " whole"}${other ? " two" : ""}`} {...rest}>
       <Photo
         src={picture?.url}
         alt={alt}
         loading="lazy"
-        width="800"
-        height="800"
-        fallback={<span className="stageMissing">{categoryLabel(product.category)}</span>}
+        width="880"
+        height="1100"
+        fallback={<span className="shotMissing">{categoryLabel(product.category)}</span>}
       />
-      {other && <Photo className="stageSecond" src={other.url} loading="lazy" width="800" height="800" />}
+      {other && <Photo className="shotSecond" src={other.url} loading="lazy" width="880" height="1100" />}
       {children}
     </div>
   );

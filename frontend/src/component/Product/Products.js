@@ -6,6 +6,7 @@ import { Slider } from "@mui/material";
 import TuneIcon from "@mui/icons-material/Tune";
 import { getProduct } from "../../actions/productAction";
 import { CATEGORIES, categoryLabel, rupees } from "../../utils/catalog";
+import useFetch from "../../utils/useFetch";
 import MetaData from "../layout/MetaData";
 import ProductCard from "../Home/ProductCard";
 import ProductGhosts from "../Home/ProductGhosts";
@@ -29,6 +30,12 @@ const Products = () => {
   const [price, setPrice] = useState(ANY_PRICE); // set when it's let go, so each drag asks once
   const [rating, setRating] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
+
+  // Only the kinds the shop has something of. Until that's known, all of them.
+  const { data: stocked } = useFetch("/api/v1/kinds");
+  const kinds = CATEGORIES.filter(
+    ({ value }) => !stocked || value === category || stocked.kinds.some((kind) => kind.category === value)
+  );
 
   const { products = [], loading, error, resultPerPage, filteredProductsCount } = useSelector(
     (state) => state.products
@@ -56,7 +63,7 @@ const Products = () => {
     navigate("/products");
   };
 
-  const title = keyword ? `Results for "${keyword}"` : category ? categoryLabel(category) : "All products";
+  const title = keyword ? `Results for "${keyword}"` : category ? categoryLabel(category) : "Everything";
 
   return (
     <div className="wrap shopPage">
@@ -65,7 +72,7 @@ const Products = () => {
       <div className="shopHead">
         <h1 className="shopTitle">{title}</h1>
         <p aria-live="polite">
-          {loading || error ? " " : `${filteredProductsCount} product${filteredProductsCount === 1 ? "" : "s"}`}
+          {loading || error ? " " : `${filteredProductsCount} thing${filteredProductsCount === 1 ? "" : "s"}`}
         </p>
       </div>
 
@@ -74,7 +81,7 @@ const Products = () => {
           <button type="button" aria-pressed={!category} onClick={() => choose("category", "")}>
             Everything
           </button>
-          {CATEGORIES.map(({ value, label }) => (
+          {kinds.map(({ value, label }) => (
             <button
               key={value}
               type="button"
@@ -156,8 +163,8 @@ const Products = () => {
         <ProductGhosts />
       ) : products.length > 0 ? (
         <div className="products">
-          {products.map((product, i) => (
-            <ProductCard key={product._id} product={product} big={i === 0 && products.length > 4} />
+          {products.map((product) => (
+            <ProductCard key={product._id} product={product} />
           ))}
         </div>
       ) : (

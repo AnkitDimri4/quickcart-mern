@@ -2,66 +2,62 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 13, 19, 0.95);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  transition: color 0.3s, background 0.3s;
+}
+
+/* Over the street on the home page */
+[data-night] .siteHeader {
+  background: linear-gradient(rgba(11, 15, 22, 0.78), transparent);
+  color: #fffdf6;
 }
 
 .headerRow {
   display: flex;
   align-items: center;
-  gap: 28px;
-  height: 72px;
+  gap: 36px;
+  height: var(--head);
 }
 
 .wordmark {
-  font: 600 1.15rem/1 var(--display);
-  letter-spacing: -0.04em;
+  font: 850 1.75rem/1 var(--display);
+  font-stretch: 70%;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
   text-decoration: none;
-}
-
-.wordmark span {
-  color: var(--signal);
 }
 
 .siteNav {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .siteNav a {
-  color: var(--soft);
+  padding: 10px 0 7px;
+  border-bottom: 3px solid transparent;
+  font-weight: 580;
   text-decoration: none;
-  font-weight: 500;
-  padding: 8px 0;
-  border-bottom: 2px solid transparent;
 }
 
-.siteNav a:hover {
-  color: var(--text);
-}
-
+.siteNav a:hover,
 .siteNav a.active {
-  color: var(--text);
-  border-color: var(--signal);
+  border-color: currentColor;
 }
 
 .headerSearch {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: min(300px, 100%);
+  gap: 8px;
+  width: min(230px, 100%);
   height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--soft);
+  border-bottom: 1px solid currentColor;
 }
 
 .headerSearch:focus-within {
-  border-color: var(--ice);
+  box-shadow: 0 2px 0 currentColor;
 }
 
 .headerSearch input {
@@ -70,11 +66,11 @@
   border: 0;
   outline: 0;
   background: none;
-  color: var(--text);
 }
 
 .headerSearch input::placeholder {
-  color: var(--soft);
+  color: inherit;
+  opacity: 0.8;
 }
 
 .headerActions {
@@ -97,7 +93,7 @@
 }
 
 .iconBtn:hover {
-  background: var(--raised);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .cartCount {
@@ -108,28 +104,29 @@
   height: 20px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--signal);
-  color: var(--signal-ink);
-  font: 700 12px/20px var(--body);
+  background: var(--tag);
+  color: #14171c;
+  font: 750 12px/20px var(--body);
   text-align: center;
 }
 
 .signIn {
   padding: 10px 6px;
-  font-weight: 600;
+  font-weight: 620;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .signIn:hover {
-  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .avatarBtn {
   width: 44px;
   height: 44px;
   padding: 3px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid currentColor;
   border-radius: 50%;
   background: none;
   cursor: pointer;
@@ -147,39 +144,49 @@
 }
 
 @media (max-width: 860px) {
-  .headerRow {
-    height: 64px;
-  }
-
   .menuBtn {
     display: grid;
   }
 
+  /* The menu takes the whole screen, in letters as big as the shop sign */
   .siteNav {
     display: none;
-    position: absolute;
-    inset: 100% 0 auto;
+    position: fixed;
+    inset: var(--head) 0 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
-    padding: 16px 20px 24px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
+    gap: 0;
+    padding: 20px 18px;
+    overflow-y: auto;
+    background: var(--night);
+    color: #fffdf6;
   }
 
   .siteNav.open {
     display: flex;
   }
 
+  .siteHeader:has(.siteNav.open) {
+    background: var(--night);
+    color: #fffdf6;
+  }
+
   .siteNav a {
-    font-size: 1.1rem;
-    padding: 12px 0;
+    padding: 6px 0;
+    border: 0;
+    font: 850 4rem/1 var(--display);
+    font-stretch: 66%;
+    letter-spacing: -0.015em;
+  }
+
+  .siteNav a.active {
+    color: var(--tag);
   }
 
   .headerSearch {
     order: -1;
     width: 100%;
-    margin: 0 0 8px;
-    height: 50px;
+    height: 54px;
+    margin: 0 0 24px;
   }
 }

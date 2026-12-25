@@ -1,110 +1,62 @@
-import React, { Fragment } from "react";
-import CheckoutSteps from "../Cart/CheckoutSteps";
+import React from "react";
 import { useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { choiceText, lineKey } from "../../utils/catalog";
+import totals from "../../utils/totals";
 import MetaData from "../layout/MetaData";
-import { choiceText, lineKey, rupees } from "../../utils/catalog";
+import Photo from "../Product/Photo";
+import Checkout from "./Checkout";
 import "../../styles/orders.css";
-import { Link, useNavigate } from "react-router-dom"; 
-import { Typography } from "@mui/material";
 
 const ConfirmOrder = () => {
   const navigate = useNavigate();
   const { shippingInfo, cartItems } = useSelector((state) => state.cart);
   const { user } = useSelector((state) => state.user);
+  const { address, city, state, pinCode, country, phoneNo } = shippingInfo;
 
-  const subtotal = cartItems.reduce(
-    (acc, item) => acc + item.quantity * item.price,
-    0
-  );
-
-  const shippingCharges = subtotal > 1000 ? 0 : 200;
-
-  const tax = Math.round(subtotal * 18) / 100;
-
-  const totalPrice = subtotal + tax + shippingCharges;
-
-  const address = `${shippingInfo.address}, ${shippingInfo.city}, ${shippingInfo.state}, ${shippingInfo.pinCode}, ${shippingInfo.country}`;
-
-  const proceedToPayment = () => {
-    const data = { subtotal, shippingCharges, tax, totalPrice };
-    sessionStorage.setItem("orderInfo", JSON.stringify(data));
-    navigate("/process/payment"); 
+  const goToPayment = () => {
+    sessionStorage.setItem("orderInfo", JSON.stringify(totals(cartItems)));
+    navigate("/process/payment");
   };
 
   return (
-    <Fragment>
-      <MetaData title="Confirm Order" />
-      <CheckoutSteps activeStep={1} />
-      <div className="confirmOrderPage">
-        <div>
-          <div className="confirmshippingArea">
-            <Typography variant="h6">Going to</Typography>
-            <div className="confirmshippingAreaBox">
-              <div>
-                <p>Name:</p>
-                <span>{user.name}</span>
-              </div>
-              <div>
-                <p>Phone:</p>
-                <span>{shippingInfo.phoneNo}</span>
-              </div>
-              <div>
-                <p>Address:</p>
-                <span>{address}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="confirmCartItems">
-            <Typography variant="h6">What you're buying</Typography>
-            <div className="confirmCartItemsContainer">
-              {cartItems &&
-                cartItems.map((item) => (
-                  <div key={lineKey(item)}>
-                    <img src={item.image} alt="" />
-                    <Link to={`/product/${item.product}`}>{item.name}{choiceText(item) && ` (${choiceText(item)})`}</Link>
-                    <span>
-                      {item.quantity} × {rupees(item.price)} ={" "}
-                      <b>{rupees(item.price * item.quantity)}</b>
-                    </span>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div className="orderSummary">
-            <Typography variant="h6">Summary</Typography>
-            <div>
-              <div>
-                <p>Subtotal:</p>
-                <span>{rupees(subtotal)}</span>
-              </div>
-              <div>
-                <p>Shipping:</p>
-                <span>{shippingCharges ? rupees(shippingCharges) : "Free"}</span>
-              </div>
-              <div>
-                <p>GST:</p>
-                <span>{rupees(tax)}</span>
-              </div>
-            </div>
-
-            <div className="orderSummaryTotal">
-              <p>
-                <b>Total:</b>
-              </p>
-              <span>{rupees(totalPrice)}</span>
-            </div>
-
-            <button type="button" className="btn" onClick={proceedToPayment}>
-              Go to payment
-            </button>
-          </div>
-        </div>
+    <Checkout
+      step={1}
+      title="All as it should be?"
+      action={
+        <button type="button" className="btn" onClick={goToPayment}>
+          Go to payment
+        </button>
+      }
+    >
+      <MetaData title="Check your order | QuickCart" />
+      <div className="orderThings">
+        {cartItems.map((item) => (
+          <Link key={lineKey(item)} to={`/product/${item.product}`}>
+            <Photo src={item.image} width="960" height="1200" />
+            {item.name}
+            <small>{[item.quantity > 1 && `${item.quantity} of them`, choiceText(item)].filter(Boolean).join(", ")}</small>
+          </Link>
+        ))}
       </div>
-    </Fragment>
+      <dl className="facts">
+        <div>
+          <dt>Going to</dt>
+          <dd>{user.name}</dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd>{[address, city, state, pinCode, country].filter(Boolean).join(", ")}</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>{phoneNo}</dd>
+        </div>
+      </dl>
+      <Link to="/shipping" className="backLink">
+        Change the address
+      </Link>
+    </Checkout>
   );
 };
 

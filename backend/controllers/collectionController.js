@@ -4,7 +4,7 @@ const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 
 const ON_A_CARD = "-reviews -description -highlights -specs";
-const COVER = 4; // how many products a collection's cover shows
+const COVER = 8; // how many products a collection's window shows
 
 const slugFrom = (name) =>
   String(name || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
@@ -36,9 +36,10 @@ exports.getCollections = catchAsyncErrors(async (req, res, next) => {
       .map(({ products, story, ...collection }) => ({
         ...collection,
         count: products.length,
-        cover: products.slice(0, COVER).map(({ _id, name, accent, images }) => ({
+        cover: products.slice(0, COVER).map(({ _id, name, price, accent, images }) => ({
           _id,
           name,
+          price,
           accent,
           image: images[0],
         })),
