@@ -21,6 +21,14 @@
   width: 100%;
 }
 
+/* A last photo without a neighbour takes the whole row */
+@media (min-width: 861px) {
+  .thingPhotos > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 5;
+  }
+}
+
 .thingInfo {
   position: sticky;
   top: var(--head);

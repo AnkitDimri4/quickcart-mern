@@ -36,9 +36,15 @@
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  background: var(--raised);
-  color: var(--soft);
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--green);
+  color: #fffdf6;
   font: 780 1.8rem/1 var(--display);
   font-stretch: 74%;
+}
+
+.shotMissing .logo {
+  width: 84px;
 }

@@ -5,6 +5,7 @@ import MetaData from "../layout/MetaData";
 import Loader from "../layout/Loader/Loader";
 import NotFound from "../layout/Not Found/NotFound";
 import ProductCard from "../Home/ProductCard";
+import NextDoor from "../Product/NextDoor";
 import ShopError from "../Home/ShopError";
 import WindowPicture from "./WindowPicture";
 import "./Collections.css";
@@ -47,10 +48,11 @@ const CollectionPage = () => {
         </div>
       </div>
 
-      <div className="wrap products">
+      <div className="wrap products mosaic">
         {products.map((product) => (
           <ProductCard key={product._id} product={product} />
         ))}
+        <NextDoor onlyHoles count={products.length} to="/collections" line="Walk back to" name="All the windows" />
       </div>
 
       {next && (

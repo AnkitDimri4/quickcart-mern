@@ -30,5 +30,12 @@ export const choiceText = ({ color, size }) =>
 export const offerPercent = ({ price, oldPrice }) =>
   oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0;
 
+// The little copy of a photo, 200 x 250, for tabs and lists. The shop's own first photos have one
+// in /shop/small, and Cloudinary makes one of an uploaded photo when it's asked.
+export const smallPhoto = (url = "") =>
+  url.startsWith("/shop/")
+    ? url.replace("/shop/", "/shop/small/")
+    : url.replace("/image/upload/", "/image/upload/c_fill,w_200,h_250/");
+
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 export const rupees = (amount) => `₹${format.format(amount || 0)}`;

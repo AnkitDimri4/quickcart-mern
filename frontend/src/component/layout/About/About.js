@@ -44,12 +44,16 @@ const About = () => (
     </dl>
 
     <p className="wrap aboutCredits">
-      The product photos and the street were made for this shop from free 3D models. The running shoe is by Shopify, and the
-      chronograph and the sunglasses are by Darmstadt Graphics Group, all{" "}
+      About half of the product photos are by photographers on{" "}
+      <a href="https://unsplash.com" target="_blank" rel="noreferrer">
+        Unsplash
+      </a>
+      . The others and the street were made for this shop from 3D models. The running shoe is by Shopify, and the chronograph
+      and the sunglasses are by Darmstadt Graphics Group, all{" "}
       <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
         CC BY 4.0
       </a>
-      . Most of the rest come from{" "}
+      . Most of the other models come from{" "}
       <a href="https://polyhaven.com" target="_blank" rel="noreferrer">
         Poly Haven
       </a>

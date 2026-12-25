@@ -11,9 +11,12 @@ import MetaData from "../layout/MetaData";
 import ProductCard from "../Home/ProductCard";
 import ProductGhosts from "../Home/ProductGhosts";
 import ShopError from "../Home/ShopError";
+import KindTabs from "./KindTabs";
+import NextDoor from "./NextDoor";
+import { isLarge } from "./mosaic";
 import "./Products.css";
 
-const MAX_PRICE = 50000; // the slider's end, which means "and above"
+const MAX_PRICE = 100000; // the slider's end, which means "and above"
 const ANY_PRICE = [0, MAX_PRICE];
 
 const Products = () => {
@@ -33,9 +36,9 @@ const Products = () => {
 
   // Only the kinds the shop has something of. Until that's known, all of them.
   const { data: stocked } = useFetch("/api/v1/kinds");
-  const kinds = CATEGORIES.filter(
-    ({ value }) => !stocked || value === category || stocked.kinds.some((kind) => kind.category === value)
-  );
+  const kinds = CATEGORIES.map((kind) => ({ ...kind, ...stocked?.kinds.find((at) => at.category === kind.value) }))
+    .filter(({ value, count }) => !stocked || count || value === category)
+    .map(({ example, ...kind }) => ({ ...kind, photo: example?.images[0]?.url }));
 
   const { products = [], loading, error, resultPerPage, filteredProductsCount } = useSelector(
     (state) => state.products
@@ -63,6 +66,14 @@ const Products = () => {
     navigate("/products");
   };
 
+  // A search shows plain rows. A section has a large first photo and ends with the way to the next.
+  const mosaic = !keyword;
+  const inSection = stocked && category && kinds.find(({ value }) => value === category);
+  const next = inSection && kinds[(kinds.indexOf(inSection) + 1) % kinds.length];
+  const windows = !category && { to: "/collections", line: "That's everything", name: "In the windows" };
+  const sign = next ? { to: `/products?category=${next.value}`, line: "Next door", name: next.label } : windows;
+  const lastPage = page * resultPerPage >= filteredProductsCount;
+
   const title = keyword ? `Results for "${keyword}"` : category ? categoryLabel(category) : "Everything";
 
   return (
@@ -71,39 +82,15 @@ const Products = () => {
 
       <div className="shopHead">
         <h1 className="shopTitle">{title}</h1>
-        <p aria-live="polite">
+        <p className="shopCount" aria-live="polite">
           {loading || error ? " " : `${filteredProductsCount} thing${filteredProductsCount === 1 ? "" : "s"}`}
         </p>
-      </div>
-
-      <div className="filterBar">
-        <div className="chips" role="group" aria-label="Kind of product">
-          <button type="button" aria-pressed={!category} onClick={() => choose("category", "")}>
-            Everything
-          </button>
-          {kinds.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={category === value}
-              onClick={() => choose("category", value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <div className="filterTools">
-          <button
-            type="button"
-            className="filterToggle"
-            aria-pressed={offers}
-            onClick={() => choose("offers", offers ? "" : "1")}
-          >
+          <button type="button" aria-pressed={offers} onClick={() => choose("offers", offers ? "" : "1")}>
             On offer
           </button>
           <button
             type="button"
-            className="filterToggle"
             aria-expanded={showFilters}
             aria-controls="filters"
             onClick={() => setShowFilters(!showFilters)}
@@ -120,6 +107,8 @@ const Products = () => {
         </div>
       </div>
 
+      <KindTabs kinds={kinds} chosen={category} onChoose={(value) => choose("category", value)} />
+
       {showFilters && (
         <div id="filters" className="filters panel">
           <div>
@@ -130,7 +119,7 @@ const Products = () => {
               onChangeCommitted={(e, value) => setPrice(value)}
               min={0}
               max={MAX_PRICE}
-              step={500}
+              step={1000}
               aria-labelledby="priceLabel"
               getAriaValueText={rupees}
             />
@@ -160,12 +149,15 @@ const Products = () => {
       {error ? (
         <ShopError onRetry={load} />
       ) : loading ? (
-        <ProductGhosts />
+        <ProductGhosts mosaic={mosaic} count={mosaic ? inSection?.count || 13 : 8} />
       ) : products.length > 0 ? (
-        <div className="products">
-          {products.map((product) => (
-            <ProductCard key={product._id} product={product} />
+        <div className={mosaic ? "products mosaic" : "products"}>
+          {products.map((product, i) => (
+            <ProductCard key={product._id} product={product} large={mosaic && isLarge(i, products.length)} />
           ))}
+          {mosaic && lastPage && sign && (
+            <NextDoor {...sign} count={products.length} large={isLarge(0, products.length)} />
+          )}
         </div>
       ) : (
         <div className="notice panel">
