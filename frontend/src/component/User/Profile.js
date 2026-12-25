@@ -1,52 +1,82 @@
 import React, { useEffect } from "react";
-import { useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { logout } from "../../actions/userAction";
+import { myOrders } from "../../actions/orderAction";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
-import "../layout/About/About.css";
+import Rail from "./Rail";
 import "../Product/Products.css";
 import "./Profile.css";
 
 const month = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" });
+const things = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 const Profile = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user, loading, isAuthenticated } = useSelector((state) => state.user);
-  const saved = useSelector((state) => state.saved.products.length);
+  const saved = useSelector((state) => state.saved.products);
+  const { orders = [] } = useSelector((state) => state.myOrders);
 
   useEffect(() => {
-    if (!isAuthenticated) navigate("/login");
-  }, [isAuthenticated, navigate]);
+    if (isAuthenticated) dispatch(myOrders());
+    else navigate("/login");
+  }, [dispatch, isAuthenticated, navigate]);
 
   if (loading || !user) return <Loader />;
 
-  const places = [
-    ["Your orders", "Every order, and where it is now", "/orders"],
-    ["Saved", saved ? `${saved} thing${saved === 1 ? "" : "s"} for later` : "Nothing yet", "/saved"],
-    ["Edit profile", "Your name, email and picture", "/me/update"],
-    ["Password", "Change it from time to time", "/password/update"],
-    ...(user.role === "admin" ? [["Back office", "Products, windows, orders and people", "/admin/dashboard"]] : []),
+  const newest = [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+  const kept = saved[saved.length - 1];
+
+  const tags = [
+    {
+      name: "Your orders",
+      text: newest ? `The last one: ${(newest.orderStatus || "processing").toLowerCase()}` : "Nothing on its way yet",
+      to: "/orders",
+      photo: newest?.orderItems?.[0]?.image || "/shop/suitcase-a.webp",
+      mark: orders.length > 0 && things(orders.length, "order"),
+    },
+    {
+      name: "Saved",
+      text: kept ? "Kept for later" : "Tap a heart and it hangs here",
+      to: "/saved",
+      photo: kept?.image || kept?.images?.[0]?.url || "/shop/flower-boot-a.webp",
+      mark: saved.length > 0 && things(saved.length, "thing"),
+    },
+    {
+      name: "Edit profile",
+      text: "Your name, email and picture",
+      to: "/me/update",
+      photo: /^(https?:)?\//.test(user.avatar?.url || "") ? user.avatar.url : "/shop/cream-shades-a.webp",
+    },
+    { name: "Password", text: "Change it from time to time", to: "/password/update", photo: "/shop/cube-a.webp" },
+    ...(user.role === "admin"
+      ? [{ name: "Back office", text: "Products, orders and people", to: "/admin/dashboard", photo: "/shop/street/3-still.webp" }]
+      : []),
   ];
 
+  const signOut = async () => {
+    await dispatch(logout());
+    toast.success("You're signed out");
+    navigate("/");
+  };
+
   return (
-    <div className="wrap shopPage profilePage">
+    <div className="railPage">
       <MetaData title="Your account | QuickCart" />
-      <div className="profileHead">
+      <div className="wrap railHead">
         <h1 className="shopTitle">Hello, {user.name.split(" ")[0]}.</h1>
-        {user.avatar?.url && <img src={user.avatar.url} alt="" width="190" height="238" />}
+        <p>
+          {user.email}
+          {user.createdAt && <span>A customer since {month.format(new Date(user.createdAt))}</span>}
+        </p>
+        <button type="button" className="btn light" onClick={signOut}>
+          Sign out
+        </button>
       </div>
-      <p>
-        {user.email}
-        {user.createdAt && `, a customer since ${month.format(new Date(user.createdAt))}`}
-      </p>
-      <nav className="ruledList" aria-label="Your account">
-        {places.map(([name, text, to]) => (
-          <Link key={to} to={to}>
-            <strong>{name}</strong>
-            <span>{text}</span>
-          </Link>
-        ))}
-      </nav>
+      <Rail label="Your account" tags={tags} />
     </div>
   );
 };

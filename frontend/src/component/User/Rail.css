@@ -1,0 +1,218 @@
+.rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 290px);
+  justify-content: space-between;
+  align-items: start;
+}
+
+.hang {
+  --cord: 58px;
+  position: relative;
+  padding-inline: 13px;
+}
+
+.hang:nth-child(2) {
+  --cord: 104px;
+}
+
+.hang:nth-child(3) {
+  --cord: 70px;
+}
+
+.hang:nth-child(4) {
+  --cord: 122px;
+}
+
+.hang:nth-child(5) {
+  --cord: 84px;
+}
+
+/* The steel rail, from one edge of the screen to the other */
+.hang:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -100vw;
+  left: -100vw;
+  height: 13px;
+  background: linear-gradient(#f6f8f7, #b4bdbb 24%, #5d6764 58%, #1f2725 88%, #6d7875);
+  box-shadow: 0 30px 16px -10px rgba(3, 18, 12, 0.5);
+}
+
+.hangTag {
+  position: relative;
+  display: block;
+  padding-top: var(--cord);
+  color: var(--text);
+  text-decoration: none;
+  transform-origin: 50% 6px;
+  rotate: -1.1deg;
+}
+
+.hang:nth-child(even) .hangTag {
+  rotate: 0.9deg;
+}
+
+/* The cord, and its loop over the rail */
+.hangTag::before,
+.hangTag::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+}
+
+.hangTag::before {
+  top: 13px;
+  width: 2px;
+  height: calc(var(--cord) + 8px);
+  margin-left: -1px;
+  background: #f1e7cd;
+}
+
+.hangTag::after {
+  top: -4px;
+  width: 11px;
+  height: 21px;
+  margin-left: -5.5px;
+  border: 2px solid #f1e7cd;
+  border-radius: 6px;
+}
+
+.tagShade {
+  position: absolute;
+  inset: calc(var(--cord) + 30px) -20px -24px 24px;
+  background: rgba(2, 16, 11, 0.55);
+  filter: blur(13px);
+}
+
+.tagCard {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 46px 12px 0;
+  background: #fffdf6;
+  clip-path: polygon(26% 0, 74% 0, 100% 36px, 100% 100%, 0 100%, 0 36px);
+  container-type: inline-size;
+}
+
+/* The metal ring in the hole */
+.tagCard::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border: 5px solid #aeb8b5;
+  border-top-color: #e9eeec;
+  border-radius: 50%;
+  background: #0f3e2e;
+}
+
+.tagShot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 3px;
+}
+
+.tagShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.tagShot .priceTag {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
+}
+
+.tagName {
+  display: grid;
+  gap: 9px;
+  margin: 0 -12px;
+  padding: 17px 16px 20px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  transition: background 0.25s;
+}
+
+.tagName strong {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 17.5cqw, 3rem);
+  font-weight: 840;
+  font-stretch: 66%;
+  line-height: 0.88;
+}
+
+.hangTag:is(:hover, :focus-visible) .tagName {
+  background: var(--tag);
+}
+
+.hangTag:is(:hover, :focus-visible) img {
+  transform: scale(1.06);
+}
+
+.hangTag:focus-visible {
+  outline: 3px solid var(--tag);
+  outline-offset: 5px;
+}
+
+@media (max-width: 860px) {
+  .rail {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+
+  .hang,
+  .hang:nth-child(n) {
+    --cord: 34px;
+    padding-inline: 9px;
+  }
+
+  .hang:nth-child(n) .hangTag {
+    rotate: -0.6deg;
+  }
+
+  .hang:nth-child(even) .hangTag {
+    rotate: 0.7deg;
+  }
+
+  .hang:nth-child(even) {
+    --cord: 52px;
+  }
+
+  .hang:nth-child(odd)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -100vw;
+    left: -100vw;
+    height: 11px;
+    background: linear-gradient(#f6f8f7, #b4bdbb 24%, #5d6764 58%, #1f2725 88%, #6d7875);
+    box-shadow: 0 24px 14px -8px rgba(3, 18, 12, 0.5);
+  }
+
+  .hang:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .hang:last-child:nth-child(odd) .tagShot {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hang:last-child:nth-child(odd) strong {
+    font-size: clamp(1.6rem, 11cqw, 3rem);
+  }
+
+  .tagShade {
+    inset: calc(var(--cord) + 24px) -10px -16px 14px;
+  }
+}

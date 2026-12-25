@@ -17,6 +17,7 @@ Everything on the site is something you'd find in or on that shop:
 | Cart, checkout, order | A till receipt on the green counter |
 | Paid order | A rubber stamp, slightly crooked |
 | Empty cart, no orders, page not found, order placed | Big letters painted on the dark outside wall |
+| Your account | Behind the counter: a green wall in the afternoon sun, and what's yours hangs on a rail |
 | Sign-in and every small form | A look into one of the windows, with the form beside it |
 | About | One window taken apart, layer by layer |
 | Contact | The door, with its "Come in" sign |
@@ -114,6 +115,7 @@ Set the width with `font-stretch`.
 | Sign to the next | `Product/NextDoor.js` | Green, "Next door" and the next section's name in huge letters, a yellow arrow. It's as wide as the room left in the last row, and its letters follow |
 | Product card | `Home/ProductCard.js` | 4:5 photo, tag at the bottom left with a soft shadow (so it also shows on yellow), heart at the top right. Pointing at it shows a second photo. Name and maker underneath, round + button |
 | Photo | `Product/ProductPicture.js` | The shop's own photos fill the frame. Any other photo is shown whole on white. A missing one becomes a green card with the logo's sign and the section's name |
+| Rail | `User/Rail.js`, on the wall from `Profile.css` | For a page that only leads to other pages. Paper tags with a photo hang from a steel rail on cords of different lengths. They swing when the pointer brushes past, and the name turns yellow |
 | Big rows | `.ruledList` in `About.css` | Huge name on the left, detail on the right, ink lines between. Pointing at a row turns it yellow and moves the text 22px in |
 | Receipt | `Cart/Receipt.js` | White paper from a slot, toothed lower edge, dashed lines, total in heavy letters |
 | Counter page | `.counterPage` in `Receipt.css` | Work on the left, green counter with the receipt on the right |
