@@ -1,0 +1,81 @@
+.nextDoor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  grid-column: span var(--of4);
+  min-height: 210px;
+  /* The name is as large as the sign allows */
+  container-type: inline-size;
+  padding: 24px 26px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--green);
+  color: #fffdf6;
+  text-decoration: none;
+}
+
+.nextDoor span {
+  font-weight: 560;
+}
+
+.nextDoor b {
+  font: 850 clamp(1.5rem, 16cqw, 4.6rem)/0.92 var(--display);
+  font-stretch: 64%;
+  letter-spacing: -0.015em;
+}
+
+.nextDoor svg {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--tag);
+  color: #14171c;
+  transition: transform 0.5s var(--ease);
+}
+
+.nextDoor:hover svg {
+  transform: translateX(8px);
+}
+
+@media (min-width: 1081px) {
+  .nextDoor.full4 {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nextDoor {
+    grid-column: span var(--of3);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1080px) {
+  .nextDoor.full3 {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .nextDoor {
+    grid-column: span var(--of2);
+    min-height: 170px;
+    padding: 18px;
+  }
+
+  .nextDoor.full2 {
+    display: none;
+  }
+
+  .nextDoor svg {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+  }
+}

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { isLarge } from "../Product/mosaic";
 import "../Product/ProductPicture.css";
 import "./ProductCard.css";
 
 // Empty cards in the shape of the real ones, while the products load
-const ProductGhosts = ({ count = 8 }) => {
+const ProductGhosts = ({ count = 8, mosaic }) => {
   const [slow, setSlow] = useState(false);
 
   useEffect(() => {
@@ -16,9 +17,9 @@ const ProductGhosts = ({ count = 8 }) => {
       <p role="status" className="ghostNote">
         {slow ? "Waking up the shop. This can take up to a minute." : "Loading products"}
       </p>
-      <div className="products" aria-hidden="true">
+      <div className={mosaic ? "products mosaic" : "products"} aria-hidden="true">
         {Array.from({ length: count }, (_, i) => (
-          <div className="productCard ghost" key={i}>
+          <div className={mosaic && isLarge(i, count) ? "productCard ghost large" : "productCard ghost"} key={i}>
             <div className="shot" />
             <i />
             <i />

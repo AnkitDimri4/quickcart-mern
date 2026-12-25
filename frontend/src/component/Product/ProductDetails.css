@@ -21,6 +21,14 @@
   width: 100%;
 }
 
+/* A last photo without a neighbour takes the whole row */
+@media (min-width: 861px) {
+  .thingPhotos > :last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 5;
+  }
+}
+
 .thingInfo {
   position: sticky;
   top: var(--head);
@@ -294,8 +302,29 @@
     padding: 20px 18px 24px;
   }
 
+  .buy {
+    gap: 8px;
+  }
+
+  .buy .btn {
+    padding-inline: 14px;
+  }
+
   .reviewsSection,
   .moreLikeThis {
     margin-top: 72px;
+  }
+}
+
+/* The smallest phones: the button gets a row of its own */
+@media (max-width: 340px) {
+  .buy {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .buy .btn {
+    order: 1;
+    flex-basis: 100%;
   }
 }

@@ -26,7 +26,7 @@ const Kinds = ({ kinds }) => {
           <span className="wrap">
             <b>{categoryLabel(category)}</b>
             <i>{count}</i>
-            <Photo src={example.images[0].url} loading="lazy" width="88" height="110" />
+            <Photo small src={example.images[0].url} loading="lazy" width="88" height="110" />
           </span>
         </Link>
       ))}

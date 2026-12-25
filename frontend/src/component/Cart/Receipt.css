@@ -51,11 +51,9 @@
   }
 }
 
-.receiptName {
-  font: 850 2.6rem/0.9 var(--display);
-  font-stretch: 66%;
-  text-align: center;
-  text-transform: uppercase;
+.receiptName .logo {
+  height: 42px;
+  margin: 0 auto 14px;
 }
 
 .receiptDate {

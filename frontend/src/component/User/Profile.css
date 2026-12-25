@@ -1,21 +1,67 @@
-.profileHead {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+/* Your account: behind the counter, on a green wall in the afternoon sun */
+.railPage {
+  position: relative;
+  overflow: hidden;
+  padding: 58px 0 130px;
+  background: radial-gradient(110% 95% at 74% 0, #22795b, #134b38 52%, #0a2c21);
+  color: #fffdf6;
 }
 
-.profileHead img {
-  width: clamp(88px, 13vw, 190px);
-  height: auto;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  background: var(--raised);
-  object-fit: cover;
+/* The light of a window, lying across the wall */
+.railPage::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  right: 6%;
+  width: max(620px, 66vw);
+  height: 118%;
+  background: repeating-linear-gradient(90deg, rgba(255, 233, 178, 0.15) 0 23.5%, transparent 23.5% 25%);
+  -webkit-mask: repeating-linear-gradient(0deg, #000 0 23.4%, transparent 23.4% 25%);
+  mask: repeating-linear-gradient(0deg, #000 0 23.4%, transparent 23.4% 25%);
+  transform: skewX(-24deg) skewY(5deg);
+  pointer-events: none;
 }
 
-.profilePage > p {
-  margin: 24px 0 48px;
-  color: var(--soft);
+.railHead {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 16px 36px;
+  margin-bottom: 54px;
+}
+
+.railHead .shopTitle {
+  color: inherit;
+}
+
+.railHead p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
   overflow-wrap: anywhere;
+}
+
+.railHead p span {
+  color: rgba(255, 253, 246, 0.94);
+}
+
+.railPage ~ .siteFooter,
+main:has(.railPage) ~ .siteFooter {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  .railPage {
+    padding: 34px 0 84px;
+  }
+
+  .railHead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-bottom: 38px;
+  }
+
+  .railHead .shopTitle {
+    grid-column: 1 / -1;
+  }
 }

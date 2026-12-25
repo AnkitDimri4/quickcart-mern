@@ -62,8 +62,9 @@
 * Material UI Components
 * Toast Notifications
 * Products that turn: drag the picture, or use the arrow keys, to see all the way round
-* Home page stage: each product in its own light, with its name sliding behind it
-* Dark theme across every page, with less motion for people who ask for it
+* Home page: a street of lit shop windows to walk past, made of flat pictures standing at their real depth
+* Sections with picture tabs, a large first photo and a sign to the next section
+* One look for every page, written down in the [style guide](docs/style-guide.md), with less motion for people who ask for it
 * Checkout and admin pages load only when they're opened
 
 ---
@@ -79,7 +80,7 @@
 * Products with a brand, highlights, specs, sizes and an accent colour, in 13 categories
 * Collections: hand-picked groups of products with a page of their own, run from the admin pages
 * Colours with their own pictures, offers with the old price crossed out, and saved items for signed-in customers
-* 24 sample products and 5 collections, added to a new, empty database by the server or to a shop in use by an admin's click
+* 70 sample products and 8 collections, added to a new, empty database by the server or to a shop in use by an admin's click
 * Production-ready API structure
 
 ---

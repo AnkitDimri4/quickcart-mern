@@ -1,5 +1,6 @@
 import React from "react";
 import { categoryLabel } from "../../utils/catalog";
+import { Mark } from "../layout/Logo";
 import Photo from "./Photo";
 import "./ProductPicture.css";
 
@@ -17,7 +18,12 @@ const ProductPicture = ({ product, index = 0, second, alt = "", children, ...res
         loading="lazy"
         width="880"
         height="1100"
-        fallback={<span className="shotMissing">{categoryLabel(product.category)}</span>}
+        fallback={
+          <span className="shotMissing">
+            <Mark />
+            {categoryLabel(product.category)}
+          </span>
+        }
       />
       {other && <Photo className="shotSecond" src={other.url} loading="lazy" width="880" height="1100" />}
       {children}

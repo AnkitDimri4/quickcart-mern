@@ -1,5 +1,5 @@
 .shopPage {
-  padding-top: 56px;
+  padding-top: 40px;
 }
 
 .shopHead {
@@ -24,60 +24,143 @@
   color: var(--soft);
 }
 
-.filterBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 36px 0 28px;
-  border-block: 1px solid var(--text);
+/* Beside the title, at the height of its capitals */
+.shopHead .shopCount {
+  align-self: flex-start;
+  min-width: 4.8em; /* keeps its place while the products load */
+  margin-right: auto;
+  padding-top: 6px;
+  color: var(--text);
+  font-weight: 640;
 }
 
-.chips,
 .filterTools {
   display: flex;
-  gap: 4px;
-}
-
-@media (min-width: 1000px) {
-  .chips {
-    flex-wrap: wrap;
-  }
-}
-
-.chips button,
-.filterToggle,
-.filterTools select {
-  height: 48px;
-  padding: 0 11px;
-  border: 0;
-  background: none;
-  font-weight: 560;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.chips button:hover,
-.filterToggle:hover,
-.filterToggle[aria-expanded="true"],
-.filterToggle[aria-pressed="true"],
-.filterTools select:hover {
-  background: var(--raised);
-}
-
-.chips button[aria-pressed="true"],
-.filterToggle[aria-pressed="true"] {
-  background: var(--tag);
-}
-
-.filterToggle {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
 }
 
+.filterTools :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-weight: 580;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
 .filterTools select {
-  background: var(--bg);
+  padding-right: 40px;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2314171c' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 17px center;
+}
+
+.filterTools :is(button, select):hover {
+  border-color: var(--text);
+  background-color: var(--raised);
+}
+
+.filterTools button[aria-expanded="true"],
+.filterTools button[aria-pressed="true"] {
+  border-color: var(--tag);
+  background: var(--tag);
+}
+
+/* The first photo is large. The rest stand beside and under it, in rows of four, three or two. */
+.mosaic {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1080px) {
+  .mosaic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 721px) {
+  .mosaic .large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .mosaic .large,
+  .mosaic .large .cardLink {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mosaic .large .cardLink,
+  .mosaic .large .shot {
+    flex: 1;
+  }
+
+  .mosaic .large .shot {
+    aspect-ratio: auto;
+  }
+
+  .mosaic .large h3 {
+    font-size: 1.5rem;
+  }
+
+  .mosaic .large .cardPrice {
+    bottom: 20px;
+    left: 20px;
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mosaic .large {
+    grid-column: 1 / -1;
+  }
+
+  .mosaic .large h3 {
+    font-size: 1.25rem;
+  }
+
+  /* There's room for its button beside the name */
+  .mosaic .large {
+    padding-bottom: 0;
+  }
+
+  .mosaic .large h3,
+  .mosaic .large .cardMore {
+    padding-right: 100px;
+  }
+
+  .mosaic .large .cardAdd {
+    right: 0;
+    left: auto;
+  }
+
+  .filterTools {
+    width: 100%;
+  }
+
+  .filterTools button {
+    padding: 0 15px;
+  }
+
+  .filterTools select {
+    flex: 1;
+    min-width: 0;
+    padding-left: 15px;
+    text-overflow: ellipsis;
+  }
+
+  .mosaic .large .cardPrice {
+    font-size: 1.15rem;
+  }
 }
 
 .filters {
@@ -135,30 +218,25 @@
   pointer-events: none;
 }
 
-@media (max-width: 1080px) {
-  .filterBar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-
-  .chips {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .filterTools {
-    justify-content: space-between;
-  }
-}
-
 @media (max-width: 760px) {
   .shopPage {
     padding-top: 32px;
   }
 
-  .filterBar {
-    margin: 22px 0;
+  .shopHead .filterTools {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .filterTools :is(button, select) {
+    flex: 1;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .filterTools select {
+    padding-right: 30px;
+    background-position: right 13px center;
   }
 
   .filters {

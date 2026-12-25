@@ -87,6 +87,7 @@
 }
 
 .charts > div {
+  overflow: hidden; /* the chart follows a moment later when a window gets smaller */
   padding: 22px;
   border-radius: var(--radius);
   background: var(--panel);

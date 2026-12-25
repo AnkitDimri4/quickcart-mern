@@ -1,0 +1,90 @@
+.kindTabs {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84px, 1fr);
+  gap: 10px;
+  margin: 28px -4px 22px;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.kindTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.kindTabs button {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+
+.kindShot {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+.kindShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.kindShot.all {
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fffdf6;
+}
+
+.kindShot .logo {
+  width: 56%;
+  transition: transform 0.6s var(--ease);
+}
+
+.kindTabs button:hover :is(img, .logo) {
+  transform: scale(1.08);
+}
+
+.kindName {
+  display: block;
+  padding: 6px 0 7px;
+  font-size: 0.88rem;
+  font-weight: 560;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The chosen one's label is price-tag yellow, right under its photo */
+.kindTabs [aria-pressed="true"] .kindShot {
+  border-radius: 0;
+}
+
+.kindTabs [aria-pressed="true"] .kindName {
+  background: var(--tag);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .kindTabs {
+    margin-block: 22px 20px;
+    margin-inline: calc(var(--side) * -1);
+    padding-inline: var(--side);
+    grid-auto-columns: 76px;
+    gap: 8px;
+  }
+
+  .kindName {
+    font-size: 0.82rem;
+  }
+}

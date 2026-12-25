@@ -8,7 +8,8 @@ import ProductPicture from "../Product/ProductPicture";
 import SaveButton from "../Product/SaveButton";
 import "./ProductCard.css";
 
-const ProductCard = ({ product }) => {
+// A large one takes the place of four small ones
+const ProductCard = ({ product, large }) => {
   const addToCart = useAddToCart();
   const soldOut = product.Stock < 1;
   const { sizes = [], colors = [] } = product;
@@ -16,12 +17,14 @@ const ProductCard = ({ product }) => {
   const toChoose = [colors.length > 1 && "colour", sizes.length > 0 && "size"].filter(Boolean).join(" and ");
 
   return (
-    <article className="productCard">
+    <article className={large ? "productCard large" : "productCard"}>
       <Link to={`/product/${product._id}`} className="cardLink">
         <ProductPicture product={product} second>
-          <span className="priceTag">
-            {rupees(product.price)}
-            {offer > 0 && <s>{rupees(product.oldPrice)}</s>}
+          <span className="cardPrice">
+            <span className="priceTag">
+              {rupees(product.price)}
+              {offer > 0 && <s>{rupees(product.oldPrice)}</s>}
+            </span>
           </span>
         </ProductPicture>
         <h3>{product.name}</h3>

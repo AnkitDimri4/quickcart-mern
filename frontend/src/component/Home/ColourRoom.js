@@ -5,13 +5,16 @@ import { rupees } from "../../utils/catalog";
 import Photo from "../Product/Photo";
 import "./ColourRoom.css";
 
-// The product that comes in the most colours, each photographed in a room of its own.
+// How many of a product's colours have photos of their own
+const roomsOf = ({ colors }) => new Set(colors.map(({ picture }) => picture)).size;
+
+// The product with the most colours that are each photographed in a room of their own.
 // Choosing a colour opens its room wider.
 const ColourRoom = () => {
   const { data } = useFetch("/api/v1/products?colours=1");
   const [chosen, setChosen] = useState(0);
-  const [product] = [...(data?.products || [])].sort((a, b) => b.colors.length - a.colors.length);
-  if (!product) return null;
+  const [product] = [...(data?.products || [])].sort((a, b) => roomsOf(b) - roomsOf(a));
+  if (!product || roomsOf(product) < 2) return null;
 
   const { colors, images } = product;
   return (
