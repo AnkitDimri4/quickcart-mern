@@ -2,6 +2,7 @@ import React, { Fragment, useState, useEffect } from "react";
 import "../../styles/forms.css";
 import "./LoginSignUp.css";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import Loader from "../layout/Loader/Loader";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
@@ -92,7 +93,9 @@ const LoginSignUp = () => {
         <div className="formPage">
           <FormArt window={1} />
           <div className="formCard">
-            <h1 className="formTitle">{activeTab === "login" ? "Welcome back" : "Make an account"}</h1>
+            <Title key={activeTab} look={activeTab === "login" ? "door" : "door-back"}>
+              {activeTab === "login" ? "Welcome back" : "Make an account"}
+            </Title>
 
             {/* TABS */}
             <div className="authTabs">
@@ -193,6 +196,7 @@ const LoginSignUp = () => {
                   <img src={avatarPreview} alt="Avatar Preview" />
                   <input
                     type="file"
+                    aria-label="Photo"
                     name="avatar"
                     accept="image/*"
                     onChange={registerDataChange}

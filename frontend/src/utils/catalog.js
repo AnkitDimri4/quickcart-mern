@@ -1,20 +1,22 @@
-// The shop's categories: the value saved with a product, and the name visitors see.
+// The shop's categories: the value saved with a product, the name visitors see, and the colour of its photos.
 // The server has the same list in backend/utils/catalog.js.
 export const CATEGORIES = [
-  { value: "Laptop", label: "Laptops" },
-  { value: "SmartPhones", label: "Phones" },
-  { value: "Camera", label: "Cameras" },
-  { value: "Footwear", label: "Shoes" },
-  { value: "Tops", label: "Tops" },
-  { value: "Bottom", label: "Trousers" },
-  { value: "Attire", label: "Jackets" },
-  { value: "Audio", label: "Sound" },
-  { value: "Watches", label: "Watches" },
-  { value: "Bags", label: "Bags" },
-  { value: "Gaming", label: "Gaming" },
-  { value: "Home", label: "Home" },
-  { value: "Accessories", label: "Accessories" },
+  { value: "Laptop", label: "Laptops", edge: "#ef5b3c" },
+  { value: "SmartPhones", label: "Phones", edge: "#12a184" },
+  { value: "Camera", label: "Cameras", edge: "#f0652f" },
+  { value: "Footwear", label: "Shoes", edge: "#f5b90a" },
+  { value: "Tops", label: "Tops", edge: "#b39a5e" },
+  { value: "Bottom", label: "Trousers", edge: "#4a8fd6" },
+  { value: "Attire", label: "Jackets", edge: "#e58a5c" },
+  { value: "Audio", label: "Sound", edge: "#8f7cf0" },
+  { value: "Watches", label: "Watches", edge: "#1f8f78" },
+  { value: "Bags", label: "Bags", edge: "#c3d91a" },
+  { value: "Gaming", label: "Gaming", edge: "#c43a4b" },
+  { value: "Home", label: "Home", edge: "#5fa08a" },
+  { value: "Accessories", label: "Accessories", edge: "#ff5c9c" },
 ];
+
+export const edgeOf = (value) => CATEGORIES.find((category) => category.value === value)?.edge;
 
 export const categoryLabel = (value) =>
   CATEGORIES.find((category) => category.value === value)?.label || value;

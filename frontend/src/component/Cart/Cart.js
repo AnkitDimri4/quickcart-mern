@@ -9,6 +9,7 @@ import MetaData from "../layout/MetaData";
 import WallNotice from "../layout/WallNotice";
 import Photo from "../Product/Photo";
 import Receipt from "./Receipt";
+import Title from "../layout/Title";
 import "./Cart.css";
 
 const Cart = () => {
@@ -30,7 +31,7 @@ const Cart = () => {
 
   if (cartItems.length === 0) {
     return (
-      <WallNotice page="Your basket" title="Your basket is empty.">
+      <WallNotice page="Your basket" title="Your basket is empty." look="cart">
         <p>Put something you like in it and it will wait for you here.</p>
         <Link to="/products" className="btn light">
           Go to the shop
@@ -43,7 +44,7 @@ const Cart = () => {
     <div className="counterPage">
       <MetaData title="Your basket | QuickCart" />
       <div className="counterMain">
-        <h1 className="shopTitle">Your basket</h1>
+        <Title look="cart" tag={[cartItems.reduce((sum, { quantity }) => sum + quantity, 0), "thing"]}>Your basket</Title>
         <ul className="cartList">
           {cartItems.map((item) => (
             <li key={lineKey(item)}>

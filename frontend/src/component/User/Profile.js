@@ -7,6 +7,7 @@ import { myOrders } from "../../actions/orderAction";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
 import Rail from "./Rail";
+import Title from "../layout/Title";
 import "../Product/Products.css";
 import "./Profile.css";
 
@@ -67,7 +68,7 @@ const Profile = () => {
     <div className="railPage">
       <MetaData title="Your account | QuickCart" />
       <div className="wrap railHead">
-        <h1 className="shopTitle">Hello, {user.name.split(" ")[0]}.</h1>
+        <Title look="wall">Hello, {user.name.split(" ")[0]}.</Title>
         <p>
           {user.email}
           {user.createdAt && <span>A customer since {month.format(new Date(user.createdAt))}</span>}

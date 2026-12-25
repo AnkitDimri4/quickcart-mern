@@ -5,6 +5,7 @@ import MetaData from "../layout/MetaData";
 import Loader from "../layout/Loader/Loader";
 import ShopError from "../Home/ShopError";
 import WindowPicture from "./WindowPicture";
+import Title from "../layout/Title";
 import "../Product/Products.css";
 import "./Collections.css";
 
@@ -12,11 +13,13 @@ const Collections = () => {
   const { data, error, retry } = useFetch("/api/v1/collections");
 
   return (
-    <div className="shopPage">
+    <div className="windowsPage">
       <MetaData title="Collections | QuickCart" />
-      <div className="wrap shopHead">
-        <h1 className="shopTitle">In the windows</h1>
-        <p>Things that belong together, picked by hand.</p>
+      <div className="fascia">
+        <div className="wrap shopHead">
+          <Title look="lit">In the windows</Title>
+          <p>Things that belong together, picked by hand.</p>
+        </div>
       </div>
       {error ? (
         <ShopError onRetry={retry} />

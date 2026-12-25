@@ -6,6 +6,7 @@ import { clearErrors, resetPassword } from "../../actions/userAction";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
 import LockOpenIcon from "@mui/icons-material/LockOpen";
 import LockIcon from "@mui/icons-material/Lock";
@@ -55,7 +56,7 @@ const ResetPassword = () => {
           <div className="formPage">
             <FormArt window={1} />
             <div className="formCard">
-              <h1 className="formTitle">Choose a new password</h1>
+              <Title look="dots">New password</Title>
 
               <form
                 className="form"

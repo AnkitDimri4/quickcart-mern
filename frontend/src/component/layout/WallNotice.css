@@ -7,6 +7,7 @@
   overflow: hidden;
   background: var(--night);
   color: #fffdf6;
+  --text: #fffdf6;
 }
 
 .wallNotice > img {
@@ -23,18 +24,9 @@
   padding: 120px 0 72px;
 }
 
-.wallNotice h1 {
-  max-width: 8.4ch;
-  font-size: clamp(4.4rem, 15vw, 13rem);
-  font-weight: 850;
-  font-stretch: 64%;
-  line-height: 0.82;
-  letter-spacing: -0.018em;
-}
-
 .wallNotice p {
   max-width: 42ch;
-  margin: 26px 0;
+  margin: 40px 0 26px;
   font-size: 1.15rem;
 }
 

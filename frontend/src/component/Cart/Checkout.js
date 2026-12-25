@@ -2,12 +2,15 @@ import React from "react";
 import { useSelector } from "react-redux";
 import totals from "../../utils/totals";
 import Receipt from "./Receipt";
+import Title from "../layout/Title";
 import "../Product/Products.css";
 import "./Checkout.css";
 
 const STEPS = ["Address", "Check", "Pay"];
 
 // The three checkout pages: the step on the left, the receipt on the counter
+const LOOKS = ["label", "checked", "card"];
+
 const Checkout = ({ step, title, action, children }) => {
   const { cartItems } = useSelector((state) => state.cart);
   return (
@@ -20,7 +23,7 @@ const Checkout = ({ step, title, action, children }) => {
             </li>
           ))}
         </ol>
-        <h1 className="shopTitle">{title}</h1>
+        <Title look={LOOKS[step]}>{title}</Title>
         {children}
       </div>
       <Receipt items={cartItems} sums={totals(cartItems)}>

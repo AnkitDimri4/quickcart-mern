@@ -1,5 +1,6 @@
 import React from "react";
 import MetaData from "../MetaData";
+import Title from "../Title";
 import "../../Product/Products.css";
 import "../../../styles/forms.css";
 import "../About/About.css";
@@ -20,7 +21,7 @@ const Contact = () => (
       <img src="/shop/street/front6.webp" alt="" />
     </div>
     <div className="contactWays">
-      <h1 className="shopTitle">Say hello.</h1>
+      <Title look="bubble">Say hello.</Title>
       <p className="aboutLead">
         Questions about QuickCart, or a shop of your own to build? Email is the quickest way to reach me.
       </p>

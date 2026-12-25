@@ -1,0 +1,1350 @@
+/* Every page's title is a shop sign, and every sign is made in its own way */
+.shopTitle {
+  --sun: -0.7; /* where the sun is, from -1 (left) to 1 (right) */
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(3.6rem, 10.4vw, 9.6rem);
+  font-weight: 820;
+  font-stretch: 78%;
+  letter-spacing: -0.028em;
+  word-spacing: 0.07em;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .shopTitle {
+    font-size: clamp(3rem, 14.4vw, 6rem);
+  }
+}
+
+.shopTitle i {
+  font-style: normal;
+}
+
+.shopTitle .word,
+.shopTitle .letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* ---- Sections: thick letters, their edge painted in the colour of the section's photos ---- */
+.look-block {
+  --edge: var(--tag);
+}
+
+.look-block .word {
+  text-shadow:
+    0.006em 0.006em 0 var(--edge),
+    0.012em 0.012em 0 var(--edge),
+    0.018em 0.018em 0 var(--edge),
+    0.024em 0.024em 0 var(--edge),
+    0.03em 0.03em 0 var(--edge),
+    0.036em 0.036em 0 var(--edge),
+    0.042em 0.042em 0 var(--edge),
+    0.048em 0.048em 0 var(--edge);
+}
+
+.look-block .word::before,
+.look-wall .word::before {
+  content: attr(data-word);
+  content: attr(data-word) / "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: transparent;
+  text-shadow: 0 0 0.06em rgba(20, 48, 40, 0.5);
+  transform: translate(calc(0.05em + var(--sun) * -0.07em), 0.1em);
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+}
+
+/* ---- Your account: letters that hang a little in front of the green wall ---- */
+.look-wall .word::before {
+  text-shadow: 0 0 0.05em rgba(2, 16, 11, 0.75);
+  transform: translate(calc(var(--sun) * -0.09em), 0.07em);
+}
+
+/* ---- The price tag of the logo, with a number on it ---- */
+.look-block:has(.titleTag) {
+  padding-right: calc(0.24em + max(46px, 0.6em));
+}
+
+.titleTag {
+  --cord: max(16px, 0.15em);
+  position: absolute;
+  top: 0.02em;
+  left: calc(100% + 0.17em);
+  width: max(46px, 0.6em);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+/* The pin it hangs from */
+.titleTag::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #98a29f 45%, #39423f);
+}
+
+.titleTag [data-sway] {
+  position: relative;
+  display: block;
+  padding-top: var(--cord);
+  transform-origin: 50% 5px;
+  rotate: 5deg;
+}
+
+.titleTag [data-sway]::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--cord) + 4px);
+  background: var(--text);
+}
+
+.titleTag [data-sway]::after,
+.titleTag b {
+  clip-path: polygon(30% 0, 70% 0, 100% 17%, 100% 100%, 0 100%, 0 17%);
+}
+
+.titleTag [data-sway]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--cord) + 7px) -7px -8px 7px;
+  background: rgba(16, 44, 36, 0.22);
+}
+
+.titleTag b {
+  --paper: var(--tag);
+  display: grid;
+  justify-items: center;
+  padding: max(17px, 0.17em) 0 max(6px, 0.06em);
+  background: radial-gradient(
+    circle at 50% max(9px, 0.085em),
+    transparent max(3px, 0.028em),
+    var(--paper) max(3.6px, 0.033em)
+  );
+  color: #14171c;
+}
+
+.titleTag strong {
+  font: 840 max(22px, 0.42em) / 0.86 var(--display);
+  font-stretch: 70%;
+}
+
+.titleTag small {
+  font: 640 max(11px, 0.115em) / 1.2 var(--body);
+}
+
+/* ---- Your basket: "Your" pushes the trolley of the logo ---- */
+.look-cart {
+  padding-bottom: 0.42em;
+  font-size: min(7.7vw, 7rem);
+  white-space: nowrap;
+}
+
+.look-cart .word {
+  animation: rollIn 1.3s var(--ease) backwards;
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateX(-60vw);
+  }
+}
+
+.look-cart .load {
+  margin-left: 0.32em;
+  padding: 0.14em 0.36em 0.17em 0.27em;
+  color: #14171c;
+  animation-duration: 1.45s;
+}
+
+.look-cart .load::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#ffe04a, var(--tag) 30% 74%, #f2c200);
+  clip-path: polygon(
+    0.07em 0,
+    calc(100% - 0.07em) 0,
+    calc(100% - 0.02em) 0.02em,
+    100% 0.08em,
+    calc(100% - 0.17em) calc(100% - 0.08em),
+    calc(100% - 0.2em) calc(100% - 0.02em),
+    calc(100% - 0.26em) 100%,
+    0.22em 100%,
+    0.16em calc(100% - 0.02em),
+    0.13em calc(100% - 0.08em),
+    0 0.08em,
+    0.02em 0.02em
+  );
+}
+
+/* The frame: from the handle, down and under the basket */
+.look-cart .push {
+  position: absolute;
+  z-index: -1;
+  top: -0.09em;
+  left: -0.36em;
+  width: 0.6em;
+  height: calc(100% + 0.25em);
+  overflow: visible;
+}
+
+.look-cart .push path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.075em;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.look-cart .load::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 0.105em);
+  right: 0.12em;
+  left: 0.22em;
+  height: 0.075em;
+  border-radius: 1em;
+  background: var(--text);
+}
+
+.look-cart .wheel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 0.16em);
+  left: 0.42em;
+  width: 0.23em;
+  height: 0.23em;
+}
+
+.look-cart .wheel + .wheel {
+  right: 0.3em;
+  left: auto;
+}
+
+.look-cart .wheel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--tag) 0 21%, transparent 23%),
+    conic-gradient(var(--text) 0 9%, #59636a 9% 16%, var(--text) 16% 42%, #59636a 42% 49%, var(--text) 49% 76%, #59636a 76% 83%, var(--text) 83%);
+  box-shadow: inset 0 0 0 0.045em var(--text);
+  animation: turn 1.45s var(--ease) backwards;
+}
+
+.look-cart .wheel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 86%;
+  left: -70%;
+  width: 240%;
+  height: 34%;
+  background: radial-gradient(closest-side, rgba(16, 44, 36, 0.4), transparent);
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(-900deg);
+  }
+}
+
+.look-cart .titleTag {
+  top: 0.1em;
+  left: calc(100% - 0.16em);
+}
+
+.look-cart .titleTag b {
+  --paper: #fffef9;
+}
+
+/* ---- Your orders: a station board that flips to its letters ---- */
+.look-board {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  gap: 0.1em 0.24em;
+  padding: 0.13em 0.15em;
+  border-radius: 0.08em;
+  background: linear-gradient(#262d31, #0d1012);
+  box-shadow: inset 0 0.018em 0 rgba(255, 255, 255, 0.16), 0 0.16em 0.32em rgba(2, 16, 11, 0.5);
+  font-size: min(6.1vw, 5.5rem);
+  letter-spacing: 0;
+}
+
+/* The two rods it hangs on */
+.look-board::before,
+.look-board::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 14%;
+  width: 7px;
+  height: 90px;
+  background: linear-gradient(90deg, #58625f, #eef2f1 40%, #7c8784);
+}
+
+.look-board::after {
+  right: 14%;
+  left: auto;
+}
+
+.look-board .word {
+  display: inline-flex;
+  gap: 0.04em;
+}
+
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.64em;
+  height: 0.96em;
+  overflow: hidden;
+  border-radius: 0.055em;
+  background: linear-gradient(#333b40 0 49%, #050708 49% 51.5%, #20262a 51.5%);
+  color: #fffdf6;
+}
+
+.flap b {
+  font-weight: 760;
+  line-height: 1;
+  animation: flap 0.065s linear;
+}
+
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: 49% 0 auto;
+  height: 2.5%;
+  background: rgba(4, 6, 7, 0.85);
+}
+
+.look-board .number .flap {
+  color: var(--tag);
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+
+/* ---- Collections: lit letters on the board above the windows ---- */
+.look-lit {
+  color: #fff3d2;
+  font-size: min(7.6vw, 6.9rem);
+  font-weight: 660;
+  font-stretch: 100%;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.look-lit .word {
+  color: #6d6654;
+}
+
+.look-lit .word::before {
+  content: attr(data-word);
+  content: attr(data-word) / "";
+  position: absolute;
+  inset: 0;
+  color: #fff3d2;
+  text-shadow:
+    0 0 0.03em #fff,
+    0 0 0.12em rgba(255, 206, 110, 0.9),
+    0 0 0.34em rgba(255, 170, 64, 0.6),
+    0 0.04em 0.9em rgba(255, 150, 50, 0.5);
+  animation: lightUp 1.1s calc(0.25s + var(--w) * 0.28s) linear backwards;
+}
+
+@keyframes lightUp {
+  0%,
+  16% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.6;
+  }
+
+  30%,
+  46% {
+    opacity: 1;
+  }
+
+  38% {
+    opacity: 0.5;
+  }
+}
+
+/* Page not found: the last word doesn't stay on */
+.wallNotice .look-lit .word:last-of-type::before {
+  animation: lightUp 1.1s 1.2s linear backwards, failing 7s 2.6s linear 2;
+}
+
+@keyframes failing {
+  0%,
+  58%,
+  64% {
+    opacity: 1;
+  }
+
+  61% {
+    opacity: 0.25;
+  }
+
+  68%,
+  88% {
+    opacity: 0.06;
+  }
+
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ---- Order placed: neon ---- */
+.look-neon .word {
+  color: rgba(255, 253, 246, 0.16);
+  font-weight: 330;
+  font-stretch: 100%;
+  letter-spacing: 0.005em;
+}
+
+.look-neon .word::before {
+  content: attr(data-word);
+  content: attr(data-word) / "";
+  position: absolute;
+  inset: 0;
+  color: #eafff4;
+  text-shadow:
+    0 0 0.03em #b9ffe0,
+    0 0 0.1em #35f2a6,
+    0 0 0.26em rgba(37, 232, 152, 0.75),
+    0 0 0.8em rgba(24, 214, 134, 0.5);
+  animation: lightUp 1.1s calc(0.25s + var(--w) * 0.28s) linear backwards;
+}
+
+/* ---- Contact: a speech bubble ---- */
+.look-bubble {
+  width: fit-content;
+  margin: 0 0 0.52em;
+  padding: 0.21em 0.31em 0.27em;
+  color: #14171c;
+  font-size: min(7.6vw, 7rem);
+  rotate: -2.5deg;
+  transform-origin: 12% 120%;
+  animation: pop 0.6s var(--ease) backwards;
+}
+
+.look-bubble::before,
+.look-bubble::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0.36em;
+  background: var(--tag);
+}
+
+.look-bubble::before {
+  background: rgba(16, 44, 36, 0.2);
+  transform: translate(0.08em, 0.1em);
+}
+
+.look-bubble .tail {
+  position: absolute;
+  z-index: -1;
+  top: calc(100% - 0.06em);
+  left: 0.5em;
+  width: 0.52em;
+  height: 0.4em;
+  background: var(--tag);
+  clip-path: polygon(0 0, 100% 0, 6% 100%);
+}
+
+.look-bubble .letter {
+  animation: wave 0.7s calc(0.4s + var(--i) * 0.055s) var(--ease);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes wave {
+  40% {
+    transform: translateY(-0.16em) rotate(-7deg);
+  }
+}
+
+/* ---- About: from a drawing to a finished sign ---- */
+.look-built {
+  background: repeating-linear-gradient(
+    transparent 0 0.08em,
+    rgba(23, 113, 74, 0.34) 0.08em 0.088em,
+    transparent 0.088em 0.784em,
+    rgba(23, 113, 74, 0.34) 0.784em 0.792em,
+    transparent 0.792em 0.9em
+  );
+}
+
+.look-built .letter {
+  color: var(--bg);
+  -webkit-text-stroke: max(2.6px, 0.024em) var(--text);
+  paint-order: stroke fill;
+}
+
+.look-built .letter::before {
+  content: attr(data-letter);
+  content: attr(data-letter) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--text);
+  -webkit-text-stroke: 0;
+  clip-path: inset(calc(87% - var(--done) * 80%) -20% -30% -20%);
+  animation: build 0.6s calc(0.15s + var(--i) * 0.04s) var(--ease) backwards;
+}
+
+@keyframes build {
+  from {
+    opacity: 0;
+    transform: translateY(0.16em);
+  }
+}
+
+/* ---- An order that is being packed: stencilled on the box ---- */
+.look-packed {
+  width: fit-content;
+  padding: 0.42em 0.5em 0.4em 0.42em;
+  background:
+    linear-gradient(90deg, rgba(74, 44, 20, 0.2), transparent 5% 95%, rgba(74, 44, 20, 0.24)),
+    repeating-linear-gradient(90deg, rgba(255, 238, 206, 0.13) 0 2px, transparent 2px 7px),
+    #cfa06b;
+  box-shadow: 0.05em 0.09em 0.22em rgba(60, 36, 14, 0.4), inset 0 0 0 1px rgba(74, 44, 20, 0.2);
+  color: #48290f;
+  font-size: min(6.7vw, 6rem);
+  font-weight: 800;
+  font-stretch: 84%;
+  letter-spacing: 0.012em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  rotate: -1deg;
+}
+
+/* The tape that closes it */
+.look-packed::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 41%;
+  width: 0.74em;
+  background: linear-gradient(90deg, rgba(255, 247, 226, 0.62), rgba(255, 247, 226, 0.34) 10% 90%, rgba(255, 247, 226, 0.62));
+}
+
+/* The small gaps that hold a stencil together */
+.look-packed .letter:is([data-letter="G"], [data-letter="g"], [data-letter="n"], [data-letter="r"], [data-letter="e"], [data-letter="a"], [data-letter="d"]) {
+  -webkit-mask: linear-gradient(90deg, #000 calc(52% - 0.02em), transparent 0 calc(52% + 0.02em), #000 0);
+  mask: linear-gradient(90deg, #000 calc(52% - 0.02em), transparent 0 calc(52% + 0.02em), #000 0);
+}
+
+.look-packed .sideUp {
+  position: absolute;
+  right: 0.24em;
+  bottom: 0.24em;
+  width: 0.62em;
+  fill: #48290f;
+}
+
+/* ---- An order on its way: leaning into the drive ---- */
+.look-moving {
+  padding-left: 0.62em;
+  animation: drive 1.1s var(--ease) backwards;
+}
+
+.look-moving .word {
+  transform: skewX(-11deg);
+  transform-origin: 0 87%;
+}
+
+.look-moving::before {
+  content: "";
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  width: 0.54em;
+  height: 0.62em;
+  background:
+    linear-gradient(var(--tag) 0 0) 100% 0 / 58% 0.075em,
+    linear-gradient(var(--text) 0 0) 100% 33% / 100% 0.075em,
+    linear-gradient(var(--good) 0 0) 100% 66% / 74% 0.075em,
+    linear-gradient(var(--text) 0 0) 100% 100% / 42% 0.075em;
+  background-repeat: no-repeat;
+  transform: skewX(-11deg);
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-60vw) skewX(-12deg);
+  }
+
+  62% {
+    transform: translateX(0.1em) skewX(5deg);
+  }
+}
+
+/* ---- An order that has arrived: the stamp on the parcel ---- */
+.look-stamped {
+  width: fit-content;
+  margin: 0.1em 0 0.16em 0.04em;
+  padding: 0.17em 0.25em 0.2em;
+  border: 0.06em solid;
+  border-radius: 0.1em;
+  color: var(--good);
+  font-size: min(7.2vw, 6.5rem);
+  font-stretch: 92%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  rotate: -3deg;
+  -webkit-mask: var(--worn);
+  mask: var(--worn);
+  animation: stampDown 0.45s var(--ease) backwards;
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='360'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 7.7'/%3E%3C/filter%3E%3Crect width='700' height='360' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
+@keyframes stampDown {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* ---- Checkout, the address: a label with a stamp on it ---- */
+.look-label {
+  width: fit-content;
+  padding: 0.44em 1.6em 0.46em 0.46em;
+  border-radius: 0.05em;
+  background: #fffef9;
+  box-shadow: 0.03em 0.07em 0.2em rgba(16, 44, 36, 0.28);
+  font-size: min(5.7vw, 5.1rem);
+  rotate: -1deg;
+}
+
+.look-label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 0.13em;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--green) 0 0.22em,
+    #fffef9 0 0.33em,
+    var(--tag) 0 0.55em,
+    #fffef9 0 0.66em
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.look-label .postage {
+  position: absolute;
+  top: 0.34em;
+  right: 0.36em;
+  display: grid;
+  place-items: center;
+  width: 0.92em;
+  height: 1.12em;
+  background: var(--green);
+  color: #fffdf6;
+  outline: 0.07em dotted #fffef9;
+  outline-offset: -0.035em;
+  rotate: 3deg;
+}
+
+.look-label .postage .logo {
+  width: 0.56em;
+}
+
+/* ---- Checkout, the check: a yellow marker over the words ---- */
+.look-checked .word::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.1em -0.13em 0.03em -0.12em;
+  background: var(--tag);
+  clip-path: polygon(0 10%, 5% 3%, 96% 0, 100% 16%, 98.5% 90%, 95% 98%, 3% 100%, 1% 82%);
+  rotate: -1deg;
+  transform-origin: 0 50%;
+  animation: swipe 0.4s calc(0.25s + var(--w) * 0.16s) var(--ease) backwards;
+}
+
+.look-checked {
+  line-height: 1.02;
+}
+
+@keyframes swipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- Checkout, the payment: raised letters on a bank card ---- */
+.look-card {
+  width: min(100%, 7.6em);
+  padding: 1.86em 0.5em 0.44em;
+  border-radius: 0.24em;
+  background:
+    linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, 0.13) 46% 58%, transparent 58%),
+    linear-gradient(140deg, #1d7156, #0f4634 55%, #0a2c21);
+  box-shadow: 0.04em 0.13em 0.34em rgba(6, 30, 22, 0.42), inset 0 0.014em 0 rgba(255, 255, 255, 0.35);
+  color: #f1ecd9;
+  font-size: min(5.2vw, 4.6rem);
+  font-weight: 640;
+  font-stretch: 98%;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-shadow: 0 -0.014em 0 rgba(0, 0, 0, 0.55), 0 0.016em 0.01em rgba(255, 255, 255, 0.42);
+  text-transform: uppercase;
+}
+
+/* The chip */
+.look-card::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.52em;
+  width: 0.84em;
+  height: 0.62em;
+  border-radius: 0.11em;
+  background:
+    linear-gradient(#8f6d1c 0 0) 50% 34% / 100% 1px,
+    linear-gradient(#8f6d1c 0 0) 50% 66% / 100% 1px,
+    linear-gradient(#8f6d1c 0 0) 34% 50% / 1px 100%,
+    linear-gradient(#8f6d1c 0 0) 66% 50% / 1px 100%,
+    linear-gradient(130deg, #fff0b3, #d9ae3c 50%, #f4d779);
+  background-repeat: no-repeat;
+}
+
+.look-card .cardMark {
+  position: absolute;
+  top: 0.5em;
+  right: 0.52em;
+  width: 0.86em;
+}
+
+/* ---- Saved: letters cut out and kept ---- */
+.look-paper {
+  margin-bottom: 0.16em;
+}
+
+.look-paper .letter {
+  --cut: polygon(4% 3%, 97% 0, 100% 95%, 2% 100%);
+  min-width: 0.58em;
+  margin-right: 0.11em;
+  padding: 0.13em 0.1em 0.15em;
+  isolation: isolate;
+  letter-spacing: 0;
+  text-align: center;
+  transform-origin: 50% 0.06em;
+  rotate: -2deg;
+}
+
+.look-paper .letter::before,
+.look-paper .letter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sheet, var(--tag));
+  clip-path: var(--cut);
+}
+
+.look-paper .letter::before {
+  background: rgba(16, 44, 36, 0.24);
+  transform: translate(0.045em, 0.06em);
+}
+
+.look-paper .letter:nth-child(5n + 2) {
+  --sheet: #ff7d5e;
+  --cut: polygon(0 0, 96% 4%, 100% 100%, 5% 96%);
+  font-weight: 420;
+  font-stretch: 112%;
+  rotate: 1.6deg;
+}
+
+.look-paper .letter:nth-child(5n + 3) {
+  --sheet: #14171c;
+  --cut: polygon(3% 5%, 100% 0, 96% 97%, 0 100%);
+  color: #fffdf6;
+  font-weight: 700;
+  font-stretch: 64%;
+  rotate: -1.4deg;
+}
+
+.look-paper .letter:nth-child(5n + 4) {
+  --sheet: #2fb79c;
+  --cut: polygon(0 4%, 98% 0, 100% 96%, 4% 100%);
+  font-weight: 880;
+  font-stretch: 118%;
+  rotate: 2.4deg;
+}
+
+.look-paper .letter:nth-child(5n) {
+  --sheet: #b9a8f5;
+  --cut: polygon(2% 0, 100% 3%, 97% 100%, 0 97%);
+  font-weight: 560;
+  font-stretch: 86%;
+  rotate: -2.2deg;
+}
+
+/* ---- Sign in: the sign on a shop door. The other side says something else, so it turns round ---- */
+[class*="look-door"] {
+  --board: var(--green);
+  width: min(100%, 5.5em);
+  margin: 0 auto 0.36em;
+  color: #fffdf6;
+  font-size: min(17cqw, 5rem);
+  text-align: center;
+  animation: turnRound 0.6s var(--ease) backwards;
+}
+
+.look-door-back {
+  --board: var(--tag);
+  color: #14171c;
+}
+
+.hanging {
+  position: relative;
+  display: block;
+}
+
+[class*="look-door"] .hanging {
+  padding: 0.92em 0.2em 0.42em;
+  transform-origin: 50% 6px;
+}
+
+/* The board, with a thin line along its edge */
+[class*="look-door"] .hanging::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.58em 0 0;
+  border: 0.055em solid var(--board);
+  border-radius: 0.24em;
+  outline: 0.055em solid var(--board);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 42%, rgba(0, 0, 0, 0.14)) var(--board);
+  box-shadow:
+    inset 0 0 0 0.032em currentColor,
+    0 0.05em 0.09em rgba(16, 44, 36, 0.3),
+    0 0.26em 0.42em rgba(16, 44, 36, 0.22);
+}
+
+.cords {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.64em;
+  fill: none;
+  stroke: #8b7a5c;
+  stroke-width: 3px;
+}
+
+/* The nail */
+[class*="look-door"] .hanging::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #98a29f 45%, #39423f);
+}
+
+@keyframes turnRound {
+  from {
+    transform: perspective(900px) rotateY(-96deg);
+  }
+}
+
+/* ---- Edit profile: a name badge. The photo and the name on it are the ones in the form ---- */
+.look-badge {
+  margin-bottom: 34px;
+  font-size: min(10.6cqw, 2.9rem);
+  text-align: center;
+}
+
+.look-badge .hanging {
+  padding-top: 0.96em;
+  border-radius: 18px;
+  background: linear-gradient(var(--green) 2.24em, #fffdf6 0);
+  box-shadow:
+    0 2px 4px rgba(16, 44, 36, 0.24),
+    0 20px 36px rgba(16, 44, 36, 0.2);
+  color: #fffdf6;
+  transform-origin: 50% -190px;
+}
+
+/* The slot, and the ribbon that goes through it and round someone's neck */
+.look-badge .slot,
+.look-badge .hanging::before {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  left: calc(50% - 32px);
+  width: 64px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--night);
+}
+
+.look-badge .hanging::before {
+  z-index: 1;
+  top: auto;
+  bottom: calc(100% - 0.3em - 9px);
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 100vh;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, transparent 4px, rgba(20, 23, 28, 0.2) 4px 5px, transparent 5px 37px, rgba(20, 23, 28, 0.2) 37px 38px, transparent 38px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 14% 86%, rgba(0, 0, 0, 0.12)) var(--tag);
+}
+
+.badgeName {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 116px;
+  margin-top: 0.52em;
+  padding: 16px 22px 20px;
+  color: #14171c;
+  font-size: min(9.6cqw, 2.7rem);
+  line-height: 0.96;
+  text-align: left;
+}
+
+.badgeName img {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ---- Change password: typed on a keyboard ---- */
+.look-keys {
+  --key: min(11.4cqw, 52px);
+  display: grid;
+  gap: calc(var(--key) * 0.2);
+  margin-bottom: calc(var(--key) * 0.74);
+  font-size: calc(var(--key) * 0.46);
+  font-weight: 680;
+  font-stretch: 104%;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.look-keys .word {
+  display: flex;
+  gap: calc(var(--key) * 0.09);
+  margin-left: calc(var(--key) * 0.3);
+}
+
+.look-keys .word:nth-of-type(2) {
+  margin-left: calc(var(--key) * 0.75);
+}
+
+.look-keys .word:last-of-type {
+  margin-left: 0;
+}
+
+.look-keys .letter {
+  --cap: #fffdf6;
+  --side: #bdb6a3;
+  --down: calc(var(--key) * 0.09);
+  display: grid;
+  place-items: center;
+  width: var(--key);
+  height: var(--key);
+  isolation: isolate;
+  transition: transform 0.16s var(--ease);
+  animation: press 0.26s calc(0.35s + var(--i) * 0.075s) ease-out;
+}
+
+/* The cap goes down with its letter, the block under it stays where it is */
+.look-keys .letter::before,
+.look-keys .letter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: calc(var(--key) * 0.17);
+  background: radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.75), transparent 62%) var(--cap);
+  box-shadow: inset 0 0 0 1px rgba(16, 44, 36, 0.09);
+}
+
+.look-keys .letter::after {
+  z-index: -2;
+  inset: var(--down) 0 calc(var(--key) * -0.12);
+  background: var(--side);
+  box-shadow: 0 calc(var(--key) * 0.06) calc(var(--key) * 0.16) rgba(16, 44, 36, 0.34);
+  transition: transform 0.16s var(--ease);
+  animation: stay 0.26s calc(0.35s + var(--i) * 0.075s) ease-out;
+}
+
+.look-keys .word:first-of-type .letter:first-child {
+  --cap: var(--tag);
+  --side: #c79a00;
+}
+
+.look-keys .word:last-of-type .letter:last-child {
+  --cap: #1b7257;
+  --side: #0c3a2c;
+  color: #fffdf6;
+}
+
+.look-keys .letter:hover {
+  transform: translateY(var(--down));
+}
+
+.look-keys .letter:hover::after {
+  transform: translateY(calc(var(--down) * -1));
+}
+
+@keyframes press {
+  45% {
+    transform: translateY(var(--down));
+  }
+}
+
+@keyframes stay {
+  45% {
+    transform: translateY(calc(var(--down) * -1));
+  }
+}
+
+/* ---- Forgotten password: a key with a hotel's tag ---- */
+.look-fob {
+  width: fit-content;
+  margin: 0.3em 0 1.12em 0.72em;
+  padding: 0.3em 0.46em 0.4em 0.86em;
+  color: #fffdf6;
+  font-size: min(12.2cqw, 3.7rem);
+  rotate: -3deg;
+}
+
+.look-fob::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 1.1em 0.34em 0.34em 1.1em;
+  background:
+    radial-gradient(circle at 0.44em 50%, var(--bg) 0.15em, transparent 0.165em),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.2), transparent 40%, rgba(0, 0, 0, 0.16)) #a32a35;
+  box-shadow:
+    0 0.05em 0.09em rgba(16, 44, 36, 0.3),
+    0 0.26em 0.42em rgba(16, 44, 36, 0.22);
+}
+
+.keyRing {
+  position: absolute;
+  top: calc(50% - 0.5em);
+  left: -0.44em;
+  width: 1em;
+  height: 1em;
+  border: 0.085em solid #c9a24a;
+  border-radius: 50%;
+}
+
+.keyRing [data-sway] {
+  position: absolute;
+  z-index: -1;
+  top: 0.58em;
+  left: -0.24em;
+  width: 0.76em;
+  transform-origin: 50% 0.16em;
+  rotate: 24deg;
+}
+
+.keyRing svg {
+  display: block;
+  width: 100%;
+  fill: #d9b154;
+  filter: drop-shadow(0 0.05em 0.05em rgba(16, 44, 36, 0.36));
+}
+
+/* ---- New password: a password field that shows what's typed ---- */
+.look-dots {
+  display: flex;
+  align-items: center;
+  height: 1.62em;
+  margin-bottom: 0.5em;
+  padding: 0 0.32em;
+  border: 3px solid var(--text);
+  border-radius: 0.2em;
+  background: var(--panel);
+  font-size: min(12.4cqw, 3.5rem);
+  white-space: pre;
+}
+
+.look-dots .word + .word {
+  margin-left: 0.24em;
+}
+
+.look-dots .letter {
+  animation:
+    appear 0.01s calc(0.25s + var(--i) * 0.09s) backwards,
+    reveal 0.62s calc(0.25s + var(--i) * 0.09s) steps(1) backwards;
+}
+
+.look-dots .letter::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: calc(50% - 0.11em);
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0;
+  animation: dot 0.62s calc(0.25s + var(--i) * 0.09s) steps(1);
+}
+
+.look-dots::after {
+  content: "";
+  width: 3px;
+  height: 0.94em;
+  margin-left: 0.05em;
+  background: var(--good);
+  animation: blink 1.1s 1.4s steps(1) 5 forwards;
+}
+
+.look-dots .eye {
+  order: 1;
+  width: 0.66em;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3.4px;
+}
+
+@keyframes appear {
+  from {
+    font-size: 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    color: transparent;
+  }
+
+  80% {
+    color: var(--text);
+  }
+}
+
+@keyframes dot {
+  from {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---- Search: a magnifying glass that follows the pointer ---- */
+@property --x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.look-lens {
+  --x: 2.62em;
+  --y: 1.3em;
+  width: 4.1em;
+  margin-bottom: 0.62em;
+  font-size: min(16.6cqw, 5.2rem);
+  animation: search 1.7s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+
+.glass {
+  position: absolute;
+  inset: -1em;
+  background: #fffdf6;
+  clip-path: circle(0.66em at calc(var(--x) + 1em) calc(var(--y) + 1em));
+}
+
+.glass::before {
+  content: attr(data-words);
+  position: absolute;
+  inset: 1em;
+  color: var(--good);
+  transform: scale(1.55);
+  transform-origin: var(--x) var(--y);
+}
+
+.handle {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 1.4em;
+  height: 1.4em;
+  margin: -0.7em;
+  border: 0.085em solid var(--text);
+  border-radius: 50%;
+  box-shadow:
+    inset 0.05em 0.07em 0.12em rgba(16, 44, 36, 0.28),
+    0 0.12em 0.2em rgba(16, 44, 36, 0.26);
+  pointer-events: none;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.62em;
+  height: 0.17em;
+  border-radius: 0.09em;
+  background: var(--tag);
+  box-shadow: 0 0 0 0.03em var(--text);
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(46deg) translateX(0.7em);
+}
+
+@keyframes search {
+  from {
+    --x: 0.3em;
+    --y: 0.42em;
+  }
+
+  45% {
+    --x: 2.7em;
+    --y: 0.42em;
+  }
+
+  72% {
+    --x: 0.4em;
+    --y: 1.3em;
+  }
+}
+
+/* The same signs, bigger, on the dark wall of an empty page */
+.wallNotice .shopTitle {
+  max-width: 6.6em;
+  font-size: clamp(3.4rem, 11vw, 9.6rem);
+}
+
+.wallNotice .look-cart {
+  padding-bottom: 0;
+  line-height: 1.34;
+  white-space: normal;
+}
+
+.wallNotice .look-cart .load {
+  line-height: 0.9;
+}
+
+.wallNotice .look-board {
+  max-width: 7.6em;
+  font-size: clamp(3rem, 10vw, 8.4rem);
+}
+
+.wallNotice .look-board::before,
+.wallNotice .look-board::after {
+  height: 100vh;
+}
+
+.wallNotice .look-paper {
+  line-height: 1.3;
+}
+
+.wallNotice .look-lit {
+  max-width: 8.6em;
+  font-size: clamp(2.6rem, 9vw, 8rem);
+}
+
+@media (max-width: 860px) {
+  .look-cart {
+    font-size: clamp(2.7rem, 14vw, 6rem);
+  }
+
+  .titleTag {
+    --cord: 9px;
+    top: -9px;
+  }
+
+  /* The header already says how many */
+  .look-cart .titleTag {
+    display: none;
+  }
+
+  .look-board {
+    font-size: min(18vw, 6rem);
+  }
+
+  .look-lit,
+  .look-packed {
+    font-size: min(11.6vw, 5.6rem);
+  }
+
+  .look-stamped {
+    font-size: min(10.2vw, 5.4rem);
+  }
+
+  .look-bubble {
+    font-size: min(14vw, 6rem);
+  }
+
+  .look-label {
+    font-size: min(11vw, 5rem);
+  }
+
+  .look-card {
+    font-size: min(9.6vw, 4.4rem);
+  }
+}
