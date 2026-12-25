@@ -5,7 +5,7 @@ import Pagination from "react-js-pagination";
 import { Slider } from "@mui/material";
 import TuneIcon from "@mui/icons-material/Tune";
 import { getProduct } from "../../actions/productAction";
-import { CATEGORIES, categoryLabel, rupees } from "../../utils/catalog";
+import { CATEGORIES, categoryLabel, edgeOf, rupees } from "../../utils/catalog";
 import useFetch from "../../utils/useFetch";
 import MetaData from "../layout/MetaData";
 import ProductCard from "../Home/ProductCard";
@@ -14,6 +14,7 @@ import ShopError from "../Home/ShopError";
 import KindTabs from "./KindTabs";
 import NextDoor from "./NextDoor";
 import { isLarge } from "./mosaic";
+import Title from "../layout/Title";
 import "./Products.css";
 
 const MAX_PRICE = 100000; // the slider's end, which means "and above"
@@ -81,8 +82,8 @@ const Products = () => {
       <MetaData title={`${title} | QuickCart`} />
 
       <div className="shopHead">
-        <h1 className="shopTitle">{title}</h1>
-        <p className="shopCount" aria-live="polite">
+        <Title edge={edgeOf(category)} tag={loading || error ? null : [filteredProductsCount, "thing"]}>{title}</Title>
+        <p className="srOnly" aria-live="polite">
           {loading || error ? " " : `${filteredProductsCount} thing${filteredProductsCount === 1 ? "" : "s"}`}
         </p>
         <div className="filterTools">

@@ -8,6 +8,7 @@ import { clearErrors, updateProfile, loadUser } from "../../actions/userAction";
 import { toast } from "react-toastify";
 import { UPDATE_PROFILE_RESET } from "../../constants/userConstants";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom"; // v6
@@ -78,7 +79,17 @@ const UpdateProfile = () => {
           <div className="formPage">
             <FormArt window={2} />
             <div className="formCard">
-              <h1 className="formTitle">Edit your profile</h1>
+              <Title
+                look="badge"
+                below={
+                  <span className="badgeName" aria-hidden="true">
+                    <img src={avatarPreview} alt="" />
+                    {name}
+                  </span>
+                }
+              >
+                Edit your profile
+              </Title>
 
               <form
                 className="form"
@@ -113,15 +124,15 @@ const UpdateProfile = () => {
                   />
                 </div>
 
-                <div className="avatarPick">
-                  <img src={avatarPreview} alt="Avatar Preview" />
+                <label className="avatarPick">
+                  Photo
                   <input
                     type="file"
                     name="avatar"
                     accept="image/*"
                     onChange={updateProfileDataChange}
                   />
-                </div>
+                </label>
 
                 <button type="submit" className="btn">
                   Save changes

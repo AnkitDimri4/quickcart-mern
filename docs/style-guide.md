@@ -16,11 +16,13 @@ Everything on the site is something you'd find in or on that shop:
 | Price | A yellow tag with a hole for the string |
 | Cart, checkout, order | A till receipt on the green counter |
 | Paid order | A rubber stamp, slightly crooked |
-| Empty cart, no orders, page not found, order placed | Big letters painted on the dark outside wall |
+| Empty cart, no orders, page not found, order placed | The dark outside wall at night, with one sign on it |
+| Title of a page | The sign of that shop, so every page has a different one |
+| Your orders | The green wall of the account page. Each order hangs on a rail from the shop to the door, at the stop it has reached |
 | Your account | Behind the counter: a green wall in the afternoon sun, and what's yours hangs on a rail |
 | Sign-in and every small form | A look into one of the windows, with the form beside it |
 | About | One window taken apart, layer by layer |
-| Contact | The door, with its "Come in" sign |
+| Contact | The door, with its "Come in" sign, and someone saying hello |
 | Loading | The logo's price tag sliding round its ring |
 | Footer | The whole shopfront at night, with the logo as its lit sign |
 
@@ -30,7 +32,7 @@ big moment. Without a good answer, keep the part plain and quiet.
 ## 2. What a page needs
 
 1. **One big moment**, at the top, that fills the screen or a full half of it: a picture, a counter, a wall.
-2. **One huge title** in narrow, heavy letters. Short, in plain words.
+2. **One huge title, made as a sign that fits only this page** (part 4). Short, in plain words.
 3. **Then calm.** Rows with thin ink lines, wide empty space, body text at a normal size.
 4. **One thing that moves**, and only because it means something.
 5. **An end that touches the footer.** A dark or green page runs straight into it, with no pale gap.
@@ -72,10 +74,8 @@ Set the width with `font-stretch`.
 
 | Use | Size | Weight | Width | Line height | Spacing |
 | --- | --- | --- | --- | --- | --- |
-| Page title, `.shopTitle` | `clamp(3.8rem, 12vw, 10.5rem)` | 850 | 64% | 0.84 | -0.02em |
-| Letters on the wall | `clamp(4.4rem, 15vw, 13rem)` | 850 | 64% | 0.82 | -0.018em |
-| Title beside a counter | `clamp(3.6rem, 9.4vw, 8.4rem)` | 850 | 64% | 0.84 | -0.02em |
-| Title of a small form | `clamp(3.2rem, 6.4vw, 5.6rem)` | 840 | 66% | 0.88 | -0.012em |
+| Page title, `.shopTitle` | each sign says its own in `layout/Title.css`, 5 to 10% of the screen's width | 820 | 78% | 0.9 | -0.028em |
+| Name of a product | `clamp(3.1rem, 5.6vw, 5.4rem)` | 840 | 66% | 0.88 | none |
 | Names in big rows | `clamp(2.5rem, 5.8vw, 5.2rem)` | 820 | 66% | 0.95 | -0.015em |
 | Section title, `h2` | `clamp(2.4rem, 5.4vw, 4.6rem)` | 780 to 820 | 68 to 74% | 0.9 to 0.98 | -0.012em |
 | A thing's name in a list | `clamp(1.7rem, 2.6vw, 2.5rem)` | 800 | 70% | 0.95 | -0.012em |
@@ -85,10 +85,47 @@ Set the width with `font-stretch`.
 | Links, buttons | 1rem | 560 to 640 | 100% | 1.55 | none |
 | Labels of the picture tabs | 0.88rem | 560, chosen 700 | 100% | 1.35 | none |
 
-- **Sentence case everywhere.** Only the "Paid" stamp is in capitals. The shop's name is written QuickCart.
+- **Sentence case everywhere.** Capitals only where the real thing has them: station board, lit letters, stencil, stamp,
+  bank card, keys. The words in the code stay in sentence case. The shop's name is written QuickCart.
 - **No small label above a title**, no letters pulled apart, no italics, no second font.
 - Titles get `text-wrap: balance` and a width in `ch` (8 to 15), so they break where you'd pause.
 - Numbers in columns and prices use `font-variant-numeric: tabular-nums`. Money goes through `rupees()`.
+
+### Every page has its own sign
+
+On a street no two shops have the same sign. So the title of a page is a sign too, and **two kinds of page never share
+one**. `<Title look="board">Your orders</Title>` makes it. All of them are in `layout/Title.js` and `layout/Title.css`.
+
+| `look` | Page | The sign |
+| --- | --- | --- |
+| `block` | A section, everything, search results | Thick letters. Their edge has the colour of that section's photos (`edgeOf` in `utils/catalog.js`), and a price tag says how many things there are |
+| `cart` | Basket, empty basket | "Your" pushes a yellow trolley with "basket" in it, the one from the logo |
+| `board` | Orders | A station board. Its letters flip over until they're right, and the number is yellow |
+| `wall` | Account | Cream letters in front of the green wall. Their shadow turns away from the pointer |
+| `lit` | Collections, page not found | Lit capitals that switch on word by word. On the page that doesn't exist, the last word goes out for a moment |
+| `neon` | Order placed | A thin green neon tube |
+| `bubble` | Contact | A yellow speech bubble whose letters wave |
+| `built` | About | From a drawing on the left to finished letters |
+| `packed`, `moving`, `stamped` | One order: being packed, on its way, delivered | Stencil on a cardboard box, letters in a hurry, a worn stamp |
+| `label`, `checked`, `card` | Checkout: address, check, pay | A parcel label, a yellow marker, a bank card |
+| `paper` | Saved | Letters cut out of coloured paper. They swing when you brush past |
+| `door`, `door-back` | Sign in, new here | The sign on the shop's door. It turns round when you choose the other side |
+| `badge` | Edit profile | A name badge on a ribbon, with the photo and the name you're typing |
+| `keys` | Change password | Typed on a keyboard |
+| `fob` | Forgotten password | A key with a hotel's tag |
+| `dots` | New password | A password field that shows what's typed |
+| `lens` | Search | A magnifying glass that follows the pointer |
+
+The back office has no signs yet. It's the room behind the shop, and work comes first there.
+
+A new kind of page gets a new sign:
+
+- **It says something about this page.** If it would also fit another page, look further.
+- It arrives once, in about two seconds, and then it rests. With animations off it's simply there.
+- Real text. When the letters are taken apart, the `h1` gets an `aria-label`. Copies for an effect are
+  `content: attr(data-word) / ""`, so nobody hears a word twice.
+- All its measures in `em`, so one `font-size` makes the whole sign larger or smaller. In a form that size is in `cqw`.
+- No reflection and no shadow lying on the floor. We tried: it runs into the text below and looks untidy.
 
 ## 5. Space and shape
 
@@ -115,17 +152,20 @@ Set the width with `font-stretch`.
 | Sign to the next | `Product/NextDoor.js` | Green, "Next door" and the next section's name in huge letters, a yellow arrow. It's as wide as the room left in the last row, and its letters follow |
 | Product card | `Home/ProductCard.js` | 4:5 photo, tag at the bottom left with a soft shadow (so it also shows on yellow), heart at the top right. Pointing at it shows a second photo. Name and maker underneath, round + button |
 | Photo | `Product/ProductPicture.js` | The shop's own photos fill the frame. Any other photo is shown whole on white. A missing one becomes a green card with the logo's sign and the section's name |
+| Title | `layout/Title.js` | A sign, different on every page: see part 4. `tag={[4, "thing"]}` adds how many there are |
 | Rail | `User/Rail.js`, on the wall from `Profile.css` | For a page that only leads to other pages. Paper tags with a photo hang from a steel rail on cords of different lengths. They swing when the pointer brushes past, and the name turns yellow |
 | Big rows | `.ruledList` in `About.css` | Huge name on the left, detail on the right, ink lines between. Pointing at a row turns it yellow and moves the text 22px in |
 | Receipt | `Cart/Receipt.js` | White paper from a slot, toothed lower edge, dashed lines, total in heavy letters |
 | Counter page | `.counterPage` in `Receipt.css` | Work on the left, green counter with the receipt on the right |
 | Steps | `.steps` in `Checkout.css` | Words in a row. Done ones get a tick, the present one a yellow block |
-| Wall | `layout/WallNotice.js` | Full-screen dark panelled wall, big lit letters, one sentence, one light button |
-| Small form | `.formPage`, `layout/FormArt.js` | A shop window on the left, title and form on the right |
+| Wall | `layout/WallNotice.js` | Full-screen dark panelled wall, one large sign (`look`), one sentence, one light button |
+| Small form | `.formPage`, `layout/FormArt.js` | A shop window on the left, the sign and the form on the right |
 | Fields | `styles/forms.css` | 58px high, white, 1px border, ink border when you're in it, a small icon in front |
 | Facts | `.facts` in `Checkout.css` | Label on the left in soft grey, answer on the right, soft lines |
 | Loading | `layout/Loader/Loader.js` | The logo's tag runs round its ring. After four seconds it says the shop is waking up |
-| Logo | `layout/Logo.js` | See part 12 |
+| Logo, trolley | `layout/Logo.js`, `layout/CartIcon.js` | See part 12 |
+| Footer | `layout/Footer/Footer.js` | One full screen at the end of every page: the lit shopfront and the links. The header slides away there, and comes back when you scroll up or tab into it |
+| Things that swing | `utils/useSway.js` | Whatever has `data-sway` inside the box swings when the pointer brushes past, and a little when the page scrolls |
 | Shop window | `Home/ShopWindow.js` | One window from flat pictures standing at their real depth |
 
 The receipt's teeth, because they're hard to guess:
@@ -140,7 +180,8 @@ mask: var(--teeth);
 - One curve for everything that moves: `--ease`, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 - Colour changes 0.2 to 0.3s, things that move 0.45s, photos 0.9s.
 - **Every movement copies something real:** a tag swings, a receipt prints in steps, a product turns under your finger, things in a window shift as you walk past.
-- Move only `transform` and `opacity`. Never animate blur, shadows or sizes.
+- Move only `transform` and `opacity`. Never animate blur, shadows or sizes. The magnifying glass is the one exception, and it's small.
+- A light may flicker when it goes on, at most three times in a second.
 - Anything tied to scrolling uses a passive listener and one `requestAnimationFrame`, and writes one transform.
 - No fading in of every section, no floating shapes, no moving backgrounds, no cursor effects without a use.
 - **Every moving part has a still version** for people who turn animations off (`prefers-reduced-motion`). On the home page that's a row of window photos.
@@ -201,22 +242,24 @@ The shop talks like a good shopkeeper: short, warm, a little dry, never selling 
 
 ## 12. The logo
 
-**A price tag hanging on a ring. Together they make the Q of QuickCart.** The ring is the one a shop hangs its tags
-on, and the tag is the same yellow tag that's on every product. So the sign says "shop" and "Q" at once, without a cart.
+**A price tag hanging on a ring makes the Q, and "Cart" rides in a trolley that the k pushes.** The ring is the one a shop
+hangs its tags on, and the tag is the yellow tag that's on every product. Tag and basket are the same yellow, so the
+eye goes from one to the other.
 
 | | |
 | --- | --- |
-| The whole name | `Logo` in `layout/Logo.js`. The sign is the first letter. The others are Archivo, weight 780, width 92%, drawn as shapes |
-| The sign alone | `Mark` in the same file, for small or square places: the "Everything" tab, loading, a missing photo, the icons |
-| Colours | The tag is always `--tag`. The ring and the letters take the colour of the text around them: ink on paper, lit letters on night |
+| The whole name | `Logo` in `layout/Logo.js`. The letters are Archivo, weight 780, width 92%, drawn as shapes |
+| The sign alone | `Mark` in the same file, the Q with its tag, for small or square places: the "Everything" tab, loading, a missing photo, the icons |
+| The trolley alone | `layout/CartIcon.js`, for the basket in the header. The number of things rides in it. An empty basket is only an outline, and it rolls in again when something is added |
+| Colours | Tag and basket are always `--tag`, and "Cart" on it is always ink. The ring, the letters, the frame and the wheels take the colour of the text around them: ink on paper, light on night |
 | Icons | Ring `#fffdf6` and yellow tag on `--green`: `favicon.svg`, `favicon.ico`, `logo192.png`, `logo512.png` |
 | Size | 32px high in the header, 22 to 32px on phones, 42px on the receipt. While loading, the sign alone is 104px wide |
-| Room | The tag hangs lower than the letters, so leave space below. Keep half the logo's height free all round |
-| Movement | The ring is round, so when the sign turns around its centre, the tag slides along it. It swings when you point at the logo, and runs round while the shop loads |
+| Room | The tag and the wheels hang lower than the letters, so leave space below. Keep half the logo's height free all round |
+| Movement | Point at it and the tag slides along its ring while the trolley gets a push. The tag also runs round while the shop loads |
 | In the picture | It's the lit sign of the shopfront in the footer (`street/foot.webp`) and in the picture for shared links (`share.jpg`) |
 
-Never: another colour for the tag, a Q from a font, only capitals, the letters without the sign, an outline, a
-gradient or a glow. (The lit sign glows because it's a lamp.)
+Never: another colour for the tag or the basket, a Q from a font, only capitals, the letters without the sign, an empty
+trolley beside the name, an outline, a gradient or a glow. (The lit sign glows because it's a lamp.)
 
 ## 13. Please don't
 
@@ -226,6 +269,7 @@ gradient or a glow. (The lit sign glows because it's a lamp.)
 - Add a second accent colour, a second font or a decorative icon set.
 - Add a 3D or animation library. The street is plain CSS and pictures, and the whole site stays light.
 - Design only the home page. The small pages are where a shop shows that it cares.
+- Use one title style for every page, or the sign of another page. (Part 4)
 
 ## 14. Before you call it done
 

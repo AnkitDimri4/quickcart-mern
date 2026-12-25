@@ -9,10 +9,6 @@
   padding: 36px clamp(28px, 5vw, 88px) 96px max(24px, calc((100vw - 1360px) / 2));
 }
 
-.counterMain .shopTitle {
-  font-size: clamp(3.6rem, 9.4vw, 8.4rem);
-}
-
 .counter {
   padding: 0 clamp(20px, 3.4vw, 60px) 72px;
   overflow: clip;

@@ -3,7 +3,12 @@
   top: 0;
   z-index: 50;
   background: var(--bg);
-  transition: color 0.3s, background 0.3s;
+  transition: color 0.3s, background 0.3s, transform 0.45s var(--ease);
+}
+
+/* At the end of a page the shop's lit sign takes its place */
+[data-end] .siteHeader:not(:focus-within) {
+  transform: translateY(-101%);
 }
 
 /* Over the street on the home page */
@@ -97,18 +102,41 @@
   background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
-.cartCount {
-  position: absolute;
-  top: 1px;
-  right: 0;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--tag);
-  color: #14171c;
-  font: 750 12px/20px var(--body);
-  text-align: center;
+/* The trolley. It rolls in again when something is added. */
+.cartIcon {
+  width: 38px;
+  overflow: visible;
+  fill: currentColor;
+  animation: cartIn 0.7s var(--ease);
+}
+
+.cartIcon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cartIcon.full .cartLoad {
+  fill: var(--tag);
+  stroke: none;
+}
+
+.cartIcon text {
+  fill: #14171c;
+  font: 800 13px var(--body);
+  text-anchor: middle;
+}
+
+@keyframes cartIn {
+  from {
+    transform: translateX(-8px);
+  }
+
+  45% {
+    transform: translate(3px, -3px) rotate(-8deg);
+  }
 }
 
 .signIn {

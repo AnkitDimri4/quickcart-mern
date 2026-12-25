@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import MetaData from "../MetaData";
 import ApartWindow from "./ApartWindow";
+import Title from "../Title";
 import "../../Product/Products.css";
 import "./About.css";
 
@@ -16,7 +17,7 @@ const About = () => (
   <div className="aboutPage">
     <MetaData title="About | QuickCart" />
     <div className="wrap aboutTop">
-      <h1 className="shopTitle">A whole shop, built from scratch.</h1>
+      <Title look="built">A whole shop, built from scratch.</Title>
       <p className="aboutLead">
       QuickCart is a working online store made with MongoDB, Express, React and Node.js. Everything runs, from the
       first search to the last order status. It's a demo, so nothing is really sold or sent.

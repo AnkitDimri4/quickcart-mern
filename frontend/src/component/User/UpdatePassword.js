@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { UPDATE_PASSWORD_RESET } from "../../constants/userConstants";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
 
 // MUI v5 icons
@@ -60,7 +61,7 @@ const UpdatePassword = () => {
           <div className="formPage">
             <FormArt window={3} />
             <div className="formCard">
-              <h1 className="formTitle">Change your password</h1>
+              <Title look="keys">Change your password</Title>
 
               <form
                 className="form"

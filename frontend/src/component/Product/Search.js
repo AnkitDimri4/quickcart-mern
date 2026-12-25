@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
 
 const Search = () => {
@@ -18,7 +19,7 @@ const Search = () => {
       <FormArt window={4} />
       <MetaData title="Search | QuickCart" />
       <div className="formCard">
-        <h1 className="formTitle">Search the shop</h1>
+        <Title look="lens">Search the shop</Title>
         <form className="form" onSubmit={search}>
           <div>
             <input

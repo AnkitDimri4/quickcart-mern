@@ -8,6 +8,7 @@ import Receipt from "../Cart/Receipt";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
 import Photo from "../Product/Photo";
+import Title from "../layout/Title";
 import "../Product/Products.css";
 import "../Cart/Checkout.css";
 import "../../styles/orders.css";
@@ -45,7 +46,7 @@ const OrderDetails = () => {
             </li>
           ))}
         </ol>
-        <h1 className="shopTitle">{NEWS[step]}</h1>
+        <Title look={["packed", "moving", "stamped"][step]}>{NEWS[step]}</Title>
         <div className="orderThings">
           {orderItems.map((item) => (
             <Link key={lineKey(item)} to={`/product/${item.product}`}>

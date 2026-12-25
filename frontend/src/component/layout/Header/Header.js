@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import SearchIcon from "@mui/icons-material/Search";
-import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import CartIcon from "../CartIcon";
 import Logo from "../Logo";
 import UserOptions from "./UserOptions";
 import "./Header.css";
@@ -52,8 +52,7 @@ const Header = () => {
 
         <div className="headerActions">
           <Link to="/cart" className="iconBtn" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}>
-            <ShoppingBagOutlinedIcon />
-            {count > 0 && <span className="cartCount">{count}</span>}
+            <CartIcon count={count} />
           </Link>
           {isAuthenticated ? (
             <UserOptions user={user} />

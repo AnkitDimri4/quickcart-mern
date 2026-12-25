@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearErrors, forgotPassword } from "../../actions/userAction";
 import { toast } from "react-toastify";
 import FormArt from "../layout/FormArt";
+import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -47,7 +48,7 @@ const ForgotPassword = () => {
           <div className="formPage">
             <FormArt window={1} />
             <div className="formCard">
-              <h1 className="formTitle">Reset your password</h1>
+              <Title look="fob">Reset your password</Title>
 
               <form
                 className="form"
