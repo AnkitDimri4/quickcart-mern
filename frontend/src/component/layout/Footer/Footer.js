@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "../../../utils/catalog";
 import "./Footer.css";
@@ -6,6 +6,7 @@ import "./Footer.css";
 const clock = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
 const Footer = () => {
+  const foot = useRef(null);
   const [time, setTime] = useState(() => clock.format(new Date()));
 
   useEffect(() => {
@@ -13,8 +14,22 @@ const Footer = () => {
     return () => clearInterval(timer);
   }, []);
 
+  // When the lit sign reaches the top of the screen, the header makes room for it (Header.css)
+  useEffect(() => {
+    const root = document.documentElement;
+    const arrival = new IntersectionObserver(
+      (seen) => root.toggleAttribute("data-end", seen[seen.length - 1].isIntersecting),
+      { rootMargin: "0px 0px -92% 0px" },
+    );
+    arrival.observe(foot.current);
+    return () => {
+      arrival.disconnect();
+      root.removeAttribute("data-end");
+    };
+  }, []);
+
   return (
-    <footer className="siteFooter">
+    <footer className="siteFooter" ref={foot}>
       <img
         className="footStreet"
         src="/shop/street/foot.webp"

@@ -1,25 +1,27 @@
 .siteFooter {
+  min-height: 100vh;
   margin-top: 120px;
   background: var(--night);
   color: #fffdf6;
 }
 
-/* The whole shopfront. Its lower edge melts into the ground the links stand on. */
+/* The whole shopfront, as high as the links leave it, so the end of every page is one full screen.
+   Its lower edge melts into the ground the links stand on. */
 .footStreet {
   width: 100%;
   height: auto;
-  max-height: 100vh;
+  max-height: max(21rem, 100vh - 17.5rem);
   object-fit: cover;
-  object-position: 50% 40%;
-  -webkit-mask-image: linear-gradient(#000 74%, transparent);
-  mask-image: linear-gradient(#000 74%, transparent);
+  object-position: 50% 46%;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
 }
 
 .footRow {
   display: grid;
-  grid-template-columns: 1.5fr 1.2fr 0.6fr;
+  grid-template-columns: 1.3fr 1.4fr 0.6fr;
   gap: 48px;
-  padding: 16px 0 64px;
+  padding: 12px 0 44px;
 }
 
 .footNote h2 {
@@ -39,7 +41,7 @@
 }
 
 .siteFooter .footKinds {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   column-gap: 24px;
 }
 
@@ -64,6 +66,7 @@
 
   .footStreet {
     aspect-ratio: 4 / 3;
+    max-height: none;
   }
 
   .footRow {
@@ -81,5 +84,11 @@
 
   .siteFooter nav a {
     padding: 9px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .siteFooter .footKinds {
+    grid-template-columns: 1fr 1fr;
   }
 }
