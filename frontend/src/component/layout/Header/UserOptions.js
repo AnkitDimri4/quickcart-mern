@@ -3,6 +3,7 @@ import { ListItemIcon, Menu, MenuItem } from "@mui/material";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import PersonIcon from "@mui/icons-material/Person";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -29,6 +30,7 @@ const UserOptions = ({ user }) => {
   const options = [
     ...(user?.role === "admin" ? [["Dashboard", <DashboardIcon />, go("/admin/dashboard")]] : []),
     ["Your orders", <ListAltIcon />, go("/orders")],
+    ["Saved", <FavoriteBorderIcon />, go("/saved")],
     ["Your profile", <PersonIcon />, go("/account")],
     ["Sign out", <ExitToAppIcon />, logoutUser],
   ];

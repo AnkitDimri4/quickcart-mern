@@ -1,0 +1,100 @@
+.kindList {
+  margin-top: 130px;
+  border-bottom: 1px solid var(--text);
+}
+
+.kindList > a {
+  display: block;
+  border-top: 1px solid var(--text);
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.kindList > a:hover,
+.kindList > a:focus-visible {
+  background: var(--tag);
+}
+
+.kindList .wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0 12px;
+}
+
+.kindList b {
+  font: 820 clamp(3rem, 7.4vw, 6.6rem)/0.96 var(--display);
+  font-stretch: 66%;
+  letter-spacing: -0.015em;
+  transition: transform 0.5s var(--ease);
+}
+
+.kindList > a:hover b {
+  transform: translateX(24px);
+}
+
+.kindList i {
+  align-self: flex-start;
+  padding-top: 12px;
+  font-style: normal;
+  font-weight: 640;
+}
+
+.kindList .wrap img {
+  display: none;
+}
+
+.follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.follower > div {
+  position: absolute;
+  width: 260px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translate(30px, -50%) scale(0.7);
+  transition: opacity 0.2s, transform 0.45s var(--ease);
+}
+
+.follower.on > div {
+  opacity: 1;
+  transform: translate(30px, -50%);
+}
+
+.follower img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.follower img.on {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .kindList .wrap img {
+    display: block;
+    width: 62px;
+    height: 78px;
+    margin-left: auto;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 640px) {
+  .kindList {
+    margin-top: 80px;
+  }
+}

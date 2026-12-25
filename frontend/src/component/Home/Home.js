@@ -3,76 +3,58 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import axios from "../../axiosIn";
 import { getProduct } from "../../actions/productAction";
-import { CATEGORIES, categoryLabel } from "../../utils/catalog";
+import useFetch from "../../utils/useFetch";
 import MetaData from "../layout/MetaData";
-import ProductPicture from "../Product/ProductPicture";
+import ColourRoom from "./ColourRoom";
+import Kinds from "./Kinds";
 import ProductCard from "./ProductCard";
 import ProductGhosts from "./ProductGhosts";
 import ShopError from "./ShopError";
-import Stage from "./Stage";
+import Street from "./Street";
 import "./Home.css";
+
+const SHOWN = 8;
 
 const Home = () => {
   const dispatch = useDispatch();
-  const [kinds, setKinds] = useState(null);
+  const [kinds, setKinds] = useState([]);
+  const { data } = useFetch("/api/v1/collections");
   const { loading, error, products = [], filteredProductsCount } = useSelector((state) => state.products);
 
   useEffect(() => {
     dispatch(getProduct());
-    // Without this list the page still shows every kind, only with no pictures
+    // Without this list the page only misses its list of kinds
     axios
       .get("/api/v1/kinds")
-      .then(({ data }) => setKinds(data.kinds))
+      .then(({ data: answer }) => setKinds(answer.kinds))
       .catch(() => {});
   }, [dispatch]);
 
-  const withPicture = products.filter((product) => product.images?.length);
-  const featured = withPicture.filter((product) => product.featured);
-  const onStage = (featured.length > 1 ? featured : withPicture).slice(0, 5);
+  const featured = products.filter((product) => product.featured);
+  const shown = [...featured, ...products.filter((product) => !product.featured)].slice(0, SHOWN);
 
   return (
     <>
       <MetaData title="QuickCart" />
+      <Street collections={data?.collections} total={filteredProductsCount} />
 
-      {!loading && onStage.length > 0 ? (
-        <Stage products={onStage} />
-      ) : (
-        <section className="heroPlain">
-          <div className="wrap heroText">
-            <h1>Good things, fast.</h1>
-            <p>Laptops, headphones, watches, shoes and clothes in one small shop.</p>
-          </div>
-        </section>
-      )}
-
-      <section className="wrap homeSection">
-        <h2 className="pageTitle">Shop by kind</h2>
-        <div className="kinds">
-          {(kinds || CATEGORIES.map(({ value }) => ({ category: value }))).map(({ category, count, example }) => (
-            <Link key={category} to={`/products?category=${category}`} className="kind">
-              <ProductPicture product={{ ...example, category }} />
-              <span>
-                {categoryLabel(category)}
-                {count > 0 && <small>{count}</small>}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap homeSection">
+      <section className="wrap homeShelves">
         <div className="homeHead">
-          <h2 className="pageTitle">On the shelves</h2>
-          {filteredProductsCount > 5 && <Link to="/products">See all {filteredProductsCount}</Link>}
+          <h2 className="pageTitle">Warm in here. Have a look around.</h2>
+          {filteredProductsCount > SHOWN && (
+            <p>
+              <Link to="/products">See all {filteredProductsCount} things</Link>
+            </p>
+          )}
         </div>
         {error ? (
           <ShopError onRetry={() => dispatch(getProduct())} />
         ) : loading ? (
           <ProductGhosts count={4} />
-        ) : products.length > 0 ? (
+        ) : shown.length > 0 ? (
           <div className="products">
-            {products.slice(0, 5).map((product, i) => (
-              <ProductCard key={product._id} product={product} big={i === 0} />
+            {shown.map((product) => (
+              <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
@@ -81,6 +63,9 @@ const Home = () => {
           </div>
         )}
       </section>
+
+      <ColourRoom />
+      <Kinds kinds={kinds} />
     </>
   );
 };

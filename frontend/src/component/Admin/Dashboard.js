@@ -58,8 +58,8 @@ const Dashboard = () => {
       {
         label: "TOTAL AMOUNT",
         data: [0, totalAmount],
-        backgroundColor: "#ff7a45",
-        borderColor: "#ff7a45",
+        backgroundColor: "#12503d",
+        borderColor: "#12503d",
         fill: true,
         tension: 0.5,
       },
@@ -71,9 +71,9 @@ const Dashboard = () => {
     datasets: [
       {
         data: [outOfStock, products.length - outOfStock],
-        backgroundColor: ["#ff7a45", "#9fc3ff"],
-        borderColor: "#11161f",
-        hoverBackgroundColor: ["#ff9468", "#c4daff"],
+        backgroundColor: ["#ffd60a", "#12503d"],
+        borderColor: "#ffffff",
+        hoverBackgroundColor: ["#e8c200", "#1b6b52"],
       },
     ],
   };

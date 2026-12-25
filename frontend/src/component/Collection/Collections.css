@@ -1,0 +1,148 @@
+.windowPicture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.windowPicture.ofThings {
+  display: flex;
+  gap: 4px;
+}
+
+.windowPicture.ofThings img {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Each window fills the width of the page, with its name in white on the glass */
+.windowList {
+  display: grid;
+  gap: 6px;
+  margin-top: 44px;
+}
+
+.windowList > a,
+.nextWindow {
+  position: relative;
+  display: block;
+  height: min(74vh, 54vw);
+  overflow: hidden;
+  background: var(--night);
+  color: #fffdf6;
+  text-decoration: none;
+}
+
+.windowList .windowPicture {
+  transition: transform 1.2s var(--ease);
+}
+
+.windowList > a:hover .windowPicture,
+.nextWindow:hover .windowPicture {
+  transform: scale(1.03);
+}
+
+.windowList .wrap {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 28px;
+  padding-bottom: 20px;
+  font-weight: 560;
+}
+
+.windowList .wrap::before {
+  content: "";
+  position: absolute;
+  inset: -90px -100vw 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(11, 15, 22, 0.86));
+}
+
+.windowList > a,
+.nextWindow {
+  isolation: isolate;
+}
+
+.windowList .windowPicture {
+  position: relative;
+  z-index: -2;
+}
+
+.windowList strong {
+  font: 840 clamp(2.6rem, 6.4vw, 6rem)/0.9 var(--display);
+  font-stretch: 66%;
+  letter-spacing: -0.015em;
+}
+
+.windowList .wrap > span:last-child:not(:nth-child(2)) {
+  margin-left: auto;
+}
+
+.collectionHero {
+  position: relative;
+  height: min(82vh, 56vw);
+  overflow: hidden;
+  background: var(--night);
+}
+
+.collectionHero h1 {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  translate: -50% 0;
+  color: #fffdf6;
+  font-size: clamp(3.4rem, 11vw, 10rem);
+  font-weight: 850;
+  font-stretch: 64%;
+  line-height: 0.84;
+  text-shadow: 0 2px 24px rgba(11, 15, 22, 0.35);
+}
+
+.collectionStory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 64px;
+  padding: 48px 0 56px;
+}
+
+.collectionStory > p {
+  max-width: 14ch;
+  font: 780 clamp(2.2rem, 4.4vw, 3.8rem)/0.98 var(--display);
+  font-stretch: 74%;
+}
+
+.collectionStory div {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  max-width: 52ch;
+  font-size: 1.12rem;
+}
+
+.collectionPage .nextWindow {
+  margin-top: 110px;
+}
+
+.collectionPage + .siteFooter,
+main:has(.collectionPage) + .siteFooter,
+main:has(.windowList) + .siteFooter {
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .windowList > a,
+  .nextWindow,
+  .collectionHero {
+    height: 92vw;
+  }
+
+  .collectionStory {
+    grid-template-columns: 1fr;
+    padding: 28px 0 36px;
+  }
+}

@@ -14,7 +14,7 @@ import TransferWithinAStationIcon from "@mui/icons-material/TransferWithinAStati
 
 import { Country, State } from "country-state-city";
 import { toast } from "react-toastify";
-import CheckoutSteps from "../Cart/CheckoutSteps";
+import Checkout from "./Checkout";
 import { useNavigate } from "react-router-dom"; 
 
 const Shipping = () => {
@@ -46,12 +46,7 @@ const Shipping = () => {
     <Fragment>
       <MetaData title="Shipping Details" />
 
-      <CheckoutSteps activeStep={0} />
-
-      <div className="formPage">
-        <div className="formCard">
-          <h1 className="formTitle">Where should it go?</h1>
-
+      <Checkout step={0} title="Where should it go?">
           <form className="form" onSubmit={shippingSubmit}>
             <div>
               <HomeIcon />
@@ -146,8 +141,7 @@ const Shipping = () => {
                   Continue
                 </button>
           </form>
-        </div>
-      </div>
+      </Checkout>
     </Fragment>
   );
 };

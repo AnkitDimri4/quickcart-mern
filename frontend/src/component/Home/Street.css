@@ -1,0 +1,356 @@
+.street {
+  --screen: 100vh;
+  position: relative;
+  margin-top: calc(var(--head) * -1);
+  background: var(--night);
+}
+
+@supports (height: 100svh) {
+  .street {
+    --screen: 100svh;
+  }
+}
+
+.streetView {
+  --horizon: 50%;
+  position: sticky;
+  top: 0;
+  height: var(--screen);
+  overflow: hidden;
+  background: var(--night);
+  color: #fffdf6;
+  perspective-origin: 50% var(--horizon);
+  user-select: none;
+}
+
+.narrow .streetView {
+  --horizon: 41%;
+}
+
+/* The scene. Street.js moves it, not the camera. */
+.world,
+.glass,
+.tags {
+  position: absolute;
+  top: var(--horizon);
+  left: 50%;
+}
+
+.world,
+.shopWindow {
+  transform-style: preserve-3d;
+}
+
+.world {
+  transform-origin: 0 0;
+}
+
+.world img,
+.world div {
+  position: absolute;
+  max-width: none;
+}
+
+.world img {
+  pointer-events: none;
+}
+
+.world .thing img,
+.scenery img {
+  width: 100%;
+  height: 100%;
+}
+
+.scenery {
+  pointer-events: none;
+}
+
+.world .thing {
+  cursor: pointer;
+}
+
+.world .thing img {
+  transition: transform 0.45s var(--ease);
+}
+
+.world .thing:hover img,
+.world .thing.up img {
+  transform: translateY(-16px) scale(1.015);
+}
+
+/* The window's name, in white letters on the glass */
+.glass h2 {
+  position: absolute;
+  top: calc(var(--s) * -0.98);
+  font-size: calc(var(--s) * 0.27);
+  font-weight: 820;
+  font-stretch: 68%;
+  line-height: 0.86;
+  white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(11, 15, 22, 0.35);
+  pointer-events: none;
+}
+
+.tag {
+  position: absolute;
+  visibility: hidden;
+  text-decoration: none;
+}
+
+.tag.on {
+  visibility: visible;
+}
+
+.tag:hover,
+.tag:focus-visible {
+  z-index: 2;
+}
+
+.tag .priceTag {
+  position: absolute;
+  font-size: 0.92rem;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.25s, transform 0.4s var(--ease);
+}
+
+.tag.on .priceTag {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.tag:hover .priceTag,
+.tag:focus-visible .priceTag {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* Room for a finger around the tag */
+.tag::after {
+  content: "";
+  position: absolute;
+  inset: -22px -44px;
+}
+
+.tag b {
+  display: none;
+  font-weight: 560;
+}
+
+.tag:hover b,
+.tag:focus-visible b {
+  display: inline;
+}
+
+/* Painted on the wall you start at */
+.hello {
+  position: absolute;
+  top: 50%;
+  left: max(24px, calc((100% - 1360px) / 2));
+  width: calc(var(--s) * 1.62);
+  translate: 0 -46%;
+}
+
+.hello h1 {
+  font-size: calc(var(--s) * 0.44);
+  font-weight: 850;
+  font-stretch: 64%;
+  line-height: 0.84;
+  letter-spacing: -0.018em;
+}
+
+.hello p {
+  max-width: 34ch;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.helloLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 26px;
+}
+
+.helloLinks a {
+  padding: 12px 0;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+.btn.light {
+  background: #fffdf6;
+  color: #14171c;
+}
+
+.btn.light:hover {
+  background: var(--tag);
+}
+
+.streetBar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 56px max(24px, calc((100% - 1360px) / 2)) 22px;
+  background: linear-gradient(transparent, rgba(11, 15, 22, 0.82) 62%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+
+.streetBar.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.streetBar p {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.streetBar a {
+  padding: 10px 0;
+  font-weight: 640;
+  text-underline-offset: 5px;
+  white-space: nowrap;
+}
+
+.streetBar a:hover,
+.helloLinks a:hover {
+  color: var(--tag);
+}
+
+.streetBar ol {
+  display: flex;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.streetBar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.streetBar i {
+  width: 30px;
+  height: 5px;
+  background: rgba(255, 253, 246, 0.42);
+  transition: background 0.3s;
+}
+
+.streetBar button:hover i {
+  background: #fffdf6;
+}
+
+.streetBar button[aria-current] i {
+  background: var(--tag);
+}
+
+.street :focus-visible {
+  outline-color: var(--tag);
+}
+
+/* Fades the doorway into the bright shop */
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A phone held upright: the greeting sits on the wet pavement */
+.narrow .hello {
+  inset: auto 18px 26px;
+  width: auto;
+  translate: none;
+}
+
+.narrow .hello h1 {
+  font-size: min(21vw, 9.6svh);
+}
+
+.narrow .hello p {
+  margin-top: 12px;
+  font-size: 1rem;
+}
+
+.narrow .helloLinks {
+  margin-top: 16px;
+}
+
+.narrow .glass h2 {
+  width: min-content;
+  white-space: normal;
+  font-size: calc(var(--s) * 0.34);
+}
+
+.narrow .streetBar {
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 90px 18px 20px;
+}
+
+.narrow .streetBar p {
+  width: 100%;
+  font-size: 1.3rem;
+  font-weight: 640;
+  font-stretch: 86%;
+  line-height: 1.2;
+}
+
+.narrow .streetBar button {
+  width: 34px;
+}
+
+.narrow .streetBar i {
+  width: 22px;
+}
+
+/* For people who asked their device for less motion */
+.streetStill {
+  margin-top: calc(var(--head) * -1);
+  padding: calc(var(--head) + 56px) 0 48px;
+  background: var(--night);
+  color: #fffdf6;
+}
+
+.streetStill h1 {
+  max-width: 8ch;
+  font-size: clamp(4rem, 13vw, 10rem);
+  line-height: 0.86;
+}
+
+.streetStill p {
+  margin: 18px 0 24px;
+}
+
+.stillRow {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  padding-inline: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.stillRow a {
+  flex: 0 0 min(82vw, 900px);
+  scroll-snap-align: center;
+  font-weight: 640;
+}
+
+.stillRow img {
+  height: auto;
+  margin-bottom: 12px;
+}

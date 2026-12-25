@@ -5,7 +5,6 @@ const imageSchema = new mongoose.Schema({
   public_id: { type: String, required: true },
   url: { type: String, required: true },
   // True for a picture with no background, which can stand in front of large type
-  cutout: { type: Boolean, default: false },
 });
 
 const reviewSchema = new mongoose.Schema(
@@ -85,6 +84,34 @@ const productSchema = new mongoose.Schema(
       validate: [Number.isInteger, "Stock must be a whole number"],
       default: 1,
     },
+    // The price before an offer. The page shows it crossed out next to the price.
+    oldPrice: {
+      type: Number,
+      min: [0, "A price can't be below 0"],
+      max: [99999999, "That price is too high"],
+    },
+    // Colours to choose from. `picture` is the place in `images` of that colour's first picture.
+    colors: {
+      type: [
+        new mongoose.Schema(
+          {
+            name: { type: String, required: true, trim: true, maxLength: 30 },
+            hex: { type: String, required: true, match: [/^#[0-9a-f]{6}$/i, "A colour looks like #ff5c39"] },
+            picture: { type: Number, default: 0, min: 0, max: 60 },
+          },
+          { _id: false }
+        ),
+      ],
+      validate: [
+        (list) => list.length <= 12 && new Set(list.map(({ name }) => name)).size === list.length,
+        "Up to 12 colours, each listed once",
+      ],
+    },
+    // Words people may search for that aren't in the name, such as "retro" or "travel"
+    tags: {
+      type: [{ type: String, trim: true, lowercase: true, maxLength: 30 }],
+      validate: [(list) => list.length <= 15, "Up to 15 tags"],
+    },
     // Sizes to choose from, such as "M" or "UK 9". Empty for a product that has only one.
     sizes: {
       type: [{ type: String, trim: true, maxLength: 12 }],
@@ -106,6 +133,11 @@ const productSchema = new mongoose.Schema(
     images: {
       type: [imageSchema],
       validate: [(list) => list.length > 0, "Please add at least one picture"],
+    },
+    // Pictures from all the way round, named 01.webp, 02.webp and so on in one folder of the site
+    turn: {
+      folder: { type: String, match: [/^\/[a-z0-9/-]+$/, "A folder looks like /shop/turn/camera"] },
+      frames: { type: Number, min: 0, max: 72, default: 0 },
     },
     ratings: { type: Number, default: 0, min: 0, max: 5 },
     numOfReviews: { type: Number, default: 0, min: 0 },

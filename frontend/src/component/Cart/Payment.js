@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef } from "react";
-import CheckoutSteps from "../Cart/CheckoutSteps";
+import Checkout from "./Checkout";
 import { useSelector, useDispatch } from "react-redux";
 import MetaData from "../layout/MetaData";
 import { toast } from "react-toastify";
@@ -24,8 +24,8 @@ import { useNavigate } from "react-router-dom";
 // Stripe draws these fields itself, so they take their colours from here
 const cardStyle = {
   style: {
-    base: { color: "#eef2f9", fontSize: "16px", iconColor: "#a3afc2", "::placeholder": { color: "#a3afc2" } },
-    invalid: { color: "#ff8080", iconColor: "#ff8080" },
+    base: { color: "#14171c", fontSize: "16px", iconColor: "#555e65", "::placeholder": { color: "#555e65" } },
+    invalid: { color: "#b3261e", iconColor: "#b3261e" },
   },
 };
 
@@ -115,11 +115,8 @@ const Payment = () => {
   return (
     <Fragment>
       <MetaData title="Payment" />
-      <CheckoutSteps activeStep={2} />
-      <div className="formPage">
-        <form className="form formCard" onSubmit={submitHandler}>
-          <h1 className="formTitle">Pay by card</h1>
-
+      <Checkout step={2} title="Pay by card">
+        <form className="form" onSubmit={submitHandler}>
           <div>
             <CreditCardIcon />
             <CardNumberElement className="paymentInput" options={cardStyle} />
@@ -139,7 +136,7 @@ const Payment = () => {
             Pay {rupees(orderInfo?.totalPrice)}
           </button>
         </form>
-      </div>
+      </Checkout>
     </Fragment>
   );
 };

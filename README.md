@@ -61,6 +61,7 @@
 * React Router Navigation
 * Material UI Components
 * Toast Notifications
+* Products that turn: drag the picture, or use the arrow keys, to see all the way round
 * Home page stage: each product in its own light, with its name sliding behind it
 * Dark theme across every page, with less motion for people who ask for it
 * Checkout and admin pages load only when they're opened
@@ -75,8 +76,10 @@
 * Role-Based Authorization (User & Admin)
 * Cloudinary Image Storage for Products & Profiles
 * Error Handling Middleware
-* Products with a brand, highlights, specs, sizes and an accent colour, in 10 categories
-* 20 sample products, added to a new, empty database by the server or to a shop in use by an admin's click
+* Products with a brand, highlights, specs, sizes and an accent colour, in 13 categories
+* Collections: hand-picked groups of products with a page of their own, run from the admin pages
+* Colours with their own pictures, offers with the old price crossed out, and saved items for signed-in customers
+* 24 sample products and 5 collections, added to a new, empty database by the server or to a shop in use by an admin's click
 * Production-ready API structure
 
 ---
@@ -176,7 +179,7 @@ REACT_APP_STRIPE_KEY=your_stripe_key
 
 ```
 PORT=4000
-MONGO_URI=database_connection_string
+DB_URI=database_connection_string
 JWT_SECRET=secret_key
 COOKIE_EXPIRE=7
 CLOUDINARY_NAME=xxx

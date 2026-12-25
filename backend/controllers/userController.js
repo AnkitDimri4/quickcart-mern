@@ -1,6 +1,7 @@
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const User = require("../models/userModel");
+const Product = require("../models/productModel");
 const sendToken = require("../utils/jwtToken");
 const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
@@ -212,9 +213,8 @@ exports.updateProfile = catchAsyncErrors(async (req, res, next) => {
   }
 
   const user = await User.findByIdAndUpdate(req.user.id, newUserData, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
-    useFindAndModify: false,
   });
 
   res.status(200).json({
@@ -257,9 +257,8 @@ exports.updateUserRole = catchAsyncErrors(async (req, res, next) => {
   };
 
   await User.findByIdAndUpdate(req.params.id, newUserData, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
-    useFindAndModify: false,
   });
 
   res.status(200).json({
@@ -286,3 +285,33 @@ exports.deleteUser = catchAsyncErrors(async (req, res, next) => {
     message: "User Deleted Successfully",
   });
 });
+
+// Products a customer keeps for later. Every answer holds the whole list, newest first.
+const sendSaved = async (res, id) => {
+  const { saved } = await User.findById(id).select("+saved");
+  const found = await Product.find({ _id: { $in: saved } }).select("-reviews");
+  const byId = new Map(found.map((product) => [String(product._id), product]));
+  res.status(200).json({
+    success: true,
+    products: saved.map((product) => byId.get(String(product))).filter(Boolean),
+  });
+};
+
+exports.getSaved = catchAsyncErrors(async (req, res, next) => {
+  await sendSaved(res, req.user._id);
+});
+
+const changeSaved = (add) =>
+  catchAsyncErrors(async (req, res, next) => {
+    const product = await Product.findById(req.params.id).select("_id");
+    if (add && !product) return next(new ErrorHander("Product not found", 404));
+
+    const user = await User.findById(req.user._id).select("+saved");
+    const others = user.saved.filter((id) => String(id) !== req.params.id);
+    user.saved = add ? [product._id, ...others] : others;
+    await user.save();
+    return sendSaved(res, req.user._id);
+  });
+
+exports.saveProduct = changeSaved(true);
+exports.unsaveProduct = changeSaved(false);

@@ -20,6 +20,7 @@ import {
 } from "./reducers/userReducer";
 
 import { cartReducer } from "./reducers/cartReducer";
+import { savedReducer } from "./reducers/savedReducer";
 import {
   allOrdersReducer,
   myOrdersReducer,
@@ -35,6 +36,7 @@ const reducer = combineReducers({
   profile: profileReducer,
   forgotPassword: forgotPasswordReducer,
   cart: cartReducer,
+  saved: savedReducer,
   newOrder: newOrderReducer,
   myOrders: myOrdersReducer,
   orderDetails: orderDetailsReducer,

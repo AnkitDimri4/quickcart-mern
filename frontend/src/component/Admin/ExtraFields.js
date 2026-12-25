@@ -1,7 +1,7 @@
 import React from "react";
 import { Checkbox, FormControlLabel, TextField } from "@mui/material";
 
-export const EMPTY_EXTRAS = { brand: "", accent: "#4a7dff", featured: false, highlights: "", specs: "", sizes: "" };
+export const EMPTY_EXTRAS = { brand: "", accent: "#4a7dff", featured: false, highlights: "", specs: "", sizes: "", colors: "", tags: "", oldPrice: "" };
 
 // The product's brand, colour, selling points and facts: the same for a new or an old product
 const ExtraFields = ({ extras, onChange }) => {
@@ -38,6 +38,33 @@ const ExtraFields = ({ extras, onChange }) => {
         helperText="With commas between them, such as S, M, L. Leave it empty if there's only one."
         value={extras.sizes}
         onChange={set("sizes")}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        multiline
+        minRows={2}
+        label="Colours"
+        helperText="One on each line: name, colour code, and which picture shows it. Such as Beach, #e0b04a, 2"
+        value={extras.colors}
+        onChange={set("colors")}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        label="Search words"
+        helperText="With commas between them, such as retro, travel, gift"
+        value={extras.tags}
+        onChange={set("tags")}
+      />
+      <TextField
+        fullWidth
+        margin="normal"
+        type="number"
+        label="Price before the offer"
+        helperText="Leave it empty when there's no offer"
+        value={extras.oldPrice}
+        onChange={set("oldPrice")}
       />
       <TextField
         fullWidth

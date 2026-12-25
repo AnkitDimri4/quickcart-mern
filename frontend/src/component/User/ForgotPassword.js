@@ -5,6 +5,7 @@ import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import { useDispatch, useSelector } from "react-redux";
 import { clearErrors, forgotPassword } from "../../actions/userAction";
 import { toast } from "react-toastify";
+import FormArt from "../layout/FormArt";
 import MetaData from "../layout/MetaData";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -44,6 +45,7 @@ const ForgotPassword = () => {
           <MetaData title="Forgot Password" />
 
           <div className="formPage">
+            <FormArt window={1} />
             <div className="formCard">
               <h1 className="formTitle">Reset your password</h1>
 

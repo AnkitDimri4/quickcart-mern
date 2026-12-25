@@ -3,11 +3,7 @@ const { addSampleProducts } = require("../seed");
 
 const connectDatabase = () => {
   mongoose
-    .connect(process.env.DB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      //useCreateIndex: true,
-    })
+    .connect(process.env.DB_URI)
     .then((data) => {
       console.log(`Mongodb connected with server: ${data.connection.host}`);
       // The shop works without them, so a failure here is only noted

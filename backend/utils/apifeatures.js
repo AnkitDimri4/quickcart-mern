@@ -32,17 +32,19 @@ class ApiFeatures {
     const keyword = String(this.queryStr.keyword || "").trim().slice(0, 80);
     if (keyword) {
       const match = { $regex: escapeRegex(keyword), $options: "i" };
-      this.query = this.query.find({ $or: [{ name: match }, { brand: match }, { category: match }] });
+      this.query = this.query.find({ $or: [{ name: match }, { brand: match }, { category: match }, { tags: match }] });
     }
     return this;
   }
 
   filter() {
-    const { category, price, ratings } = this.queryStr;
+    const { category, price, ratings, offers, colours } = this.queryStr;
     const filter = {};
     if (CATEGORIES.includes(category)) filter.category = category;
     if (range(price)) filter.price = range(price);
     if (range(ratings)) filter.ratings = range(ratings);
+    if (colours === "1") filter["colors.1"] = { $exists: true };
+    if (offers === "1") filter.oldPrice = { $gt: 0 };
     this.query = this.query.find(filter);
     return this;
   }

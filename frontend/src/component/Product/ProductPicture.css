@@ -1,46 +1,44 @@
-.stageBox {
-  --accent: #4a7dff;
+.shot {
   position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 42%,
-    color-mix(in oklab, var(--accent) 78%, #0a0d13),
-    color-mix(in oklab, var(--accent) 26%, #0a0d13) 72%
-  );
+  border-radius: var(--radius);
+  background: var(--raised);
 }
 
-.stageBox img {
-  position: relative;
+.shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.9s var(--ease), opacity 0.3s;
 }
 
-.stageBox.cutout img {
+/* Someone else's photo, often on white: shown whole */
+.shot.whole {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.shot.whole img {
+  padding: 9%;
   object-fit: contain;
 }
 
-.stageWord {
+/* Another side of the product, on pointing at it */
+.shot .shotSecond {
   position: absolute;
-  top: 50%;
-  left: 0;
-  font: 700 clamp(4rem, 9vw, 8rem) / 1 var(--display);
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  color: color-mix(in oklab, var(--accent) 45%, #fff);
+  inset: 0;
   opacity: 0;
-  transform: translate(30%, -55%);
-  transition: transform 0.9s var(--ease), opacity 0.4s;
 }
 
-/* In place of a picture whose file is missing */
-.stageMissing {
+/* In place of a photo whose file is missing */
+.shotMissing {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font: 600 1.3rem/1.2 var(--display);
-  letter-spacing: -0.04em;
-  color: color-mix(in oklab, var(--accent) 38%, #fff);
+  background: var(--raised);
+  color: var(--soft);
+  font: 780 1.8rem/1 var(--display);
+  font-stretch: 74%;
 }

@@ -8,16 +8,27 @@ export const CATEGORIES = [
   { value: "Tops", label: "Tops" },
   { value: "Bottom", label: "Trousers" },
   { value: "Attire", label: "Jackets" },
-  { value: "Audio", label: "Audio" },
+  { value: "Audio", label: "Sound" },
   { value: "Watches", label: "Watches" },
   { value: "Bags", label: "Bags" },
+  { value: "Gaming", label: "Gaming" },
+  { value: "Home", label: "Home" },
+  { value: "Accessories", label: "Accessories" },
 ];
 
 export const categoryLabel = (value) =>
   CATEGORIES.find((category) => category.value === value)?.label || value;
 
-// One line in the cart: the same product in another size is a line of its own
-export const sameLine = (a, b) => a.product === b.product && (a.size || "") === (b.size || "");
+// One line in the cart: the same product in another colour or size is a line of its own
+export const lineKey = ({ product, color = "", size = "" }) => [product, color, size].join("|");
+export const sameLine = (a, b) => lineKey(a) === lineKey(b);
+// Such as "Beach, size UK 9"
+export const choiceText = ({ color, size }) =>
+  [color, size && (color ? `size ${size}` : `Size ${size}`)].filter(Boolean).join(", ");
+
+// How much an offer takes off, in whole percent. 0 when there's no offer.
+export const offerPercent = ({ price, oldPrice }) =>
+  oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0;
 
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 export const rupees = (amount) => `₹${format.format(amount || 0)}`;

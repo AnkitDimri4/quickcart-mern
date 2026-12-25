@@ -1,33 +1,37 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Dialog, DialogActions, DialogContent, DialogTitle, Button, Rating } from "@mui/material";
 import { toast } from "react-toastify";
 import { clearErrors, getProductDetails, newReview } from "../../actions/productAction";
 import { NEW_REVIEW_RESET } from "../../constants/productConstants";
-import { categoryLabel, rupees } from "../../utils/catalog";
+import { categoryLabel, offerPercent, rupees } from "../../utils/catalog";
 import useAddToCart from "../../utils/useAddToCart";
-import useScrollProgress from "../../utils/useScrollProgress";
+import useFetch from "../../utils/useFetch";
 import ShopError from "../Home/ShopError";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
+import WindowPicture from "../Collection/WindowPicture";
 import MoreLikeThis from "./MoreLikeThis";
-import Photo from "./Photo";
+import ProductPicture from "./ProductPicture";
 import ReviewCard from "./ReviewCard";
+import SaveButton from "./SaveButton";
+import Turn from "./Turn";
 import "./ProductDetails.css";
 
 const ProductDetails = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
+  const [params, setParams] = useSearchParams();
   const addToCart = useAddToCart();
 
   const { product, loading, error } = useSelector((state) => state.productDetails);
   const { success, error: reviewError } = useSelector((state) => state.newReview);
   const { isAuthenticated } = useSelector((state) => state.user);
+  const { data: picked } = useFetch("/api/v1/collections");
 
   const [quantity, setQuantity] = useState(1);
   const [size, setSize] = useState("");
-  const [picture, setPicture] = useState(0);
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
@@ -35,7 +39,6 @@ const ProductDetails = () => {
   useEffect(() => {
     setQuantity(1);
     setSize("");
-    setPicture(0);
     dispatch(getProductDetails(id));
   }, [dispatch, id]);
 
@@ -52,9 +55,6 @@ const ProductDetails = () => {
   }, [dispatch, id, reviewError, success]);
 
   const ready = !loading && product?._id === id;
-  const stage = useRef(null);
-  const slide = useCallback((progress) => stage.current?.style.setProperty("--go", progress.toFixed(4)), []);
-  useScrollProgress(stage, slide, ready);
 
   const submitReview = () => {
     if (!rating || !comment.trim()) {
@@ -71,87 +71,119 @@ const ProductDetails = () => {
     setComment("");
   };
 
-  // The product leans towards the pointer, and its name slides past as the page scrolls
-  const lean = (e) => {
-    if (e.pointerType !== "mouse") return;
-    const box = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--x", ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
-    e.currentTarget.style.setProperty("--y", ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
-  };
-  const rest = (e) => {
-    e.currentTarget.style.setProperty("--x", 0);
-    e.currentTarget.style.setProperty("--y", 0);
-  };
-
   if (error) {
     return (
-      <div className="wrap homeSection">
+      <div className="wrap">
         <ShopError onRetry={() => dispatch(getProductDetails(id))} />
       </div>
     );
   }
   if (!ready) return <Loader />;
 
-  const { images = [], highlights = [], specs = [], sizes = [], reviews = [], Stock } = product;
+  const { images = [], highlights = [], specs = [], sizes = [], colors = [], reviews = [], Stock, turn } = product;
   const soldOut = Stock < 1;
+  const offer = offerPercent(product);
+
+  // The colour is part of the address, so a link opens on the right one. Each colour has its
+  // own run of photos, up to where the next one starts.
+  const colorAt = Math.max(0, colors.findIndex(({ name }) => name === params.get("colour")));
+  const color = colors[colorAt];
+  const first = color?.picture || 0;
+  const after = colors.map((item) => item.picture).filter((at) => at > first);
+  const views = images.slice(first, after.length ? Math.min(...after) : undefined);
+
+  // Only one colour is photographed all the way round: the one its folder is named after
+  const canTurn = turn?.frames > 0 && (colors.length < 2 || views[0]?.url.includes(turn.folder.split("/").pop()));
+  const shopWindow = picked?.collections.find(({ cover }) => cover.some(({ _id }) => _id === id));
 
   const add = () => {
     if (sizes.length > 0 && !size) return toast.info("Please choose a size first");
-    return addToCart(product, quantity, size);
+    return addToCart(product, quantity, { size, color: color?.name });
   };
 
   return (
     <div className="detailsPage">
       <MetaData title={`${product.name} | QuickCart`} />
 
-      <section
-        ref={stage}
-        className="showcase"
-        style={{ "--accent": product.accent || "#4a7dff" }}
-        onPointerMove={lean}
-        onPointerLeave={rest}
-      >
-        <span className="showcaseWord" aria-hidden="true">
-          {product.name}
-        </span>
-        <Link to={`/products?category=${product.category}`} className="backLink wrap">
-          All {categoryLabel(product.category).toLowerCase()}
-        </Link>
-        <Photo
-          key={picture}
-          className={images[picture]?.cutout ? "showcaseImg" : "showcaseImg framed"}
-          src={images[picture]?.url}
-          alt={product.name}
-          width="800"
-          height="800"
-        />
-        <div className="wrap showcaseFoot">
-          <div>
-            {product.brand && <p>{product.brand}</p>}
-            <h1>{product.name}</h1>
-          </div>
-          <div className="buy">
-            {sizes.length > 0 && (
-              <fieldset className="sizes">
-                <legend>Size</legend>
-                {sizes.map((option) => (
-                  <label key={option}>
-                    <input
-                      type="radio"
-                      name="size"
-                      value={option}
-                      checked={size === option}
-                      onChange={() => setSize(option)}
-                    />
-                    <span>{option}</span>
-                  </label>
-                ))}
-              </fieldset>
+      <div className="productTop">
+        <div className="thingPhotos" role="group" aria-label="Photos">
+          {(views.length ? views : [null]).map((view, i) =>
+            i === 0 && canTurn ? (
+              <Turn key={turn.folder} folder={turn.folder} frames={turn.frames} still={view.url} name={product.name} />
+            ) : (
+              <ProductPicture
+                key={view?.url || "none"}
+                product={product}
+                index={first + i}
+                alt={i === 0 ? `${product.name}${color ? ` in ${color.name.toLowerCase()}` : ""}` : ""}
+              />
+            )
+          )}
+        </div>
+
+        <div className="thingInfo">
+          <Link to={`/products?category=${product.category}`} className="backLink">
+            All {categoryLabel(product.category).toLowerCase()}
+          </Link>
+          <h1>{product.name}</h1>
+          <p className="thingBy">
+            {product.brand && <span>{product.brand}</span>}
+            {product.numOfReviews > 0 && (
+              <a href="#reviews">
+                <Rating value={product.ratings} readOnly precision={0.5} size="small" />
+                {product.ratings.toFixed(1)} from {product.numOfReviews} review{product.numOfReviews === 1 ? "" : "s"}
+              </a>
             )}
-            <div>
-              <p className="buyPrice">{rupees(product.price)}</p>
-              <p>{soldOut ? "Sold out" : Stock <= 5 ? `Only ${Stock} left` : "In stock"}</p>
-            </div>
+          </p>
+          <p className="thingPrice">
+            <span className="priceTag">
+              {rupees(product.price)}
+              {offer > 0 && <s>{rupees(product.oldPrice)}</s>}
+            </span>
+            {soldOut ? "Sold out" : Stock <= 5 ? `Only ${Stock} left` : "In stock"}
+            {offer > 0 && `, ${offer}% off`}
+          </p>
+          <p className="thingText">{product.description}</p>
+
+          {colors.length > 1 && (
+            <fieldset className="options">
+              <legend>Colour</legend>
+              {colors.map(({ name, hex }, i) => (
+                <label key={name}>
+                  <input
+                    type="radio"
+                    name="colour"
+                    value={name}
+                    checked={i === colorAt}
+                    onChange={() => setParams({ colour: name }, { replace: true })}
+                  />
+                  <span>
+                    <i style={{ background: hex }} />
+                    {name}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+          {sizes.length > 0 && (
+            <fieldset className="options">
+              <legend>Size</legend>
+              {sizes.map((option) => (
+                <label key={option}>
+                  <input
+                    type="radio"
+                    name="size"
+                    value={option}
+                    checked={size === option}
+                    onChange={() => setSize(option)}
+                  />
+                  <span>{option}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+
+          <div className="buy">
             <div className="stepper">
               <button
                 type="button"
@@ -171,43 +203,12 @@ const ProductDetails = () => {
                 +
               </button>
             </div>
-            <button
-              type="button"
-              className="btn light"
-              disabled={soldOut}
-              onClick={add}
-            >
+            <button type="button" className="btn" disabled={soldOut} onClick={add}>
               {soldOut ? "Sold out" : "Add to cart"}
             </button>
+            <SaveButton product={product} />
           </div>
-        </div>
-      </section>
 
-      {images.length > 1 && (
-        <div className="wrap galleryRail" role="group" aria-label="Pictures">
-          {images.map((image, i) => (
-            <button
-              key={image._id || image.url}
-              type="button"
-              aria-label={`Picture ${i + 1}`}
-              aria-pressed={i === picture}
-              onClick={() => setPicture(i)}
-            >
-              <Photo src={image.url} />
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="wrap details">
-        <div>
-          <p className="infoText">{product.description}</p>
-          {product.numOfReviews > 0 && (
-            <a href="#reviews" className="infoRating">
-              <Rating value={product.ratings} readOnly precision={0.5} />
-              {product.ratings} from {product.numOfReviews} review{product.numOfReviews === 1 ? "" : "s"}
-            </a>
-          )}
           {highlights.length > 0 && (
             <ul className="highlights">
               {highlights.map((highlight) => (
@@ -215,17 +216,26 @@ const ProductDetails = () => {
               ))}
             </ul>
           )}
+          {specs.length > 0 && (
+            <dl className="specs">
+              {specs.map(({ label, value }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {shopWindow && (
+            <Link to={`/collections/${shopWindow.slug}`} className="inWindow">
+              <WindowPicture collection={shopWindow} />
+              <span>
+                It&rsquo;s in the window
+                <b>{shopWindow.name}</b>
+              </span>
+            </Link>
+          )}
         </div>
-        {specs.length > 0 && (
-          <dl className="specs">
-            {specs.map(({ label, value }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </div>
 
       <section id="reviews" className="wrap reviewsSection">

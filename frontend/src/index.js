@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource-variable/archivo/standard.css";
 import App from "./App";
 import { Provider } from "react-redux";
 import store from "./store";
@@ -26,7 +27,7 @@ root.render(
       pauseOnFocusLoss
       draggable
       pauseOnHover
-      theme="dark"
+      theme="light"
     />
   </Provider>
 );

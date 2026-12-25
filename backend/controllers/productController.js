@@ -4,15 +4,26 @@ const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
 const cloudinary = require("cloudinary");
 const { CATEGORIES } = require("../utils/catalog");
-const { sampleProducts } = require("../seed");
+const { addMissingSamples } = require("../seed");
 
-// The admin form sends one highlight per line, sizes with commas between them, and one spec per line as "Label: value"
+// The admin form sends one highlight per line, sizes with commas between them, one spec per line as "Label: value",
+// and one colour per line as "Name, #ff5c39, 2", where 2 is its picture
 const lines = (text) => text.split("\n").map((line) => line.trim()).filter(Boolean);
 const readLists = (body) => {
   if (typeof body.highlights === "string") body.highlights = lines(body.highlights);
   if (typeof body.sizes === "string") {
     body.sizes = [...new Set(body.sizes.split(",").map((size) => size.trim()).filter(Boolean))];
   }
+  if (typeof body.tags === "string") {
+    body.tags = [...new Set(body.tags.split(",").map((tag) => tag.trim().toLowerCase()).filter(Boolean))];
+  }
+  if (typeof body.colors === "string") {
+    body.colors = lines(body.colors).map((line) => {
+      const [name, hex, picture] = line.split(",").map((part) => part.trim());
+      return { name, hex, picture: picture ? Number(picture) - 1 : 0 }; // people count from 1
+    });
+  }
+  if (body.oldPrice === "") body.oldPrice = null; // the offer is over
   if (typeof body.specs === "string") {
     body.specs = lines(body.specs).map((line) => {
       const [label, ...value] = line.split(":");
@@ -106,17 +117,15 @@ exports.getKinds = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-// Add the sample products that aren't in the shop yet -- Admin
+// Add the sample products and collections that aren't in the shop yet -- Admin
 // Products already there are left exactly as they are
 exports.addSamples = catchAsyncErrors(async (req, res, next) => {
-  const samples = sampleProducts(req.user._id);
-  const taken = await Product.find({ name: { $in: samples.map(({ name }) => name) } }).select("name");
-  const names = new Set(taken.map(({ name }) => name));
-  const added = await Product.insertMany(samples.filter(({ name }) => !names.has(name)));
+  const added = await addMissingSamples(req.user._id);
 
   res.status(201).json({
     success: true,
-    added: added.length,
+    added: added.products,
+    collections: added.collections,
   });
 });
 
@@ -184,9 +193,8 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
 
   readLists(req.body);
   product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
     runValidators: true,
-    useFindAndModify: false,
   });
 
   res.status(200).json({

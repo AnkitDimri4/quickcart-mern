@@ -10,7 +10,7 @@ import { getOrderDetails, clearErrors, updateOrder } from "../../actions/orderAc
 import { UPDATE_ORDER_RESET } from "../../constants/orderConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { rupees } from "../../utils/catalog";
+import { choiceText, lineKey, rupees } from "../../utils/catalog";
 import "../../styles/orders.css";
 import "./admin.css";
 import { useNavigate } from "react-router-dom";
@@ -130,9 +130,9 @@ const ProcessOrder = () => {
                   <Typography>Items</Typography>
                   <div className="confirmCartItemsContainer">
                     {order?.orderItems?.map((item) => (
-                      <div key={item.product + (item.size || "")}>
+                      <div key={lineKey(item)}>
                         <img src={item.image} alt="Product" />
-                        <Link to={`/product/${item.product}`}>{item.name}{item.size && `, size ${item.size}`}</Link>{" "}
+                        <Link to={`/product/${item.product}`}>{item.name}{choiceText(item) && ` (${choiceText(item)})`}</Link>{" "}
                         <span>
                           {item.quantity} × {rupees(item.price)} = <b>{rupees(item.price * item.quantity)}</b>
                         </span>

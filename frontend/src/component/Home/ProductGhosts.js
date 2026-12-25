@@ -19,7 +19,7 @@ const ProductGhosts = ({ count = 8 }) => {
       <div className="products" aria-hidden="true">
         {Array.from({ length: count }, (_, i) => (
           <div className="productCard ghost" key={i}>
-            <div className="stageBox" />
+            <div className="shot" />
             <i />
             <i />
           </div>
