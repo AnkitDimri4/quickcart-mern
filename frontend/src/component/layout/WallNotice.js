@@ -3,7 +3,7 @@ import MetaData from "./MetaData";
 import "./WallNotice.css";
 
 // Big words painted on the shop's outside wall: an empty basket, a missing page, an order placed
-const WallNotice = ({ page, title, picture = "front0", children }) => {
+const WallNotice = ({ page, title, children }) => {
   // The header turns white while the wall runs behind it
   useEffect(() => {
     const root = document.documentElement;
@@ -14,7 +14,7 @@ const WallNotice = ({ page, title, picture = "front0", children }) => {
   return (
     <section className="wallNotice">
       <MetaData title={`${page} | QuickCart`} />
-      <img src={`/shop/street/${picture}.webp`} alt="" />
+      <img src="/shop/street/front0.webp" alt="" />
       <div className="wrap">
         <h1>{title}</h1>
         {children}

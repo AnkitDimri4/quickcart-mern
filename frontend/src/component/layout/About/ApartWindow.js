@@ -19,8 +19,8 @@ const ApartWindow = () => {
       const apart = 1 + 1.7 * seen * seen * (3 - 2 * seen);
       const k = Math.min(width / 5.4, height / 4.5) / U;
       const angle = 22 + 16 * seen;
-      // The layers slide out to the right, so the window moves left to stay in the middle
-      const shift = (deep * U * k * apart * Math.sin((angle * Math.PI) / 180)) / 2;
+      // The layers slide out to the right, so the window moves left to make room
+      const shift = (deep * U * k * apart * Math.sin((angle * Math.PI) / 180)) / 3;
       world.style.transform = `translateX(${-shift}px) rotateX(-9deg) rotateY(${-angle}deg) scale3d(${k},${k},${k * apart})`;
     };
     const ask = () => {

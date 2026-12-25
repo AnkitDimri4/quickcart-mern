@@ -273,7 +273,7 @@ const Street = ({ collections, total }) => {
 
         <div className={at > 0 ? "streetBar on" : "streetBar"}>
           <p aria-live="polite">
-            {current ? current.line : at === DOOR ? "The door is open." : "Everything you see is in the shop."}
+            {current ? current.line : at === DOOR ? "The door is open." : "This window is still being filled."}
           </p>
           <Link to={current ? `/collections/${current.slug}` : "/products"}>
             {current ? "Look inside this window" : "See everything"}
