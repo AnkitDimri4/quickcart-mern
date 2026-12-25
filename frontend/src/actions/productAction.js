@@ -33,7 +33,7 @@ import {
 
 // Get All Products. An empty highest price means no limit.
 export const getProduct =
-  (keyword = "", currentPage = 1, price = [0, ""], category = "", ratings = 0, sort = "featured") =>
+  (keyword = "", currentPage = 1, price = [0, ""], category = "", ratings = 0, sort = "featured", offers = false) =>
   async (dispatch) => {
     try {
       dispatch({ type: ALL_PRODUCT_REQUEST });
@@ -44,6 +44,7 @@ export const getProduct =
       if (price[0] > 0) query.set("price[gte]", price[0]);
       if (price[1] !== "") query.set("price[lte]", price[1]);
       if (ratings > 0) query.set("ratings[gte]", ratings);
+      if (offers) query.set("offers", 1);
 
       const { data } = await axios.get(`/api/v1/products?${query}`);
 

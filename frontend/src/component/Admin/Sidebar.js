@@ -10,6 +10,7 @@ import {
   Collapse,
 } from "@mui/material";
 import DashboardIcon from "@mui/icons-material/Dashboard";
+import CollectionsBookmarkIcon from "@mui/icons-material/CollectionsBookmark";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import PeopleIcon from "@mui/icons-material/People";
 import RateReviewIcon from "@mui/icons-material/RateReview";
@@ -67,6 +68,14 @@ const Sidebar = () => {
             </ListItemButton>
           </List>
         </Collapse>
+
+        {/* Collections */}
+        <ListItemButton onClick={() => navigate("/admin/collections")}>
+          <ListItemIcon>
+            <CollectionsBookmarkIcon />
+          </ListItemIcon>
+          <ListItemText primary="Collections" />
+        </ListItemButton>
 
         {/* Orders */}
         <ListItemButton onClick={() => navigate("/admin/orders")}>

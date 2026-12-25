@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { addItemsToCart, removeItemsFromCart } from "../../actions/cartAction";
-import { rupees } from "../../utils/catalog";
+import { choiceText, lineKey, rupees } from "../../utils/catalog";
 import MetaData from "../layout/MetaData";
 import Photo from "../Product/Photo";
 import "../layout/BigNotice.css";
@@ -13,14 +13,14 @@ const Cart = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { cartItems } = useSelector((state) => state.cart);
-  // The stock is shared by all sizes of a product
+  // The stock is shared by all sizes and colours of a product
   const allInCart = ({ product }) =>
     cartItems.reduce((sum, item) => (item.product === product ? sum + item.quantity : sum), 0);
   const total = cartItems.reduce((sum, item) => sum + item.quantity * item.price, 0);
 
   const change = async (item, quantity) => {
     try {
-      await dispatch(addItemsToCart(item.product, quantity, item.size));
+      await dispatch(addItemsToCart(item.product, quantity, item));
     } catch {
       toast.error("That didn't reach the shop. Please try again.");
     }
@@ -48,14 +48,14 @@ const Cart = () => {
       <div className="cartBody">
         <ul className="cartList">
           {cartItems.map((item) => (
-            <li key={item.product + (item.size || "")}>
+            <li key={lineKey(item)}>
               <Link to={`/product/${item.product}`} className="cartPicture" tabIndex={-1} aria-hidden="true">
                 <Photo src={item.image} width="120" height="120" />
               </Link>
               <div className="cartName">
                 <Link to={`/product/${item.product}`}>{item.name}</Link>
                 <p>
-                  {item.size && `Size ${item.size}, `}
+                  {choiceText(item) && `${choiceText(item)}, `}
                   {rupees(item.price)} each
                 </p>
                 <button type="button" onClick={() => dispatch(removeItemsFromCart(item))}>

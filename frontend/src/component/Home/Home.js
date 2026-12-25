@@ -4,8 +4,11 @@ import { Link } from "react-router-dom";
 import axios from "../../axiosIn";
 import { getProduct } from "../../actions/productAction";
 import { CATEGORIES, categoryLabel } from "../../utils/catalog";
+import useFetch from "../../utils/useFetch";
 import MetaData from "../layout/MetaData";
 import ProductPicture from "../Product/ProductPicture";
+import CollectionPanel from "../Collection/CollectionPanel";
+import ColourRoom from "./ColourRoom";
 import ProductCard from "./ProductCard";
 import ProductGhosts from "./ProductGhosts";
 import ShopError from "./ShopError";
@@ -15,6 +18,8 @@ import "./Home.css";
 const Home = () => {
   const dispatch = useDispatch();
   const [kinds, setKinds] = useState(null);
+  const { data: picked } = useFetch("/api/v1/collections");
+  const collections = (picked?.collections || []).slice(0, 4);
   const { loading, error, products = [], filteredProductsCount } = useSelector((state) => state.products);
 
   useEffect(() => {
@@ -40,10 +45,26 @@ const Home = () => {
         <section className="heroPlain">
           <div className="wrap heroText">
             <h1>Good things, fast.</h1>
-            <p>Laptops, headphones, watches, shoes and clothes in one small shop.</p>
+            <p>Cameras, watches, chairs, shoes and clothes in one small shop.</p>
           </div>
         </section>
       )}
+
+      {collections.length > 0 && (
+        <section className="wrap homeSection">
+          <div className="homeHead">
+            <h2 className="pageTitle">Things that belong together</h2>
+            <Link to="/collections">All collections</Link>
+          </div>
+          <div className="collectionStack">
+            {collections.map((collection, i) => (
+              <CollectionPanel key={collection._id} collection={collection} index={i} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <ColourRoom />
 
       <section className="wrap homeSection">
         <h2 className="pageTitle">Shop by kind</h2>

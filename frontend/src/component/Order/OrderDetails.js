@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect } from "react";
-import { rupees } from "../../utils/catalog";
+import { choiceText, lineKey, rupees } from "../../utils/catalog";
 import "../../styles/orders.css";
 import { useSelector, useDispatch } from "react-redux";
 import MetaData from "../layout/MetaData";
@@ -99,10 +99,10 @@ const OrderDetails = () => {
               <Typography>Order Items:</Typography>
               <div className="orderDetailsCartItemsContainer">
                 {order?.orderItems?.map((item) => (
-                  <div key={item.product + (item.size || "")}>
+                  <div key={lineKey(item)}>
                     <img src={item.image} alt={item.name} />
                     <Link to={`/product/${item.product}`}>
-                      {item.name}{item.size && `, size ${item.size}`}
+                      {item.name}{choiceText(item) && ` (${choiceText(item)})`}
                     </Link>
                     <span>
                       {item.quantity} × {rupees(item.price)} ={" "}

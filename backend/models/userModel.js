@@ -39,6 +39,12 @@ const userSchema = new mongoose.Schema({
     enum: { values: ROLES, message: "{VALUE} isn't a role" },
     default: "user",
   },
+  // Products kept for later, newest first
+  saved: {
+    type: [{ type: mongoose.Schema.ObjectId, ref: "Product" }],
+    validate: [(list) => list.length <= 100, "You can save up to 100 products"],
+    select: false,
+  },
   resetPasswordToken: { type: String, select: false },
   resetPasswordExpire: { type: Date, select: false },
 }, { timestamps: true });

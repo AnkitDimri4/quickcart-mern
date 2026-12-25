@@ -60,7 +60,7 @@ Create a `.env` file in the root directory and add:
 
 ```
 PORT=4000
-MONGO_URI=your_mongodb_connection_string
+DB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 JWT_EXPIRE=7d
 COOKIE_EXPIRE=7
@@ -91,10 +91,20 @@ npm start
 
 ## Sample products
 
-When the database is new (no products and no accounts), the server adds the 20 sample products in
-`seed.js`, with their pictures from `samples/`. It never touches a shop that's in use.
+When the database is new (no products and no accounts), the server adds the 30 sample products and
+6 collections in `seed.js`. Their pictures are part of the website, in `frontend/public/shop`. It never
+touches a shop that's in use.
 An admin can add the ones that aren't there yet with **Add sample products** on the admin Products page
 (`POST /api/v1/admin/products/samples`).
+
+---
+
+## Collections, colours and saved items
+
+* `GET /collections` and `GET /collections/:slug`: the collections visitors can see
+* `GET`, `POST /admin/collections` and `PUT`, `DELETE /admin/collections/:id`: run them (admins only)
+* `GET /products?offers=1` and `?colours=1`: only products on offer, or with more than one colour
+* `GET /me/saved`, and `PUT` or `DELETE /me/saved/:id`: a signed-in customer's saved products
 
 ---
 

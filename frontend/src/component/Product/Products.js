@@ -22,6 +22,7 @@ const Products = () => {
   const [params, setParams] = useSearchParams();
   const category = params.get("category") || "";
   const sort = params.get("sort") || "featured";
+  const offers = params.get("offers") === "1";
 
   const [page, setPage] = useState(1);
   const [slider, setSlider] = useState(ANY_PRICE); // moves with the handle
@@ -35,12 +36,12 @@ const Products = () => {
 
   const load = () =>
     dispatch(
-      getProduct(keyword, page, [price[0], price[1] === MAX_PRICE ? "" : price[1]], category, rating, sort)
+      getProduct(keyword, page, [price[0], price[1] === MAX_PRICE ? "" : price[1]], category, rating, sort, offers)
     );
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => void load(), [dispatch, keyword, page, price, category, rating, sort]);
-  useEffect(() => setPage(1), [keyword, category, sort, price, rating]);
+  useEffect(() => void load(), [dispatch, keyword, page, price, category, rating, sort, offers]);
+  useEffect(() => setPage(1), [keyword, category, sort, price, rating, offers]);
 
   const choose = (name, value) => {
     const next = new URLSearchParams(params);
@@ -85,6 +86,14 @@ const Products = () => {
           ))}
         </div>
         <div className="filterTools">
+          <button
+            type="button"
+            className="filterToggle"
+            aria-pressed={offers}
+            onClick={() => choose("offers", offers ? "" : "1")}
+          >
+            On offer
+          </button>
           <button
             type="button"
             className="filterToggle"

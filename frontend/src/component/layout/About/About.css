@@ -92,3 +92,14 @@
     border-radius: 24px;
   }
 }
+
+.aboutCredits {
+  max-width: 68ch;
+  margin-top: 40px;
+  color: var(--soft);
+}
+
+.aboutCredits a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}

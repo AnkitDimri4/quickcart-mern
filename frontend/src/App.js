@@ -11,6 +11,7 @@ import axios from "./axiosIn";
 import store from "./store";
 import theme from "./theme";
 import { loadUser } from "./actions/userAction";
+import { clearSaved, loadSaved } from "./actions/savedAction";
 
 import Header from "./component/layout/Header/Header";
 import Footer from "./component/layout/Footer/Footer";
@@ -27,6 +28,9 @@ import UpdateProfile from "./component/User/UpdateProfile";
 import UpdatePassword from "./component/User/UpdatePassword";
 import ForgotPassword from "./component/User/ForgotPassword";
 import ResetPassword from "./component/User/ResetPassword";
+import Collections from "./component/Collection/Collections";
+import CollectionPage from "./component/Collection/CollectionPage";
+import Saved from "./component/User/Saved";
 import Cart from "./component/Cart/Cart";
 import OrderSuccess from "./component/Cart/OrderSuccess";
 import OrderDetails from "./component/Order/OrderDetails";
@@ -42,6 +46,7 @@ const Dashboard = lazy(() => import("./component/Admin/Dashboard"));
 const ProductList = lazy(() => import("./component/Admin/ProductList"));
 const NewProduct = lazy(() => import("./component/Admin/NewProduct"));
 const UpdateProduct = lazy(() => import("./component/Admin/UpdateProduct"));
+const AdminCollections = lazy(() => import("./component/Admin/AdminCollections"));
 const OrderList = lazy(() => import("./component/Admin/OrderList"));
 const ProcessOrder = lazy(() => import("./component/Admin/ProcessOrder"));
 const UsersList = lazy(() => import("./component/Admin/UsersList"));
@@ -61,6 +66,12 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // Without the list, the hearts just stay empty
+  useEffect(() => {
+    if (isAuthenticated) store.dispatch(loadSaved()).catch(() => {});
+    else store.dispatch(clearSaved());
+  }, [isAuthenticated]);
 
   // Only a signed-in customer can pay, and the server only gives them the key
   useEffect(() => {
@@ -84,6 +95,8 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:keyword" element={<Products />} />
+            <Route path="/collections" element={<Collections />} />
+            <Route path="/collections/:slug" element={<CollectionPage />} />
             <Route path="/search" element={<Search />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/about" element={<About />} />
@@ -94,6 +107,7 @@ function App() {
 
             {/* Protected Routes */}
             <Route path="/account" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route path="/saved" element={<ProtectedRoute><Saved /></ProtectedRoute>} />
             <Route path="/me/update" element={<ProtectedRoute><UpdateProfile /></ProtectedRoute>} />
             <Route path="/password/update" element={<ProtectedRoute><UpdatePassword /></ProtectedRoute>} />
             <Route path="/shipping" element={<ProtectedRoute><Shipping /></ProtectedRoute>} />
@@ -122,6 +136,7 @@ function App() {
             <Route path="/admin/products" element={<ProtectedRoute isAdmin><ProductList /></ProtectedRoute>} />
             <Route path="/admin/product" element={<ProtectedRoute isAdmin><NewProduct /></ProtectedRoute>} />
             <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><UpdateProduct /></ProtectedRoute>} />
+            <Route path="/admin/collections" element={<ProtectedRoute isAdmin><AdminCollections /></ProtectedRoute>} />
             <Route path="/admin/orders" element={<ProtectedRoute isAdmin><OrderList /></ProtectedRoute>} />
             <Route path="/admin/order/:id" element={<ProtectedRoute isAdmin><ProcessOrder /></ProtectedRoute>} />
             <Route path="/admin/users" element={<ProtectedRoute isAdmin><UsersList /></ProtectedRoute>} />

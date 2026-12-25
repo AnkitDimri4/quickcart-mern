@@ -24,6 +24,7 @@ const orderSchema = new mongoose.Schema(
           price: { type: Number, required: true, min: 0 },
           quantity: { type: Number, required: true, min: 1, validate: [Number.isInteger, "Quantity must be a whole number"] },
           image: { type: String, required: true },
+          color: { type: String, trim: true, maxLength: 30 }, // only for a product that has colours
           size: { type: String, trim: true, maxLength: 12 }, // only for a product that has sizes
           product: { type: mongoose.Schema.ObjectId, ref: "Product", required: true },
         },

@@ -12,6 +12,9 @@ const {
   getSingleUser,
   updateUserRole,
   deleteUser,
+  getSaved,
+  saveProduct,
+  unsaveProduct,
 } = require("../controllers/userController");
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
 
@@ -28,6 +31,13 @@ router.route("/password/reset/:token").put(resetPassword);
 router.route("/logout").get(logout);
 
 router.route("/me").get(isAuthenticatedUser, getUserDetails);
+
+router.route("/me/saved").get(isAuthenticatedUser, getSaved);
+
+router
+  .route("/me/saved/:id")
+  .put(isAuthenticatedUser, saveProduct)
+  .delete(isAuthenticatedUser, unsaveProduct);
 
 router.route("/password/update").put(isAuthenticatedUser, updatePassword);
 

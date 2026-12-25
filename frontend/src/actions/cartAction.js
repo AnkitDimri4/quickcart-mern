@@ -6,8 +6,11 @@ import {
 import axios from "../axiosIn";
 
 // Add to Cart
-export const addItemsToCart = (id, quantity, size) => async (dispatch, getState) => {
+export const addItemsToCart = (id, quantity, { size, color } = {}) => async (dispatch, getState) => {
   const { data } = await axios.get(`/api/v1/product/${id}`);
+
+  const { images, colors = [] } = data.product;
+  const picture = colors.find(({ name }) => name === color)?.picture || 0;
 
   dispatch({
     type: ADD_TO_CART,
@@ -15,10 +18,11 @@ export const addItemsToCart = (id, quantity, size) => async (dispatch, getState)
       product: data.product._id,
       name: data.product.name,
       price: data.product.price,
-      image: data.product.images[0]?.url,
+      image: (images[picture] || images[0])?.url,
       stock: data.product.Stock,
       quantity,
       ...(size && { size }),
+      ...(color && { color }),
     },
   });
 

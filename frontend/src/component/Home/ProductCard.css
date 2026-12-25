@@ -5,8 +5,51 @@
 }
 
 .productCard {
+  position: relative;
   display: flex;
   flex-direction: column;
+}
+
+/* The heart sits on the picture, but isn't part of the link */
+.productCard > .saveBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (hover: hover) {
+  .cardLink:hover .two img {
+    opacity: 0;
+  }
+
+  .cardLink:hover .two .stageSecond {
+    opacity: 1;
+  }
+}
+
+.cardOffer {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0e1116;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.cardColours {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cardColours i {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
 }
 
 .cardLink {
@@ -83,6 +126,13 @@
   justify-content: space-between;
   min-height: 44px;
   margin-top: 6px;
+}
+
+.cardPrice s {
+  margin-left: 8px;
+  color: var(--soft);
+  font-size: 0.92rem;
+  font-weight: 400;
 }
 
 .cardPrice {

@@ -39,6 +39,12 @@
   gap: 4px;
 }
 
+@media (min-width: 1000px) {
+  .chips {
+    flex-wrap: wrap;
+  }
+}
+
 .chips button,
 .filterToggle,
 .filterTools select {
@@ -56,6 +62,7 @@
 .chips button:hover,
 .filterToggle:hover,
 .filterToggle[aria-expanded="true"],
+.filterToggle[aria-pressed="true"],
 .filterTools select:hover {
   background: var(--raised);
   color: var(--text);

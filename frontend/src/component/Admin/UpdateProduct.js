@@ -59,6 +59,9 @@ const UpdateProduct = () => {
         highlights: (product.highlights || []).join("\n"),
         specs: (product.specs || []).map(({ label, value }) => `${label}: ${value}`).join("\n"),
         sizes: (product.sizes || []).join(", "),
+        colors: (product.colors || []).map((c) => `${c.name}, ${c.hex}, ${c.picture + 1}`).join("\n"),
+        tags: (product.tags || []).join(", "),
+        oldPrice: product.oldPrice || "",
       });
       setStock(product.Stock);
       setOldImages(product.images);

@@ -59,7 +59,7 @@ const Stage = ({ products }) => {
         <div className="wrap heroFoot">
           <div className="heroText">
             <h1>Good things, fast.</h1>
-            <p>Laptops, headphones, watches, shoes and clothes in one small shop.</p>
+            <p>Cameras, watches, chairs, shoes and clothes in one small shop.</p>
             <Link to="/products" className="heroLink">
               Browse everything
             </Link>
@@ -70,9 +70,9 @@ const Stage = ({ products }) => {
               <strong>{product.name}</strong>
               <span>{rupees(product.price)}</span>
             </Link>
-            {product.sizes?.length > 0 && product.Stock > 0 ? (
+            {(product.sizes?.length > 0 || product.colors?.length > 1) && product.Stock > 0 ? (
               <Link to={`/product/${product._id}`} className="btn light">
-                Choose a size
+                Choose yours
               </Link>
             ) : (
               <button

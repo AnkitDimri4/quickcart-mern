@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Dialog, DialogActions, DialogContent, DialogTitle, Button, Rating } from "@mui/material";
 import { toast } from "react-toastify";
 import { clearErrors, getProductDetails, newReview } from "../../actions/productAction";
 import { NEW_REVIEW_RESET } from "../../constants/productConstants";
-import { categoryLabel, rupees } from "../../utils/catalog";
+import { categoryLabel, offerPercent, rupees } from "../../utils/catalog";
 import useAddToCart from "../../utils/useAddToCart";
 import useScrollProgress from "../../utils/useScrollProgress";
 import ShopError from "../Home/ShopError";
@@ -14,11 +14,14 @@ import MetaData from "../layout/MetaData";
 import MoreLikeThis from "./MoreLikeThis";
 import Photo from "./Photo";
 import ReviewCard from "./ReviewCard";
+import SaveButton from "./SaveButton";
+import Turn from "./Turn";
 import "./ProductDetails.css";
 
 const ProductDetails = () => {
   const dispatch = useDispatch();
   const { id } = useParams();
+  const [params, setParams] = useSearchParams();
   const addToCart = useAddToCart();
 
   const { product, loading, error } = useSelector((state) => state.productDetails);
@@ -92,12 +95,29 @@ const ProductDetails = () => {
   }
   if (!ready) return <Loader />;
 
-  const { images = [], highlights = [], specs = [], sizes = [], reviews = [], Stock } = product;
+  const { images = [], highlights = [], specs = [], sizes = [], colors = [], reviews = [], Stock } = product;
   const soldOut = Stock < 1;
+
+  const offer = offerPercent(product);
+
+  // The colour is part of the address, so a link opens on the right one. Each colour has its
+  // own run of pictures, up to where the next one starts.
+  const colorAt = Math.max(0, colors.findIndex(({ name }) => name === params.get("colour")));
+  const color = colors[colorAt];
+  const first = color?.picture || 0;
+  const after = colors.map((item) => item.picture).filter((at) => at > first);
+  const views = images.slice(first, after.length ? Math.min(...after) : undefined);
+  const shown = views[picture] || views[0] || images[0];
+  const accent = color?.hex || product.accent || "#4a7dff";
+
+  const chooseColor = (name) => {
+    setPicture(0);
+    setParams({ colour: name }, { replace: true });
+  };
 
   const add = () => {
     if (sizes.length > 0 && !size) return toast.info("Please choose a size first");
-    return addToCart(product, quantity, size);
+    return addToCart(product, quantity, { size, color: color?.name });
   };
 
   return (
@@ -107,7 +127,7 @@ const ProductDetails = () => {
       <section
         ref={stage}
         className="showcase"
-        style={{ "--accent": product.accent || "#4a7dff" }}
+        style={{ "--accent": accent }}
         onPointerMove={lean}
         onPointerLeave={rest}
       >
@@ -118,9 +138,9 @@ const ProductDetails = () => {
           All {categoryLabel(product.category).toLowerCase()}
         </Link>
         <Photo
-          key={picture}
-          className={images[picture]?.cutout ? "showcaseImg" : "showcaseImg framed"}
-          src={images[picture]?.url}
+          key={shown?.url}
+          className={shown?.cutout ? "showcaseImg" : "showcaseImg framed"}
+          src={shown?.url}
           alt={product.name}
           width="800"
           height="800"
@@ -131,6 +151,26 @@ const ProductDetails = () => {
             <h1>{product.name}</h1>
           </div>
           <div className="buy">
+            {colors.length > 1 && (
+              <fieldset className="sizes colours">
+                <legend>Colour</legend>
+                {colors.map(({ name, hex }, i) => (
+                  <label key={name}>
+                    <input
+                      type="radio"
+                      name="colour"
+                      value={name}
+                      checked={i === colorAt}
+                      onChange={() => chooseColor(name)}
+                    />
+                    <span>
+                      <i style={{ background: hex }} />
+                      {name}
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             {sizes.length > 0 && (
               <fieldset className="sizes">
                 <legend>Size</legend>
@@ -149,8 +189,14 @@ const ProductDetails = () => {
               </fieldset>
             )}
             <div>
-              <p className="buyPrice">{rupees(product.price)}</p>
-              <p>{soldOut ? "Sold out" : Stock <= 5 ? `Only ${Stock} left` : "In stock"}</p>
+              <p className="buyPrice">
+                {rupees(product.price)}
+                {offer > 0 && <s>{rupees(product.oldPrice)}</s>}
+              </p>
+              <p>
+                {soldOut ? "Sold out" : Stock <= 5 ? `Only ${Stock} left` : "In stock"}
+                {offer > 0 && `, ${offer}% off`}
+              </p>
             </div>
             <div className="stepper">
               <button
@@ -179,18 +225,20 @@ const ProductDetails = () => {
             >
               {soldOut ? "Sold out" : "Add to cart"}
             </button>
+            <SaveButton product={product} />
           </div>
         </div>
       </section>
 
-      {images.length > 1 && (
+      {views.length > 1 && (
         <div className="wrap galleryRail" role="group" aria-label="Pictures">
-          {images.map((image, i) => (
+          {views.map((image, i) => (
             <button
               key={image._id || image.url}
               type="button"
               aria-label={`Picture ${i + 1}`}
-              aria-pressed={i === picture}
+              className={image.cutout ? "cutout" : ""}
+              aria-pressed={image === shown}
               onClick={() => setPicture(i)}
             >
               <Photo src={image.url} />
@@ -227,6 +275,12 @@ const ProductDetails = () => {
           </dl>
         )}
       </div>
+
+      {product.turn?.frames > 0 && (
+        <div className="wrap" style={{ "--accent": accent }}>
+          <Turn folder={product.turn.folder} frames={product.turn.frames} name={product.name} />
+        </div>
+      )}
 
       <section id="reviews" className="wrap reviewsSection">
         <div className="reviewsHead">

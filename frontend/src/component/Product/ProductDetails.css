@@ -79,6 +79,36 @@
   gap: 18px;
 }
 
+.buyPrice s {
+  margin-left: 10px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.showcase {
+  transition: background-color 0.4s;
+}
+
+.sizes.colours span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 9px;
+}
+
+.sizes i {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(10, 13, 19, 0.3);
+}
+
+.galleryRail .cutout img {
+  object-fit: contain;
+}
+
 .buy:has(.sizes) {
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -175,8 +205,8 @@
 }
 
 .galleryRail button {
-  width: 76px;
-  height: 76px;
+  width: 104px;
+  height: 104px;
   padding: 0;
   border: 2px solid var(--line);
   border-radius: 18px;
@@ -329,7 +359,7 @@
 
   .buy {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     gap: 14px;
   }
 

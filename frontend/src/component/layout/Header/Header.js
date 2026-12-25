@@ -35,6 +35,7 @@ const Header = () => {
 
         <nav id="siteNav" className={open ? "siteNav open" : "siteNav"} aria-label="Main">
           <NavLink to="/products">Shop</NavLink>
+          <NavLink to="/collections">Collections</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
           <form className="headerSearch" role="search" onSubmit={search}>

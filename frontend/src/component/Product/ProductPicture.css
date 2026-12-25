@@ -44,3 +44,14 @@
   letter-spacing: -0.04em;
   color: color-mix(in oklab, var(--accent) 38%, #fff);
 }
+
+/* Another side of the product, on pointing at it */
+.stageBox .stageSecond {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.stageBox img {
+  transition: transform 0.6s var(--ease), opacity 0.3s ease;
+}

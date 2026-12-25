@@ -27,7 +27,11 @@ const ProductList = () => {
     setAdding(true);
     try {
       const { data } = await axios.post("/api/v1/admin/products/samples");
-      toast.success(data.added ? `Added ${data.added} sample products` : "The sample products are already here");
+      toast.success(
+        data.added || data.collections
+          ? `Added ${data.added} sample products and ${data.collections} collections`
+          : "The samples are already here"
+      );
       dispatch(getAdminProduct());
     } catch (err) {
       toast.error(err.response?.data?.message || "That didn't reach the shop. Please try again.");

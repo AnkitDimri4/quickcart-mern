@@ -4,10 +4,10 @@ import MetaData from "../MetaData";
 import "./About.css";
 
 const PARTS = [
-  ["The shop", "Search, categories, price and rating filters, sorting, sizes, and a page for every product."],
+  ["The shop", "Search, categories, price and rating filters, sorting, sizes, colours, collections, and products you can turn around."],
   ["The checkout", "A cart that remembers what you left in it, an address step, and card payment with Stripe."],
-  ["Your account", "Orders and their status, reviews, a profile picture, and password reset by email."],
-  ["The back office", "Admins add products, move orders along, manage people and remove reviews."],
+  ["Your account", "Orders and their status, saved products, reviews, a profile picture, and password reset by email."],
+  ["The back office", "Admins add products and collections, move orders along, manage people and remove reviews."],
 ];
 
 const About = () => (
@@ -27,6 +27,22 @@ const About = () => (
         </div>
       ))}
     </dl>
+
+    <p className="aboutCredits">
+      The product pictures were made for this shop from free 3D models. The running shoe is by Shopify, and the
+      chronograph and the sunglasses are by Darmstadt Graphics Group, all{" "}
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+        CC BY 4.0
+      </a>
+      . Most of the rest come from{" "}
+      <a href="https://polyhaven.com" target="_blank" rel="noreferrer">
+        Poly Haven
+      </a>
+      .{" "}
+      <a href="/shop/CREDITS.md" target="_blank" rel="noreferrer">
+        All credits
+      </a>
+    </p>
 
     <div className="aboutMaker">
       <h2>Made by Ankit Dimri</h2>
