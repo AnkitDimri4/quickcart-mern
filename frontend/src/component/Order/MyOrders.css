@@ -1,0 +1,155 @@
+/* Each order hangs on a rail that runs from the shop to the customer's door */
+.moving {
+  --tagWide: 440px;
+  position: relative;
+  display: grid;
+  gap: 64px;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  position: relative;
+  padding-top: 46px;
+}
+
+/* The rail, and the part the order has done in yellow */
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  left: -100vw;
+}
+
+.track::before {
+  top: 46px;
+  right: -100vw;
+  height: 13px;
+  background: linear-gradient(#f6f8f7, #b4bdbb 24%, #5d6764 58%, #1f2725 88%, #6d7875);
+  box-shadow: 0 30px 16px -10px rgba(3, 18, 12, 0.5);
+}
+
+.track::after {
+  top: 49px;
+  width: calc(100vw + var(--tagWide) / 2 + (100% - var(--tagWide)) * var(--at));
+  height: 5px;
+  background: var(--tag);
+  transform-origin: 0 50%;
+  animation: done 1.5s var(--ease) backwards;
+}
+
+@keyframes done {
+  from {
+    transform: scaleX(0.2);
+  }
+}
+
+.stops span {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(var(--tagWide) / 2 + (100% - var(--tagWide)) * var(--stop));
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: rgba(255, 253, 246, 0.92);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.stops .now {
+  background: var(--tag);
+  color: var(--text);
+}
+
+/* A steel clamp marks each stop */
+.stops span::after {
+  content: "";
+  position: absolute;
+  top: 41px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 23px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #59625f, #f1f5f4 45%, #6f7a77);
+}
+
+.stops .now::after {
+  content: none;
+}
+
+.track .hang {
+  --cord: 48px;
+  width: var(--tagWide);
+  margin-left: calc((100% - var(--tagWide)) * var(--at));
+  padding: 0;
+  animation: arrive 1.5s var(--ease) backwards;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(-60vw);
+  }
+}
+
+.orderTag {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 0 18px;
+  padding-bottom: 12px;
+  transition: background 0.25s;
+}
+
+.orderTag .tagName {
+  align-content: center;
+  margin: 0;
+  padding: 0;
+  background: none !important;
+}
+
+.orderTag .tagName strong {
+  font-size: clamp(1.5rem, 8.2cqw, 2.3rem);
+  text-wrap: balance;
+}
+
+.orderTag .tagName b {
+  font-size: 1.15rem;
+}
+
+.hangTag:is(:hover, :focus-visible) .orderTag {
+  background: var(--tag);
+}
+
+.atHome {
+  position: relative;
+}
+
+.moving + .atHome {
+  margin-top: 88px;
+}
+
+.atHome h2 {
+  margin-bottom: 26px;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.atHome .rail + .rail {
+  margin-top: 60px;
+}
+
+@media (max-width: 860px) {
+  .moving {
+    --tagWide: min(400px, 86%);
+    gap: 48px;
+  }
+
+  .stops span:not(.now) {
+    display: none;
+  }
+
+  .orderTag {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+}
