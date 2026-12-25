@@ -75,6 +75,10 @@
     grid-column: 1 / -1;
   }
 
+  .siteFooter .footKinds {
+    column-gap: 16px;
+  }
+
   .siteFooter nav a {
     padding: 9px 0;
   }

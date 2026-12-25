@@ -15,7 +15,8 @@
   --bad: #b3261e;
   --display: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
   --body: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --wide: min(1360px, 100% - 48px);
+  --side: 24px; /* space beside the page */
+  --wide: min(1360px, 100% - 2 * var(--side));
   --radius: 6px;
   --head: 72px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -251,7 +252,7 @@ input[type="number"] {
 
 @media (max-width: 860px) {
   :root {
-    --wide: calc(100% - 36px);
+    --side: 18px;
     --head: 64px;
   }
 }

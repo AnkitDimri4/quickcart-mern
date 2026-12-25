@@ -91,7 +91,8 @@ Set the width with `font-stretch`.
 
 ## 5. Space and shape
 
-- Width of a page: `--wide`, which is `min(1360px, 100% - 48px)`; on phones `calc(100% - 36px)`.
+- Width of a page: `--wide`, at most 1360px, with `--side` free on both sides: 24px, and 18px up to 860px wide.
+  Whatever reaches the edge of the screen uses `calc(var(--side) * -1)`, never a number of its own.
 - Header height: `--head`, 72px, and 64px up to 860px wide.
 - **Corners:** 6px (`--radius`) on photos, fields and panels. Fully round on buttons and the - 1 + control. None on receipts, counters, full-width strips, rows and yellow blocks.
 - **Between sections:** 72 to 120px. Inside a section: 24 to 48px. Between cards: 16px. Between a photo and its name: 10 to 12px.

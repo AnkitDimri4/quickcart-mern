@@ -78,8 +78,8 @@
 @media (max-width: 760px) {
   .kindTabs {
     margin-block: 22px 20px;
-    margin-inline: -24px;
-    padding-inline: 24px;
+    margin-inline: calc(var(--side) * -1);
+    padding-inline: var(--side);
     grid-auto-columns: 76px;
     gap: 8px;
   }

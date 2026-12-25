@@ -302,8 +302,29 @@
     padding: 20px 18px 24px;
   }
 
+  .buy {
+    gap: 8px;
+  }
+
+  .buy .btn {
+    padding-inline: 14px;
+  }
+
   .reviewsSection,
   .moreLikeThis {
     margin-top: 72px;
+  }
+}
+
+/* The smallest phones: the button gets a row of its own */
+@media (max-width: 340px) {
+  .buy {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .buy .btn {
+    order: 1;
+    flex-basis: 100%;
   }
 }
