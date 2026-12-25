@@ -1348,3 +1348,15 @@
     font-size: min(9.6vw, 4.4rem);
   }
 }
+
+/* With animations off, every sign is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .shopTitle,
+  .shopTitle::before,
+  .shopTitle::after,
+  .shopTitle *,
+  .shopTitle *::before,
+  .shopTitle *::after {
+    animation: none !important;
+  }
+}
