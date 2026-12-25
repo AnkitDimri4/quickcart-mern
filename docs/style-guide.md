@@ -1,0 +1,234 @@
+# QuickCart style guide
+
+How QuickCart looks, moves and talks, with the exact values. Read parts 1 to 9 before you design anything.
+The code has the last word: `frontend/src/App.css` holds the colours, the type and the shared parts.
+
+## 1. The idea
+
+**A shopping street at night.** You walk past lit windows, go in through the door, and inside the shop it's bright.
+Everything on the site is something you'd find in or on that shop:
+
+| On the site | In the shop |
+| --- | --- |
+| Home page | The street outside: five lit windows and an open door |
+| Section page | Shelves with a photo label for every department, and one thing put in front |
+| End of a list | The sign to the next department |
+| Price | A yellow tag with a hole for the string |
+| Cart, checkout, order | A till receipt on the green counter |
+| Paid order | A rubber stamp, slightly crooked |
+| Empty cart, no orders, page not found, order placed | Big letters painted on the dark outside wall |
+| Sign-in and every small form | A look into one of the windows, with the form beside it |
+| About | One window taken apart, layer by layer |
+| Contact | The door, with its "Come in" sign |
+| Loading | The logo's price tag sliding round its ring |
+| Footer | The whole shopfront at night, with the logo as its lit sign |
+
+Before you add something new, ask: **what would this be in a real shop?** A good answer gives the page its one
+big moment. Without a good answer, keep the part plain and quiet.
+
+## 2. What a page needs
+
+1. **One big moment**, at the top, that fills the screen or a full half of it: a picture, a counter, a wall.
+2. **One huge title** in narrow, heavy letters. Short, in plain words.
+3. **Then calm.** Rows with thin ink lines, wide empty space, body text at a normal size.
+4. **One thing that moves**, and only because it means something.
+5. **An end that touches the footer.** A dark or green page runs straight into it, with no pale gap.
+
+The test: cover the logo. Someone should still know it's this shop, and which page it is.
+
+## 3. Colours
+
+| Name | Value | Used for |
+| --- | --- | --- |
+| `--bg` | `#f6f7f7` | The page: cool white paper, never cream |
+| `--panel` | `#ffffff` | Fields, receipts, photos from elsewhere |
+| `--raised` | `#e9ecec` | Pointing at quiet things; the space where a photo will load |
+| `--line` | `#d9dddd` | Soft lines between facts |
+| `--line-strong` | `#7b8488` | Field borders, the dashed lines on a receipt |
+| `--text` | `#14171c` | Ink: text, buttons, the lines between big rows |
+| `--soft` | `#555e65` | Second-level text |
+| `--night` | `#0b0f16` | Behind the street, and the footer |
+| `--green` | `#12503d` | The shopfront: the counter, a button you point at, the focus ring |
+| `--tag` | `#ffd60a` | Price tags, the chosen one, the row you point at |
+| `--good`, `--bad` | `#17714a`, `#b3261e` | Paid and delivered; errors |
+| Lit letters | `#fffdf6` | Text on night and on pictures. Its second level is `#b9c0c4` |
+
+Contrast on paper: ink 16.7, soft 6.2, green 8.7. Ink on yellow 12.7. Lit letters on night 18.9, on green 9.2.
+The least allowed is 4.5 for text and 3 for large text and borders of fields.
+
+- **Yellow means one of three things:** a price, the chosen one, or what you're pointing at. Never decoration. Text on it is always ink.
+- **Green is the building.** It's a surface (the counter) or an answer (a button you point at), not a text colour.
+- **The page is paper and ink.** All other colour comes from the photos.
+- **Gradients** only darken a picture so that words on it can be read.
+- **There's no dark theme.** Outside is night, inside is bright. While a dark scene runs behind the header, set
+  `data-night` on `<html>` and take it off when the scene has gone: the header turns see-through with lit letters.
+
+## 4. Type
+
+One family does everything: **Archivo**, a variable font with a weight and a **width** axis
+(`@fontsource-variable/archivo/standard.css`, free licence). Big means narrow and heavy; small means normal width.
+Set the width with `font-stretch`.
+
+| Use | Size | Weight | Width | Line height | Spacing |
+| --- | --- | --- | --- | --- | --- |
+| Page title, `.shopTitle` | `clamp(3.8rem, 12vw, 10.5rem)` | 850 | 64% | 0.84 | -0.02em |
+| Letters on the wall | `clamp(4.4rem, 15vw, 13rem)` | 850 | 64% | 0.82 | -0.018em |
+| Title beside a counter | `clamp(3.6rem, 9.4vw, 8.4rem)` | 850 | 64% | 0.84 | -0.02em |
+| Title of a small form | `clamp(3.2rem, 6.4vw, 5.6rem)` | 840 | 66% | 0.88 | -0.012em |
+| Names in big rows | `clamp(2.5rem, 5.8vw, 5.2rem)` | 820 | 66% | 0.95 | -0.015em |
+| Section title, `h2` | `clamp(2.4rem, 5.4vw, 4.6rem)` | 780 to 820 | 68 to 74% | 0.9 to 0.98 | -0.012em |
+| A thing's name in a list | `clamp(1.7rem, 2.6vw, 2.5rem)` | 800 | 70% | 0.95 | -0.012em |
+| Price tag | 1rem to 1.5rem | 720 | 88% | 1.3 | none |
+| Lead text | 1.15rem, at most 50 letters wide | 400 | 100% | 1.55 | none |
+| Body | 1rem (16px) | 400 | 100% | 1.55 | none |
+| Links, buttons | 1rem | 560 to 640 | 100% | 1.55 | none |
+| Labels of the picture tabs | 0.88rem | 560, chosen 700 | 100% | 1.35 | none |
+
+- **Sentence case everywhere.** Only the "Paid" stamp is in capitals. The shop's name is written QuickCart.
+- **No small label above a title**, no letters pulled apart, no italics, no second font.
+- Titles get `text-wrap: balance` and a width in `ch` (8 to 15), so they break where you'd pause.
+- Numbers in columns and prices use `font-variant-numeric: tabular-nums`. Money goes through `rupees()`.
+
+## 5. Space and shape
+
+- Width of a page: `--wide`, which is `min(1360px, 100% - 48px)`; on phones `calc(100% - 36px)`.
+- Header height: `--head`, 72px, and 64px up to 860px wide.
+- **Corners:** 6px (`--radius`) on photos, fields and panels. Fully round on buttons and the - 1 + control. None on receipts, counters, full-width strips, rows and yellow blocks.
+- **Between sections:** 72 to 120px. Inside a section: 24 to 48px. Between cards: 16px. Between a photo and its name: 10 to 12px.
+- **Separate with space first, then with a line.** Lists use a 1px ink line above each row. No boxes inside boxes, and no shadows under cards.
+- **Grids:** four products in a row on desktop, three up to 1080px, two up to 720px. In a section the first photo is large, in the place of four small ones, and the green sign fills what's left of the last row. A list never ends with a hole. The counter is `minmax(0, 1fr) minmax(380px, 33vw)`. A form page is `1.2fr 1fr`, picture first. A product page is `1.3fr 1fr`, with the photos running off the left edge.
+- Pictures go to the edge of the screen, or fill their frame. They don't float in the middle of a page.
+
+## 6. The parts, and where they are
+
+| Part | Where | How it looks and behaves |
+| --- | --- | --- |
+| Price tag | `.priceTag` in `App.css` | Yellow, pointed on the left, see-through hole. An old price goes in `<s>` |
+| Button | `.btn`, `.btn.quiet`, `.btn.light` | Ink, 50px high, fully round. Turns green when pointed at. `.light` is for dark scenes and turns yellow |
+| Text link | plain `<a>` | Underlined, `text-underline-offset: 5px`, weight 560 to 640 |
+| Picture tabs | `Product/KindTabs.js` | One row. A 4:5 photo, at least 84px wide (76px on phones), with its name on the shelf label below. The chosen label turns yellow. "Everything" is the logo's sign on green |
+| Filter buttons | `.filterTools` in `Products.css` | Outlined, fully round, 46px high, on the same line as the title. A pressed one turns yellow |
+| Count | `.shopCount` in `Products.css` | "7 things", small and ink, beside the title at the height of its capitals |
+| Large first photo | `.mosaic` in `Products.css`, `Product/mosaic.js` | The first thing in a section, two columns wide and two rows high |
+| Sign to the next | `Product/NextDoor.js` | Green, "Next door" and the next section's name in huge letters, a yellow arrow. It's as wide as the room left in the last row, and its letters follow |
+| Product card | `Home/ProductCard.js` | 4:5 photo, tag at the bottom left with a soft shadow (so it also shows on yellow), heart at the top right. Pointing at it shows a second photo. Name and maker underneath, round + button |
+| Photo | `Product/ProductPicture.js` | The shop's own photos fill the frame. Any other photo is shown whole on white. A missing one becomes a green card with the logo's sign and the section's name |
+| Big rows | `.ruledList` in `About.css` | Huge name on the left, detail on the right, ink lines between. Pointing at a row turns it yellow and moves the text 22px in |
+| Receipt | `Cart/Receipt.js` | White paper from a slot, toothed lower edge, dashed lines, total in heavy letters |
+| Counter page | `.counterPage` in `Receipt.css` | Work on the left, green counter with the receipt on the right |
+| Steps | `.steps` in `Checkout.css` | Words in a row. Done ones get a tick, the present one a yellow block |
+| Wall | `layout/WallNotice.js` | Full-screen dark panelled wall, big lit letters, one sentence, one light button |
+| Small form | `.formPage`, `layout/FormArt.js` | A shop window on the left, title and form on the right |
+| Fields | `styles/forms.css` | 58px high, white, 1px border, ink border when you're in it, a small icon in front |
+| Facts | `.facts` in `Checkout.css` | Label on the left in soft grey, answer on the right, soft lines |
+| Loading | `layout/Loader/Loader.js` | The logo's tag runs round its ring. After four seconds it says the shop is waking up |
+| Logo | `layout/Logo.js` | See part 12 |
+| Shop window | `Home/ShopWindow.js` | One window from flat pictures standing at their real depth |
+
+The receipt's teeth, because they're hard to guess:
+
+```css
+--teeth: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+mask: var(--teeth);
+```
+
+## 7. Movement
+
+- One curve for everything that moves: `--ease`, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+- Colour changes 0.2 to 0.3s, things that move 0.45s, photos 0.9s.
+- **Every movement copies something real:** a tag swings, a receipt prints in steps, a product turns under your finger, things in a window shift as you walk past.
+- Move only `transform` and `opacity`. Never animate blur, shadows or sizes.
+- Anything tied to scrolling uses a passive listener and one `requestAnimationFrame`, and writes one transform.
+- No fading in of every section, no floating shapes, no moving backgrounds, no cursor effects without a use.
+- **Every moving part has a still version** for people who turn animations off (`prefers-reduced-motion`). On the home page that's a row of window photos.
+
+## 8. Photos
+
+They must look like photographs. This matters more than anything else on the site.
+
+- **The set:** one strong colour for the wall and the floor, an arch or a round disc behind, a block or a drum underneath.
+- **The light:** one hard sun from the side, with the shadow of a window frame across the wall. Real, dark shadows.
+- **The colour of the set works against the product:** a black camera on burnt orange, a gold watch on navy, a blue shoe on coral, green boots on pink.
+- **Three photos of each product:** the front, a close-up with a soft background, and another side.
+- **Size:** 960 x 1200 (4:5), `.webp` at quality 78, under 110 KB. Turn-arounds are 24 pictures of 640 x 800.
+- **From elsewhere:** only with a free licence, on a plain coloured background with hard light, cropped to the same 4:5, under 170 KB. Add a second, closer crop of the same photo. Credit it in `frontend/public/shop/CREDITS.md`.
+- **Look at each photo in full size first**, not only as a thumbnail. No brand, no maker's name or emblem on a label, a sole, a hanger or a dial, no face. A small one can be painted out; when in doubt, take another photo.
+- **Little copies** of every first photo, 200 x 250, live in `frontend/public/shop/small` under the same name. The picture tabs and small lists use them.
+- **The first photo of a section is shown very large,** so put its strongest one first, with `featured` in `backend/seed.js`.
+- **Never:** drawings or icons instead of a product, cut-outs with a fake shadow, plastic-looking 3D, stock photos of people in offices.
+
+Set colours to start from: burnt orange `#d9561e`, coral `#ef7a62`, sand `#e6b48f`, mustard `#d99a26`, sun yellow `#f2bd1d`,
+olive `#6d7f35`, sage `#93ad86`, emerald `#145a5e`, teal `#1f9a92`, sky `#73b7e4`, navy `#143a52`, cobalt `#3a4fe0`,
+violet `#8f7ff0`, wine `#8f2430`, pink `#f08fae`. Neighbours in a row should differ clearly.
+
+## 9. Words
+
+The shop talks like a good shopkeeper: short, warm, a little dry, never selling hard.
+
+| Say | Not |
+| --- | --- |
+| Go window shopping. | Discover our curated collection |
+| Warm in here. Have a look around. | Featured products |
+| Nothing in this window. | Error 404 |
+| Your cart is empty. | Oops! Looks like your cart is empty :( |
+| Take it out | Remove item |
+| 24 things | 24 products found |
+| On its way. | Order status: Shipped |
+
+- Say what happened and what to do next. An error never says sorry twice and never blames the visitor.
+- A button says what it does, and the message after it uses the same word.
+- Descriptions of products: two sentences. One says what it is, the other gives a reason to smile or to buy.
+- British spelling. No exclamation marks, no emoji, no words like "seamless", "elevate" or "premium".
+- It's a demo shop, so never promise a real delivery.
+
+## 10. Phones
+
+- Up to 860px everything becomes one column: the picture first (58vw high on forms), then the words. The counter goes under the list.
+- The first product takes the full width, then two in a row. The picture tabs scroll sideways, with the chosen one rolled into the middle. The menu fills the screen.
+- The street keeps its walk: the window sits higher and the greeting stands on the pavement below (`.narrow`).
+- Nothing may scroll sideways at 375px, and everything you can press is at least 44px high.
+
+## 11. For everyone
+
+- Every field has a label, every icon button a name, every decorative picture an empty `alt`.
+- The focus ring is 2px green, and yellow on dark. Don't remove it.
+- What works with a mouse works with the keyboard. Turning a product works with the arrow keys.
+- Say "chosen", "done" or "sold out" in words as well, not with colour alone.
+- One `h1` on a page, and headings in order.
+
+## 12. The logo
+
+**A price tag hanging on a ring. Together they make the Q of QuickCart.** The ring is the one a shop hangs its tags
+on, and the tag is the same yellow tag that's on every product. So the sign says "shop" and "Q" at once, without a cart.
+
+| | |
+| --- | --- |
+| The whole name | `Logo` in `layout/Logo.js`. The sign is the first letter. The others are Archivo, weight 780, width 92%, drawn as shapes |
+| The sign alone | `Mark` in the same file, for small or square places: the "Everything" tab, loading, a missing photo, the icons |
+| Colours | The tag is always `--tag`. The ring and the letters take the colour of the text around them: ink on paper, lit letters on night |
+| Icons | Ring `#fffdf6` and yellow tag on `--green`: `favicon.svg`, `favicon.ico`, `logo192.png`, `logo512.png` |
+| Size | 32px high in the header, 22 to 32px on phones, 42px on the receipt. While loading, the sign alone is 104px wide |
+| Room | The tag hangs lower than the letters, so leave space below. Keep half the logo's height free all round |
+| Movement | The ring is round, so when the sign turns around its centre, the tag slides along it. It swings when you point at the logo, and runs round while the shop loads |
+| In the picture | It's the lit sign of the shopfront in the footer (`street/foot.webp`) and in the picture for shared links (`share.jpg`) |
+
+Never: another colour for the tag, a Q from a font, only capitals, the letters without the sign, an outline, a
+gradient or a glow. (The lit sign glows because it's a lamp.)
+
+## 13. Please don't
+
+- Bring back anything of the old look: rounded cards with shadows, orange gradients, dark glass, small text everywhere.
+- Fill a page with equal boxes. If everything is the same size, nothing is the big moment.
+- Let a list end with a hole, or let a filter bar run over two lines.
+- Add a second accent colour, a second font or a decorative icon set.
+- Add a 3D or animation library. The street is plain CSS and pictures, and the whole site stays light.
+- Design only the home page. The small pages are where a shop shows that it cares.
+
+## 14. Before you call it done
+
+1. Look at it at 1440 x 860 and at 375 x 812, and at the bottom of the page too.
+2. Look at it with nothing in it, with one thing, and with many. Try a very long name and a product without a photo.
+   Look at the end of every list, at each width.
+3. Use it with only the keyboard, and with animations turned off.
+4. The console shows no errors, and `CI=true npm run build` passes, where any warning counts as an error.
+5. Every new picture opens after the commit too. Tools that change line endings break pictures.
