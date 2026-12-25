@@ -1,3 +1,53 @@
+.contactLead {
+  max-width: 50ch;
+  font-size: 1.15rem;
+}
+
+/* Big names on the left, their detail on the right, a rule between rows */
+.ruledList {
+  border-bottom: 1px solid var(--text);
+}
+
+.ruledList > * {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 4px 48px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--text);
+  text-decoration: none;
+}
+
+.ruledList dt,
+.ruledList strong {
+  font: 820 clamp(2.5rem, 5.8vw, 5.2rem)/0.95 var(--display);
+  font-stretch: 66%;
+  letter-spacing: -0.015em;
+}
+
+.ruledList dd,
+.ruledList span {
+  margin: 0;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+
+.ruledList a {
+  transition: background 0.25s, padding 0.45s var(--ease);
+}
+
+.ruledList a:hover,
+.ruledList a:focus-visible {
+  padding-inline: 22px;
+  background: var(--tag);
+}
+
+@media (max-width: 640px) {
+  .ruledList > * {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .contactPage {
   grid-template-columns: 1fr 1.25fr;
 }
@@ -13,7 +63,7 @@
   padding: 56px max(24px, calc((100vw - 1360px) / 2)) 72px clamp(28px, 5vw, 80px);
 }
 
-.contactWays .aboutLead {
+.contactWays .contactLead {
   margin: 24px 0 44px;
 }
 

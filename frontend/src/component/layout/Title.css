@@ -499,41 +499,6 @@
   }
 }
 
-/* ---- About: from a drawing to a finished sign ---- */
-.look-built {
-  background: repeating-linear-gradient(
-    transparent 0 0.08em,
-    rgba(23, 113, 74, 0.34) 0.08em 0.088em,
-    transparent 0.088em 0.784em,
-    rgba(23, 113, 74, 0.34) 0.784em 0.792em,
-    transparent 0.792em 0.9em
-  );
-}
-
-.look-built .letter {
-  color: var(--bg);
-  -webkit-text-stroke: max(2.6px, 0.024em) var(--text);
-  paint-order: stroke fill;
-}
-
-.look-built .letter::before {
-  content: attr(data-letter);
-  content: attr(data-letter) / "";
-  position: absolute;
-  inset: 0;
-  color: var(--text);
-  -webkit-text-stroke: 0;
-  clip-path: inset(calc(87% - var(--done) * 80%) -20% -30% -20%);
-  animation: build 0.6s calc(0.15s + var(--i) * 0.04s) var(--ease) backwards;
-}
-
-@keyframes build {
-  from {
-    opacity: 0;
-    transform: translateY(0.16em);
-  }
-}
-
 /* ---- An order that is being packed: stencilled on the box ---- */
 .look-packed {
   width: fit-content;

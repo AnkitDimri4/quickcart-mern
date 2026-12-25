@@ -29,7 +29,9 @@ The photographs:
 - `cream-shades-*`: Ricardo Loaiza, https://unsplash.com/photos/pxcxKr0NRjw
 - `cube-*`: Reinis Brūzītis, https://unsplash.com/photos/InjN97hbMKI
 - `dark-jeans-*`: Anthony Massaro, https://unsplash.com/photos/jll9ZPrAVms
+- `flip-laptop-*`: Surface, https://unsplash.com/photos/3tvcCpmbAnY
 - `flower-boot-*`: Oscar Ramirez, https://unsplash.com/photos/eAuAVCUB3ME
+- `iphone-17-pro-*`: Thai Nguyen, https://unsplash.com/photos/cJcSWGbNlzU and https://unsplash.com/photos/0p9xlD2VzCY, and Nandaperin, https://unsplash.com/photos/y_7mL1uNUv0
 - `joystick-*`: Aratrik Debnath, https://unsplash.com/photos/kcgPJUb5jvA
 - `knit-stack-*`: Meg MacDonald, https://unsplash.com/photos/9cxiJMMUJZ4
 - `mint-joggers-*`: engin akyurt, https://unsplash.com/photos/oeTSgHRA6u0
@@ -76,6 +78,7 @@ All three are in https://github.com/KhronosGroup/glTF-Sample-Assets
 
 - Laptops `air`, `studio`, `flip-tent` and `raid`, phones `phone`, `mini`, `fold` and `clap`, and `headphones-*`
 - The shop street itself (`street/`): its walls, windows, floors, lights and sign
+- The open shop on the About page (`open/`): the house, its furniture, the trolley, the parcels, the letters and the crane
 
 Only the first five sample collections have a window on the street. Any other collection is shown with the
 photos of its products. `small/` holds little copies for the picture tabs.
