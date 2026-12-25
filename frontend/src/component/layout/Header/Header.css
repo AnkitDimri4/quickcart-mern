@@ -20,11 +20,12 @@
 }
 
 .wordmark {
-  font: 850 1.75rem/1 var(--display);
-  font-stretch: 70%;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  text-decoration: none;
+  flex: none;
+  padding: 8px 0 12px;
+}
+
+.wordmark .logo {
+  height: 32px;
 }
 
 .siteNav {

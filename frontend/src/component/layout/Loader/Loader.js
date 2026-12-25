@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Mark } from "../Logo";
 import "./Loader.css";
 
 const Loader = () => {
@@ -12,9 +13,7 @@ const Loader = () => {
 
   return (
     <div className="loading" role="status">
-      <span className="priceTag" aria-hidden="true">
-        One moment
-      </span>
+      <Mark />
       <p>{slow ? "Waking up the shop. This can take up to a minute." : "Loading"}</p>
     </div>
   );

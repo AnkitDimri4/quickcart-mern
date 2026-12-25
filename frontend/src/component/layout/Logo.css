@@ -1,0 +1,37 @@
+.logo {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.logoTag {
+  fill: var(--tag);
+}
+
+/* The ring is round, so turning the whole sign lets the tag slide along it */
+.logoSign {
+  transform-origin: 70px 70px;
+}
+
+.markSign {
+  transform-origin: 41.99px 41.99px;
+}
+
+a:hover > .logo .logoSign,
+a:focus-visible > .logo .logoSign {
+  animation: tagSwing 1.2s var(--ease);
+}
+
+@keyframes tagSwing {
+  30% {
+    transform: rotate(64deg);
+  }
+
+  56% {
+    transform: rotate(-9deg);
+  }
+
+  78% {
+    transform: rotate(5deg);
+  }
+}

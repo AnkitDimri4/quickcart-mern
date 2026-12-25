@@ -5,6 +5,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import Logo from "../Logo";
 import UserOptions from "./UserOptions";
 import "./Header.css";
 
@@ -30,7 +31,7 @@ const Header = () => {
     <header className="siteHeader">
       <div className="wrap headerRow">
         <Link to="/" className="wordmark" aria-label="QuickCart, home">
-          QuickCart
+          <Logo />
         </Link>
 
         <nav id="siteNav" className={open ? "siteNav open" : "siteNav"} aria-label="Main">

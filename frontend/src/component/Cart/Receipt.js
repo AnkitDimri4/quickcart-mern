@@ -1,5 +1,6 @@
 import React from "react";
 import { choiceText, lineKey, rupees } from "../../utils/catalog";
+import Logo from "../layout/Logo";
 import "./Receipt.css";
 
 const clock = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -8,7 +9,9 @@ const clock = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle:
 const Receipt = ({ items, sums, date, paid, children }) => (
   <aside className="counter" aria-label="Receipt">
     <div className="receipt">
-      <p className="receiptName">QuickCart</p>
+      <p className="receiptName">
+        <Logo />
+      </p>
       <p className="receiptDate">{clock.format(date ? new Date(date) : new Date())}</p>
       <dl>
         {items.map((item) => (

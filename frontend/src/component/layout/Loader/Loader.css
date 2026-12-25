@@ -9,22 +9,18 @@
   text-align: center;
 }
 
-/* A price tag swinging on its string */
-.loading .priceTag {
-  padding: 9px 18px 9px 34px;
-  background: radial-gradient(circle at 17px 50%, transparent 4px, var(--tag) 4.6px);
-  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
-  font-size: 1.5rem;
-  transform-origin: 17px 50%;
-  animation: swing 0.95s ease-in-out infinite alternate;
+/* The tag of the logo runs around its ring */
+.loading .logo {
+  width: 104px;
+  color: var(--text);
 }
 
-@keyframes swing {
-  from {
-    transform: rotate(-13deg);
-  }
+.loading .markSign {
+  animation: tagRound 1.5s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
 
+@keyframes tagRound {
   to {
-    transform: rotate(13deg);
+    transform: rotate(360deg);
   }
 }
