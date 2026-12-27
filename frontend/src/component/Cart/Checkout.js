@@ -1,5 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
 import totals from "../../utils/totals";
 import Receipt from "./Receipt";
 import Title from "../layout/Title";
@@ -12,7 +13,12 @@ const STEPS = ["Address", "Check", "Pay"];
 const LOOKS = ["label", "checked", "card"];
 
 const Checkout = ({ step, title, action, children }) => {
-  const { cartItems } = useSelector((state) => state.cart);
+  const { cartItems, shippingInfo } = useSelector((state) => state.cart);
+
+  // Nothing to pay for, or nowhere to send it
+  if (!cartItems.length) return <Navigate to="/cart" replace />;
+  if (step > 0 && !shippingInfo.address) return <Navigate to="/shipping" replace />;
+
   return (
     <div className="counterPage">
       <div className="counterMain">

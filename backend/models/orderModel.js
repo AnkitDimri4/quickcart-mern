@@ -1,7 +1,12 @@
 const mongoose = require("mongoose");
 const { ORDER_STATUSES } = require("../utils/catalog");
 
-const text = (maxLength) => ({ type: String, required: true, trim: true, maxLength });
+const text = (maxLength) => ({
+  type: String,
+  required: [true, "Please fill in your whole address and phone number"],
+  trim: true,
+  maxLength: [maxLength, `Please keep each part of the address under ${maxLength + 1} characters`],
+});
 const money = { type: Number, required: true, default: 0, min: 0 };
 
 const orderSchema = new mongoose.Schema(
@@ -9,7 +14,7 @@ const orderSchema = new mongoose.Schema(
     shippingInfo: {
       address: text(300),
       city: text(100),
-      state: text(100),
+      state: { ...text(100), required: false }, // some countries have none
       country: text(100),
       // Text, not numbers: codes and phone numbers can start with 0 or +
       pinCode: { ...text(12), match: [/^[A-Za-z0-9 -]{3,12}$/, "Please enter a valid PIN code"] },
@@ -55,5 +60,6 @@ const orderSchema = new mongoose.Schema(
 
 orderSchema.index({ user: 1, createdAt: -1 }); // a customer's own orders, newest first
 orderSchema.index({ orderStatus: 1, createdAt: -1 });
+orderSchema.index({ "paymentInfo.id": 1 }, { unique: true }); // one payment, one order
 
 module.exports = mongoose.model("Order", orderSchema);

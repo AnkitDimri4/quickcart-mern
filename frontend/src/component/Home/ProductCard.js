@@ -56,7 +56,7 @@ const ProductCard = ({ product, large }) => {
           className="cardAdd"
           disabled={soldOut}
           aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to your cart`}
-          onClick={() => addToCart(product)}
+          onClick={() => addToCart(product, 1, { color: colors[0]?.name })}
         >
           {soldOut ? "Sold out" : <AddIcon />}
         </button>

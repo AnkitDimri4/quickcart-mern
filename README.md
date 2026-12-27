@@ -161,9 +161,15 @@ Redux Global State Update
 
 ## Payment Integration
 
-* Stripe Checkout System
-* Secure Payment Processing
-* Order Confirmation System
+Paying is by card, with Stripe. The server never trusts the page with money:
+
+* The page says which products, how many, and which size and colour. The server looks up the prices, works out the total itself and checks the stock and the address, all before the card is charged.
+* If a price has changed since something went into the basket, nothing is charged. The customer goes back to the basket and sees the new price.
+* An order is only saved after the server has asked Stripe whether it's paid, and only for the customer who paid. What was bought is read from the payment, not from the page.
+* One payment makes one order. If the connection drops after paying, the payment page finishes the order later without charging again.
+* What was bought then leaves the basket.
+
+The code is in `backend/utils/checkout.js`, `backend/controllers/paymentController.js`, `backend/controllers/orderController.js` and `frontend/src/component/Cart/Payment.js`.
 
 ---
 

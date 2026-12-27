@@ -3,6 +3,7 @@ import {
   REMOVE_CART_ITEM,
   SAVE_SHIPPING_INFO,
 } from "../constants/cartConstants";
+import { CREATE_ORDER_SUCCESS } from "../constants/orderConstants";
 import { sameLine } from "../utils/catalog";
 
 export const cartReducer = (
@@ -33,6 +34,13 @@ export const cartReducer = (
       return {
         ...state,
         cartItems: state.cartItems.filter((i) => !sameLine(i, action.payload)),
+      };
+
+    // What was bought leaves the basket
+    case CREATE_ORDER_SUCCESS:
+      return {
+        ...state,
+        cartItems: state.cartItems.filter((i) => !action.payload.orderItems.some((bought) => sameLine(i, bought))),
       };
 
     case SAVE_SHIPPING_INFO:

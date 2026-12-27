@@ -6,6 +6,7 @@ const sendToken = require("../utils/jwtToken");
 const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
 const cloudinary = require("cloudinary");
+const { siteOf } = require("../utils/site");
 
 const NO_PICTURE = "default_avatar"; // the page shows its own placeholder for these
 
@@ -106,16 +107,14 @@ exports.forgotPassword = catchAsyncErrors(async (req, res, next) => {
 
   await user.save({ validateBeforeSave: false });
 
-  const resetPasswordUrl = `${req.protocol}://${req.get(
-    "host"
-  )}/password/reset/${resetToken}`;
+  const resetPasswordUrl = `${siteOf(req)}/password/reset/${resetToken}`;
 
-  const message = `Your password reset token is :- \n\n ${resetPasswordUrl} \n\nIf you have not requested this email then, please ignore it.`;
+  const message = `Open this link within 15 minutes to choose a new password for your QuickCart account:\n\n${resetPasswordUrl}\n\nIf you didn't ask for this, you don't have to do anything.`;
 
   try {
     await sendEmail({
       email: user.email,
-      subject: `Ecommerce Password Recovery`,
+      subject: "Choose a new QuickCart password",
       message,
     });
 

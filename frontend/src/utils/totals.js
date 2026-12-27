@@ -1,4 +1,5 @@
-// What an order costs: 18% GST, and free shipping over 1,000 rupees
+// What an order costs: 18% GST, and free shipping over 1,000 rupees. This is what the page shows. The server works out
+// the same sums itself and charges those (backend/utils/checkout.js), so change both together.
 export const FREE_OVER = 1000;
 
 const totals = (items) => {
