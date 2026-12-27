@@ -80,7 +80,7 @@ const PARTS = {
   ),
 };
 
-const BY_LETTER = ["bubble", "built", "packed", "paper", "keys", "dots"];
+const BY_LETTER = ["bubble", "packed", "paper", "keys", "dots"];
 const HANGS = ["door", "door-back", "badge"]; // the whole sign swings
 const IN_THE_SUN = ["block", "wall"];
 
@@ -129,7 +129,7 @@ const Title = ({ look = "block", edge, tag, below, children }) => {
           className="letter"
           data-letter={letter}
           data-sway={look === "paper" ? "" : undefined}
-          style={{ "--i": i, "--done": Math.min(1, Math.max(0.04, 1.4 - (1.5 * i) / letters)).toFixed(2) }}
+          style={{ "--i": i }}
         >
           {letter}
         </i>

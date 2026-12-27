@@ -1,29 +1,13 @@
-.aboutPage {
-  padding-top: 44px;
-}
-
-.aboutTop {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  align-items: end;
-  gap: 32px 64px;
-}
-
-.aboutTop .shopTitle {
-  max-width: 9ch;
-}
-
-.aboutLead {
-  max-width: 50ch;
-  font-size: 1.15rem;
+.aboutNight {
+  margin-top: calc(-1 * var(--head)); /* the header lies over it */
+  background: var(--night);
+  color: #fffdf6;
 }
 
 .aboutWindow {
   position: relative;
-  margin: 56px 0 72px;
+  margin: 0 0 72px;
   overflow: hidden;
-  background: var(--night);
-  color: #fffdf6;
 }
 
 .apart {
@@ -51,45 +35,6 @@
 .aboutWindow p {
   max-width: 34ch;
   margin-top: 18px;
-}
-
-/* Big names on the left, their detail on the right, a rule between rows */
-.ruledList {
-  border-bottom: 1px solid var(--text);
-}
-
-.ruledList > * {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 4px 48px;
-  padding: 16px 0 18px;
-  border-top: 1px solid var(--text);
-  text-decoration: none;
-}
-
-.ruledList dt,
-.ruledList strong {
-  font: 820 clamp(2.5rem, 5.8vw, 5.2rem)/0.95 var(--display);
-  font-stretch: 66%;
-  letter-spacing: -0.015em;
-}
-
-.ruledList dd,
-.ruledList span {
-  margin: 0;
-  font-size: 1.08rem;
-  overflow-wrap: anywhere;
-}
-
-.ruledList a {
-  transition: background 0.25s, padding 0.45s var(--ease);
-}
-
-.ruledList a:hover,
-.ruledList a:focus-visible {
-  padding-inline: 22px;
-  background: var(--tag);
 }
 
 .aboutCredits {
@@ -122,10 +67,6 @@
 }
 
 @media (max-width: 860px) {
-  .aboutTop {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .apart {
     height: 104vw;
     margin-left: 0;
@@ -134,11 +75,5 @@
   .aboutWindow figcaption {
     position: static;
     padding-bottom: 40px;
-  }
-}
-
-@media (max-width: 640px) {
-  .ruledList > * {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

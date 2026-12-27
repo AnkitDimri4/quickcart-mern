@@ -105,7 +105,7 @@ one**. `<Title look="board">Your orders</Title>` makes it. All of them are in `l
 | `lit` | Collections, page not found | Lit capitals that switch on word by word. On the page that doesn't exist, the last word goes out for a moment |
 | `neon` | Order placed | A thin green neon tube |
 | `bubble` | Contact | A yellow speech bubble whose letters wave |
-| `built` | About | From a drawing on the left to finished letters |
+| A picture, no `look` | About | Letters on the roof of the open shop, while a crane lowers the full stop |
 | `packed`, `moving`, `stamped` | One order: being packed, on its way, delivered | Stencil on a cardboard box, letters in a hurry, a worn stamp |
 | `label`, `checked`, `card` | Checkout: address, check, pay | A parcel label, a yellow marker, a bank card |
 | `paper` | Saved | Letters cut out of coloured paper. They swing when you brush past |
@@ -115,6 +115,11 @@ one**. `<Title look="board">Your orders</Title>` makes it. All of them are in `l
 | `fob` | Forgotten password | A key with a hotel's tag |
 | `dots` | New password | A password field that shows what's typed |
 | `lens` | Search | A magnifying glass that follows the pointer |
+
+**The open shop (About).** The house stands there with its front taken off. While you scroll, the camera goes into the
+shop, the checkout, the account room and the back office, and the other rooms go dark. `OpenShop.js` only picks the room;
+CSS moves one picture, so it stays smooth. The rooms and the roof letters are 3D pictures in `public/shop/open`, with a
+second set of letters for upright screens. With animations off, the camera is simply there.
 
 The back office has no signs yet. It's the room behind the shop, and work comes first there.
 

@@ -22,7 +22,7 @@ const Contact = () => (
     </div>
     <div className="contactWays">
       <Title look="bubble">Say hello.</Title>
-      <p className="aboutLead">
+      <p className="contactLead">
         Questions about QuickCart, or a shop of your own to build? Email is the quickest way to reach me.
       </p>
       <div className="ruledList">
