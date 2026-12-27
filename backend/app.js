@@ -7,6 +7,7 @@ const fileUpload = require("express-fileupload");
 require("dotenv").config();
 
 const errorMiddleware = require("./middleware/error");
+const { SITES } = require("./utils/site");
 
 const app = express();
 
@@ -15,14 +16,9 @@ app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(fileUpload());
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://quickcart-mern.vercel.app"
-];
-
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: SITES,
     credentials: true,
   })
 );
