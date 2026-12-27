@@ -3,30 +3,47 @@ const Product = require("../models/productModel");
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const { ORDER_STATUSES } = require("../utils/catalog");
+const stripe = require("../utils/stripe");
+const { totals, fromNotes } = require("../utils/checkout");
 
-// Create new Order
-exports.newOrder = catchAsyncErrors(async (req, res, next) => {
-  const {
-    shippingInfo,
-    orderItems,
-    paymentInfo,
-    itemsPrice,
-    taxPrice,
-    shippingPrice,
-    totalPrice,
-  } = req.body;
+// Asks Stripe about a payment. The page can say anything, Stripe can't be talked into it.
+const getPayment = async (id, user) => {
+  if (!/^pi_\w+$/.test(id)) throw new ErrorHander("An order can only be saved once it's paid", 400);
 
-  const order = await Order.create({
-    shippingInfo,
-    orderItems,
-    paymentInfo,
-    itemsPrice,
-    taxPrice,
-    shippingPrice,
-    totalPrice,
-    paidAt: Date.now(),
-    user: req.user._id,
+  const payment = await stripe.paymentIntents.retrieve(id).catch((err) => {
+    if (err.statusCode === 404) return null;
+    throw err;
   });
+  // The same answer for a missing payment and for somebody else's
+  if (payment?.metadata.user !== user.id) throw new ErrorHander("We can't find this payment", 404);
+  if (payment.status !== "succeeded") throw new ErrorHander("This payment hasn't gone through", 402);
+  return payment;
+};
+
+// Save the order for a payment. What was bought and what it cost are read from the payment, not from the page.
+// Asking again with the same payment gives the same order.
+exports.newOrder = catchAsyncErrors(async (req, res, next) => {
+  const { shippingInfo, paymentInfo } = req.body;
+  const { id, status, metadata, created } = await getPayment(String(paymentInfo?.id), req.user);
+  const findOrder = () => Order.findOne({ "paymentInfo.id": id });
+
+  let order = await findOrder();
+  if (!order) {
+    const orderItems = fromNotes(metadata);
+    try {
+      order = await Order.create({
+        shippingInfo,
+        orderItems,
+        ...totals(orderItems),
+        paymentInfo: { id, status },
+        paidAt: created * 1000, // Stripe counts in seconds
+        user: req.user._id,
+      });
+    } catch (err) {
+      if (err.code !== 11000) throw err;
+      order = await findOrder(); // two requests at the same moment, and the other one was first
+    }
+  }
 
   res.status(201).json({
     success: true,

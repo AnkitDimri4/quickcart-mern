@@ -1,7 +1,5 @@
 import {
-  CREATE_ORDER_REQUEST,
   CREATE_ORDER_SUCCESS,
-  CREATE_ORDER_FAIL,
   MY_ORDERS_REQUEST,
   MY_ORDERS_SUCCESS,
   MY_ORDERS_FAIL,
@@ -22,25 +20,12 @@ import {
 
 import axios from "../axiosIn";
 
-// Create Order
-export const createOrder = (order) => async (dispatch) => {
-  try {
-    dispatch({ type: CREATE_ORDER_REQUEST });
+// Saves the order for a payment. One payment makes one order, so asking twice is safe.
+export const createOrder = (order) => async (dispatch, getState) => {
+  const { data } = await axios.post("/api/v1/order/new", order);
 
-    const config = {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    };
-    const { data } = await axios.post("/api/v1/order/new", order, config);
-
-    dispatch({ type: CREATE_ORDER_SUCCESS, payload: data });
-  } catch (error) {
-    dispatch({
-      type: CREATE_ORDER_FAIL,
-      payload: error.response?.data?.message || error.message || "Server Error",
-    });
-  }
+  dispatch({ type: CREATE_ORDER_SUCCESS, payload: data.order });
+  localStorage.setItem("cartItems", JSON.stringify(getState().cart.cartItems));
 };
 
 // My Orders

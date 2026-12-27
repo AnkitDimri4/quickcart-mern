@@ -10,6 +10,11 @@ module.exports = (err, req, res, next) => {
     err = new ErrorHandler(message, 400);
   }
 
+  // Something is missing or wrong in what was sent: say the first thing, as it's written in the model
+  if (err.name === "ValidationError") {
+    err = new ErrorHandler(Object.values(err.errors)[0].message, 400);
+  }
+
   // Mongoose duplicate key error
   if (err.code === 11000) {
     const message = `Duplicate ${Object.keys(err.keyValue)} Entered`;

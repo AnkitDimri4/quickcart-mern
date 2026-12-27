@@ -39,6 +39,22 @@ export const removeItemsFromCart = (line) => async (dispatch, getState) => {
   localStorage.setItem("cartItems", JSON.stringify(getState().cart.cartItems));
 };
 
+// Asks the shop again about everything in the basket: a price or the stock may have changed since it went in. What
+// isn't sold any more comes out, and this gives back the names.
+export const refreshCart = () => async (dispatch, getState) => {
+  const gone = [];
+  await Promise.all(
+    getState().cart.cartItems.map((item) =>
+      dispatch(addItemsToCart(item.product, item.quantity, item)).catch((err) => {
+        if (err.response?.status !== 404) throw err;
+        dispatch(removeItemsFromCart(item));
+        gone.push(item.name);
+      })
+    )
+  );
+  return gone;
+};
+
 // SAVE SHIPPING INFO
 export const saveShippingInfo = (data) => async (dispatch) => {
   dispatch({
