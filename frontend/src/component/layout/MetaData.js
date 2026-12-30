@@ -1,12 +1,11 @@
-import React from "react";
-import Helmet from "react-helmet";
+import { useEffect } from "react";
 
+// The words on the browser's tab
 const MetaData = ({ title }) => {
-  return (
-    <Helmet>
-      <title>{title}</title>
-    </Helmet>
-  );
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+  return null;
 };
 
 export default MetaData;

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import FormArt from "../layout/FormArt";
 import Title from "../layout/Title";
 import MetaData from "../layout/MetaData";
+import { TextField } from "../User/Fields";
 
 const Search = () => {
   const [keyword, setKeyword] = useState("");
@@ -21,15 +22,14 @@ const Search = () => {
       <div className="formCard">
         <Title look="lens">Search the shop</Title>
         <form className="form" onSubmit={search}>
-          <div>
-            <input
-              type="search"
-              placeholder="Laptop, shoes, Nimbus"
-              aria-label="Search products"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-            />
-          </div>
+          <TextField
+            label="What are you looking for?"
+            type="search"
+            placeholder="Laptop, shoes, Nimbus"
+            required={false}
+            value={keyword}
+            onChange={setKeyword}
+          />
           <button type="submit" className="btn">
             Search
           </button>

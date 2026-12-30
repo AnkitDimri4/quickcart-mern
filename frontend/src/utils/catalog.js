@@ -39,5 +39,10 @@ export const smallPhoto = (url = "") =>
     ? url.replace("/shop/", "/shop/small/")
     : url.replace("/image/upload/", "/image/upload/c_fill,w_200,h_250/");
 
+// Countries are kept as two letters, the way Stripe wants them
+const countries = new Intl.DisplayNames(["en"], { type: "region" });
+export const addressLine = ({ address, city, state, pinCode, country } = {}) =>
+  [address, city, state, pinCode, /^[A-Z]{2}$/.test(country) ? countries.of(country) : country].filter(Boolean).join(", ");
+
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 export const rupees = (amount) => `₹${format.format(amount || 0)}`;

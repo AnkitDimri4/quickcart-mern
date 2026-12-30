@@ -1,0 +1,248 @@
+.place {
+  --wall: #1c45b9;
+  --quiet: rgba(255, 255, 255, 0.86);
+  --rule: rgba(255, 255, 255, 0.55);
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  min-height: calc(100vh - var(--head));
+  background: var(--wall);
+  color: #fff;
+}
+
+.at-keys {
+  --wall: #c32a05;
+  --quiet: #fff;
+}
+
+.at-door {
+  --wall: #1c3d2f;
+}
+
+.at-keyboard,
+.at-badge {
+  --wall: #e15a2b;
+  --quiet: var(--text);
+  --rule: rgba(20, 23, 28, 0.6);
+  color: var(--text);
+}
+
+.at-badge {
+  --wall: #a9c9b8;
+}
+
+.placeArt {
+  position: sticky;
+  top: var(--head);
+  grid-area: 1 / 1 / 2 / 3;
+  height: min(100vh - var(--head), 60vw); /* in a tall window it would grow into the form */
+  container-type: size;
+  overflow: hidden;
+}
+
+/* The lamp shines brightly on this wall, so it's a little darker under the words */
+.at-lock .placeArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--wall) 65%, transparent) 64%);
+}
+
+/* The picture covers the place, and the thing on it stays in the middle of the left side. Everything laid on the picture
+   is measured in % of it, so it stays where it belongs. */
+.stage {
+  --w: max(100cqw, 177.78cqh);
+  position: absolute;
+  top: 50%;
+  left: max(100cqw - var(--w), min(0px, 26cqw - 0.28 * var(--w)));
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+  container-type: inline-size;
+}
+
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.placeForm {
+  position: relative;
+  grid-area: 1 / 2;
+  align-self: center;
+  width: min(440px, 100% - 72px);
+  margin: 56px auto;
+}
+
+.placeLead {
+  margin: 0 0 38px;
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  font-weight: 560;
+  font-stretch: 88%;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.placeHint {
+  margin: -26px 0 36px;
+}
+
+.place .btn {
+  margin-top: 6px;
+}
+
+.place:not(.at-keyboard, .at-badge) .btn {
+  background: #fff;
+  color: var(--text);
+}
+
+.place:not(.at-keyboard, .at-badge) .btn:hover:not(:disabled) {
+  background: var(--tag);
+}
+
+.place .btn:disabled {
+  opacity: 0.7;
+}
+
+.place .form a,
+.textButton {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---- Sign in: the sign on the shop's door. The other side says something else, so it turns round ---- */
+.doorHook {
+  position: absolute;
+  inset: 0;
+  transform-origin: 28% 16%;
+  perspective: 110cqw;
+  perspective-origin: 28% 50%;
+}
+
+.doorSign {
+  position: absolute;
+  inset: 0;
+  transform-origin: 28% 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease);
+}
+
+.doorSign.turned,
+.doorSign .otherSide {
+  transform: rotateY(180deg);
+}
+
+.doorSign img {
+  transform-origin: 28% 50%;
+  backface-visibility: hidden;
+}
+
+/* ---- New password: a lamp for each of the first eight characters, and a bow that sinks in ---- */
+.lockBow {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--rise) * -13.3%));
+  transition: transform 0.6s var(--ease);
+}
+
+.lockBow.shut {
+  transition: transform 0.22s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+.lamp {
+  position: absolute;
+  top: 86.05%;
+  left: calc(16.1% + var(--i) * 3.216%);
+  width: 1.62%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(#f6ffe8 12%, #7bf0a0 40%, #1fa35f);
+  box-shadow: 0 0 0.9cqw #6dffa0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.lamp.on {
+  opacity: 1;
+}
+
+/* ---- Your profile: a badge with the photo and the name from the form ---- */
+.badgeStrap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 28% -8%;
+}
+
+.stage .badgePhoto {
+  inset: 47.6% auto auto 28%;
+  width: 16%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 3%;
+  object-fit: cover;
+}
+
+.badgeName {
+  position: absolute;
+  top: 84.6%;
+  left: 28%;
+  width: 28%;
+  translate: -50% -50%;
+  color: #14171c;
+  font-size: clamp(1.5cqw, 46cqw / var(--letters), 3.7cqw);
+  font-weight: 820;
+  font-stretch: 72%;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Where the picture ends above the foot of the page, it runs on into the wall */
+@media (max-width: 860px), (max-aspect-ratio: 8 / 5) {
+  .placeArt {
+    -webkit-mask-image: linear-gradient(#000 84%, transparent);
+    mask-image: linear-gradient(#000 84%, transparent);
+  }
+}
+
+@media (max-width: 860px) {
+  .place {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .placeArt {
+    position: relative;
+    top: 0;
+    grid-area: auto;
+    height: clamp(80vw, 42vh, 100vw);
+  }
+
+  /* Wide enough for the thing on it to stand in the middle */
+  .stage {
+    --w: max(178.6cqw, 177.78cqh);
+    left: calc(50cqw - 0.28 * var(--w));
+  }
+
+  .placeForm {
+    grid-area: auto;
+    align-self: start;
+    width: calc(100% - 40px);
+    margin: 14px auto 64px;
+  }
+
+  .placeLead {
+    margin-bottom: 30px;
+  }
+}

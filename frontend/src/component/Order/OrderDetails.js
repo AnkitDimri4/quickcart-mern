@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { clearErrors, getOrderDetails } from "../../actions/orderAction";
-import { choiceText, lineKey } from "../../utils/catalog";
+import { addressLine, choiceText, lineKey } from "../../utils/catalog";
 import Receipt from "../Cart/Receipt";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
@@ -32,7 +32,6 @@ const OrderDetails = () => {
   if (loading || order?._id !== id) return <Loader />;
 
   const { orderItems, orderStatus, shippingInfo = {}, user, paymentInfo, createdAt } = order;
-  const { address, city, state, pinCode, country, phoneNo } = shippingInfo;
   const step = Math.max(0, STEPS.indexOf(orderStatus));
 
   return (
@@ -65,11 +64,11 @@ const OrderDetails = () => {
           </div>
           <div>
             <dt>Address</dt>
-            <dd>{[address, city, state, pinCode, country].filter(Boolean).join(", ")}</dd>
+            <dd>{addressLine(shippingInfo)}</dd>
           </div>
           <div>
             <dt>Phone</dt>
-            <dd>{phoneNo}</dd>
+            <dd>{shippingInfo.phoneNo}</dd>
           </div>
           <div>
             <dt>Order number</dt>

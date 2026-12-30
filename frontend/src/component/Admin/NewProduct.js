@@ -18,6 +18,7 @@ import { NEW_PRODUCT_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
+import { readPicture } from "../../utils/picture";
 
 const NewProduct = () => {
   const dispatch = useDispatch();
@@ -65,22 +66,19 @@ const NewProduct = () => {
     dispatch(createProduct(myForm));
   };
 
-  const createProductImagesChange = (e) => {
+  const createProductImagesChange = async (e) => {
     const files = Array.from(e.target.files);
 
     setImages([]);
     setImagesPreview([]);
 
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (reader.readyState === 2) {
-          setImagesPreview((old) => [...old, reader.result]);
-          setImages((old) => [...old, reader.result]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    try {
+      const pictures = await Promise.all(files.map((file) => readPicture(file, 1600)));
+      setImages(pictures);
+      setImagesPreview(pictures);
+    } catch (err) {
+      toast.error(err.message);
+    }
   };
 
   return (

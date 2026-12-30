@@ -19,6 +19,12 @@ const Header = () => {
   const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = ({ key }) => key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   const search = (e) => {
     e.preventDefault();
@@ -34,7 +40,10 @@ const Header = () => {
           <Logo />
         </Link>
 
-        <nav id="siteNav" className={open ? "siteNav open" : "siteNav"} aria-label="Main">
+        <nav id="siteNav" className={open ? "siteNav open" : "siteNav"}
+          aria-label="Main"
+          onClick={(e) => e.target.closest("a") && setOpen(false)} // also when it leads to the page you're on
+        >
           <NavLink to="/products">Shop</NavLink>
           <NavLink to="/collections">Collections</NavLink>
           <NavLink to="/about">About</NavLink>

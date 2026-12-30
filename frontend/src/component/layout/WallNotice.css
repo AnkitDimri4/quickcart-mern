@@ -34,7 +34,24 @@
   outline-color: var(--tag);
 }
 
+/* Dark letters on coloured paper; the black sheet would vanish on the wall, so that one is white here */
+.wallNotice .look-paper .letter {
+  color: #14171c;
+}
+
+.wallNotice .look-paper .letter:nth-child(5n + 3) {
+  --sheet: #fffdf6;
+}
+
+/* Cut-out letters are taller than every other title: any larger and the button leaves the page */
+@media (min-width: 861px) {
+  .wallNotice .look-paper {
+    max-width: 9em;
+    font-size: min(8vw, 13.5vh, 6.5rem);
+  }
+}
+
 /* These pages run straight into the footer */
-main:has(.wallNotice, .counterPage, .formPage) + .siteFooter {
+main:has(.wallNotice, .counterPage, .formPage, .place) + .siteFooter {
   margin-top: 0;
 }

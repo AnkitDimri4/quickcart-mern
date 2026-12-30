@@ -13,12 +13,12 @@ import {
 
 import {
   allUsersReducer,
-  forgotPasswordReducer,
   profileReducer,
   userDetailsReducer,
   userReducer,
 } from "./reducers/userReducer";
 
+import { LOAD_USER_FAIL, LOGOUT_SUCCESS } from "./constants/userConstants";
 import { cartReducer } from "./reducers/cartReducer";
 import { savedReducer } from "./reducers/savedReducer";
 import {
@@ -34,7 +34,6 @@ const reducer = combineReducers({
   productDetails: productDetailsReducer,
   user: userReducer,
   profile: profileReducer,
-  forgotPassword: forgotPasswordReducer,
   cart: cartReducer,
   saved: savedReducer,
   newOrder: newOrderReducer,
@@ -51,6 +50,15 @@ const reducer = combineReducers({
   review: reviewReducer,
 });
 
+// Someone who's no longer signed in leaves nothing of theirs behind: no orders, no address. Only the basket stays.
+const forgetful = (state, action) => {
+  if (![LOGOUT_SUCCESS, LOAD_USER_FAIL].includes(action.type)) return reducer(state, action);
+  const { products, productDetails, cart } = state;
+  if (action.type === LOAD_USER_FAIL) return reducer({ products, productDetails, cart }, action);
+  localStorage.removeItem("shippingInfo");
+  return reducer({ products, productDetails, cart: { ...cart, shippingInfo: {} } }, action);
+};
+
 let initialState = {
   cart: {
     cartItems: localStorage.getItem("cartItems")
@@ -65,7 +73,7 @@ let initialState = {
 const middleware = [thunk];
 
 const store = createStore(
-  reducer,
+  forgetful,
   initialState,
   composeWithDevTools(applyMiddleware(...middleware))
 );

@@ -26,6 +26,7 @@ const OrderList = () => {
   const { error: deleteError, isDeleted } = useSelector((state) => state.order);
 
   const deleteOrderHandler = (id) => {
+    if (!window.confirm("Delete this order for good? If it hasn't been sent, its things go back on the shelf.")) return;
     dispatch(deleteOrder(id));
   };
 
