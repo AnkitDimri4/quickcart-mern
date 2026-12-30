@@ -20,6 +20,17 @@ const getPayment = async (id, user) => {
   return payment;
 };
 
+// Takes what was bought out of the stock, once for every order, however often it's asked
+const takeStock = async ({ _id, orderItems }) => {
+  const { modifiedCount } = await Order.updateOne({ _id, stockTaken: { $ne: true } }, { $set: { stockTaken: true } });
+  if (!modifiedCount) return;
+  for (const { product, quantity } of orderItems) {
+    const taken = await Product.updateOne({ _id: product, Stock: { $gte: quantity } }, { $inc: { Stock: -quantity } });
+    // Two customers paid for the last one at the same moment
+    if (!taken.modifiedCount) await Product.updateOne({ _id: product }, { $set: { Stock: 0 } });
+  }
+};
+
 // Save the order for a payment. What was bought and what it cost are read from the payment, not from the page.
 // Asking again with the same payment gives the same order.
 exports.newOrder = catchAsyncErrors(async (req, res, next) => {
@@ -44,6 +55,7 @@ exports.newOrder = catchAsyncErrors(async (req, res, next) => {
       order = await findOrder(); // two requests at the same moment, and the other one was first
     }
   }
+  await takeStock(order);
 
   res.status(201).json({
     success: true,
@@ -120,7 +132,8 @@ exports.updateOrder = catchAsyncErrors(async (req, res, next) => {
   }
 
   if (req.body.status === "Shipped") {
-    await Promise.all(order.orderItems.map((o) => updateStock(o.product, o.quantity)));
+    await takeStock(order); // only does something for an order from before the stock went down at the till
+    order.stockTaken = true;
     order.shippedAt = Date.now();
   }
   order.orderStatus = req.body.status;
@@ -135,15 +148,6 @@ exports.updateOrder = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-async function updateStock(id, quantity) {
-  const product = await Product.findById(id);
-  if (!product) return; // the product was deleted after the order
-
-  product.Stock = Math.max(0, product.Stock - quantity);
-
-  await product.save({ validateBeforeSave: false });
-}
-
 // delete Order -- Admin
 exports.deleteOrder = catchAsyncErrors(async (req, res, next) => {
   const order = await Order.findById(req.params.id);
@@ -153,6 +157,12 @@ exports.deleteOrder = catchAsyncErrors(async (req, res, next) => {
   }
 
   await order.deleteOne();
+  // Nothing was sent yet, so it can be sold again
+  if (order.stockTaken && order.orderStatus === "Processing") {
+    for (const { product, quantity } of order.orderItems) {
+      await Product.updateOne({ _id: product }, { $inc: { Stock: quantity } });
+    }
+  }
 
   res.status(200).json({
     success: true,

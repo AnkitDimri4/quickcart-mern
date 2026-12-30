@@ -17,7 +17,12 @@ const orderSchema = new mongoose.Schema(
       state: { ...text(100), required: false }, // some countries have none
       country: text(100),
       // Text, not numbers: codes and phone numbers can start with 0 or +
-      pinCode: { ...text(12), match: [/^[A-Za-z0-9 -]{3,12}$/, "Please enter a valid PIN code"] },
+      pinCode: {
+        ...text(12),
+        // India always has one, other places not
+        required: [function () { return this.shippingInfo?.country === "IN"; }, "Please enter the PIN code"],
+        match: [/^[A-Za-z0-9 -]{3,12}$/, "Please enter a valid PIN code"],
+      },
       phoneNo: { ...text(16), match: [/^\+?[0-9 -]{7,16}$/, "Please enter a valid phone number"] },
     },
     // The name, price and picture are copied, so an old order still reads right after the
@@ -52,6 +57,8 @@ const orderSchema = new mongoose.Schema(
       enum: { values: ORDER_STATUSES, message: "{VALUE} isn't an order status" },
       default: "Processing",
     },
+    // Whether what was bought has been taken out of the stock. Orders from before this was kept don't say.
+    stockTaken: { type: Boolean, default: false },
     shippedAt: Date,
     deliveredAt: Date,
   },

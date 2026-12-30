@@ -3,21 +3,23 @@ const catchAsyncErrors = require("./catchAsyncErrors");
 const jwt = require("jsonwebtoken");
 const User = require("../models/userModel");
 
-// The account id in a sign-in cookie, or nothing when the cookie is missing, old or not ours
-const signedInId = (token) => {
+// What a sign-in cookie says: whose it is and since when. Nothing when it's missing, old or not ours.
+const readToken = (token) => {
   try {
-    return jwt.verify(token, process.env.JWT_SECRET).id;
+    return jwt.verify(token, process.env.JWT_SECRET);
   } catch {
-    return null;
+    return {};
   }
 };
 
 exports.isAuthenticatedUser = catchAsyncErrors(async (req, res, next) => {
-  const id = signedInId(req.cookies.token);
+  const { id, iat } = readToken(req.cookies.token);
   // No account means it was deleted while its owner was still signed in
-  const user = id && (await User.findById(id));
+  const user = id && (await User.findById(id).select("+passwordChangedAt"));
+  // A new password signs everyone out who came in with the old one. The cookie counts in seconds.
+  const isOld = user?.passwordChangedAt && iat < Math.floor(user.passwordChangedAt / 1000);
 
-  if (!user) {
+  if (!user || isOld) {
     return res.status(401).json({
       success: false,
       message: "Please Login to access this resource",

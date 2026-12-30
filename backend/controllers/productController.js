@@ -2,7 +2,8 @@ const Product = require("../models/productModel");
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
-const cloudinary = require("cloudinary");
+const Collection = require("../models/collectionModel");
+const { isPicture, savePicture, removePictures } = require("../utils/pictures");
 const { CATEGORIES } = require("../utils/catalog");
 const { addMissingSamples } = require("../seed");
 
@@ -32,41 +33,47 @@ const readLists = (body) => {
   }
 };
 
-// A sample's picture is a file on this server, so there's nothing to remove from Cloudinary
-const removePictures = async ({ images }) => {
-  for (const { public_id } of images) {
-    if (!public_id.startsWith("samples/")) await cloudinary.v2.uploader.destroy(public_id);
+// Only these can be set, whatever else a request holds
+const FIELDS = ["name", "brand", "description", "highlights", "specs", "price", "oldPrice", "category", "Stock", "colors", "tags", "sizes", "accent", "featured", "turn"];
+const readFields = (body) => {
+  readLists(body);
+  return Object.fromEntries(FIELDS.filter((field) => body[field] !== undefined).map((field) => [field, body[field]]));
+};
+
+// The pictures of a product in the order they were sent. One it already has is sent as its address and stays; a new one
+// is uploaded. When one of them can't be, the ones before it are taken away again.
+const readPictures = async (sent, old = []) => {
+  const wanted = [].concat(sent).map((picture) => old.find(({ url }) => url === picture) || picture);
+  if (!wanted.every((picture) => picture.url || isPicture(picture))) {
+    throw new ErrorHander("One of these files isn't a picture the shop can show. Try a JPG or a PNG.", 400);
+  }
+  const added = [];
+  try {
+    const pictures = [];
+    for (const picture of wanted) {
+      if (!picture.url) added.push(await savePicture(picture, { folder: "products" }));
+      pictures.push(picture.url ? picture : added[added.length - 1]);
+    }
+    return { pictures, added };
+  } catch (error) {
+    await removePictures(added);
+    throw error;
   }
 };
 
 // Create Product -- Admin
 exports.createProduct = catchAsyncErrors(async (req, res, next) => {
-  let images = [];
+  const sent = [].concat(req.body.images || []);
+  const product = new Product({
+    ...readFields(req.body),
+    user: req.user.id,
+    images: sent.map(() => ({ public_id: "to come", url: "to come" })),
+  });
+  // Checked before anything is uploaded, so a mistake in the form leaves no pictures behind
+  await product.validate();
 
-  if (typeof req.body.images === "string") {
-    images.push(req.body.images);
-  } else {
-    images = req.body.images || [];
-  }
-
-  const imagesLinks = [];
-
-  for (let i = 0; i < images.length; i++) {
-    const result = await cloudinary.v2.uploader.upload(images[i], {
-      folder: "products",
-    });
-
-    imagesLinks.push({
-      public_id: result.public_id,
-      url: result.secure_url,
-    });
-  }
-
-  readLists(req.body);
-  req.body.images = imagesLinks;
-  req.body.user = req.user.id;
-
-  const product = await Product.create(req.body);
+  product.images = (await readPictures(sent)).pictures;
+  await product.save();
 
   res.status(201).json({
     success: true,
@@ -131,7 +138,7 @@ exports.addSamples = catchAsyncErrors(async (req, res, next) => {
 
 // Get All Product (Admin)
 exports.getAdminProducts = catchAsyncErrors(async (req, res, next) => {
-  const products = await Product.find();
+  const products = await Product.find().sort({ createdAt: -1, _id: 1 }).select("-reviews");
 
   res.status(200).json({
     success: true,
@@ -153,49 +160,24 @@ exports.getProductDetails = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+const findProduct = async (id) => {
+  const product = await Product.findById(id);
+  if (!product) throw new ErrorHander("Product not found", 404);
+  return product;
+};
+
 // Update Product -- Admin
-
 exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
-  let product = await Product.findById(req.params.id);
+  const product = await findProduct(req.params.id);
+  product.set(readFields(req.body));
+  await product.validate();
 
-  if (!product) {
-    return next(new ErrorHander("Product not found", 404));
-  }
-
-  // Images Start Here
-  let images = [];
-
-  if (typeof req.body.images === "string") {
-    images.push(req.body.images);
-  } else {
-    images = req.body.images;
-  }
-
-  if (images !== undefined) {
-    // Deleting Images From Cloudinary
-    await removePictures(product);
-
-    const imagesLinks = [];
-
-    for (let i = 0; i < images.length; i++) {
-      const result = await cloudinary.v2.uploader.upload(images[i], {
-        folder: "products",
-      });
-
-      imagesLinks.push({
-        public_id: result.public_id,
-        url: result.secure_url,
-      });
-    }
-
-    req.body.images = imagesLinks;
-  }
-
-  readLists(req.body);
-  product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-    returnDocument: "after",
-    runValidators: true,
-  });
+  // Without pictures in the request, the product keeps the ones it has. The old ones only go once the new ones are saved.
+  const old = product.images.map(({ public_id, url, _id }) => ({ public_id, url, _id }));
+  if (req.body.images !== undefined) product.images = (await readPictures(req.body.images, old)).pictures;
+  await product.save();
+  const kept = new Set(product.images.map(({ public_id }) => public_id));
+  await removePictures(old.filter(({ public_id }) => !kept.has(public_id)));
 
   res.status(200).json({
     success: true,
@@ -204,18 +186,11 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
 });
 
 // Delete Product
-
 exports.deleteProduct = catchAsyncErrors(async (req, res, next) => {
-  const product = await Product.findById(req.params.id);
-
-  if (!product) {
-    return next(new ErrorHander("Product not found", 404));
-  }
-
-  // Deleting Images From Cloudinary
-  await removePictures(product);
-
+  const product = await findProduct(req.params.id);
   await product.deleteOne();
+  await Collection.updateMany({ products: product._id }, { $pull: { products: product._id } });
+  await removePictures(product.images);
 
   res.status(200).json({
     success: true,
