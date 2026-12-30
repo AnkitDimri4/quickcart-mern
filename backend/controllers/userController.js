@@ -62,7 +62,7 @@ exports.logout = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-// Forgot Password. The answer is the same whether there's an account or not, so nobody can find out who shops here.
+// Forgot Password. The answer is the same whether there's an account or not, so this form doesn't tell who shops here.
 exports.forgotPassword = catchAsyncErrors(async (req, res, next) => {
   const email = emailOf(req.body.email);
   const mailbox = `mail ${email}`;

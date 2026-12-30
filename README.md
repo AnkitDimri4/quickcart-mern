@@ -74,7 +74,7 @@
 ###  Backend Features
 
 * Signing out clears the cookie, and a new password signs out every other device
-* Ten wrong passwords close an account for 15 minutes, and nobody can find out who has one
+* After ten wrong passwords from one place, an account is closed there for 15 minutes. The forgotten password page never says whether an email has an account
 * The stock goes down when an order is paid, once, and comes back when an unsent order is deleted
 * REST API Development using Express.js
 * MongoDB Database Integration using Mongoose
