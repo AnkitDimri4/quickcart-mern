@@ -40,7 +40,7 @@
 }
 
 /* The lamp shines brightly on this wall, so it's a little darker under the words */
-@media (min-width: 861px) {
+@media (min-width: 861px), (min-width: 601px) and (orientation: landscape) {
   .at-lock .placeArt::after {
     content: "";
     position: absolute;
@@ -60,6 +60,16 @@
   aspect-ratio: 16 / 9;
   translate: 0 -50%;
   container-type: inline-size;
+}
+
+/* In a low, wide window the picture stays whole from top to foot. It ends on the right, where the wall takes over. */
+@container (min-aspect-ratio: 19 / 10) {
+  .stage {
+    --w: 190cqh;
+    left: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 99%);
+    mask-image: linear-gradient(90deg, #000 72%, transparent 99%);
+  }
 }
 
 .stage img {
@@ -152,7 +162,7 @@
 .lockBow {
   position: absolute;
   inset: 0;
-  transform: translateY(calc(var(--rise) * -13.3%));
+  transform: translateY(calc(var(--rise) * -20%));
   transition: transform 0.6s var(--ease);
 }
 
@@ -162,14 +172,15 @@
 
 .lamp {
   position: absolute;
-  top: 86.05%;
-  left: calc(16.1% + var(--i) * 3.216%);
-  width: 1.62%;
-  aspect-ratio: 1;
+  /* The lock is turned a little, so its lamps get closer together towards the right */
+  top: calc(86.97% - var(--i) * 0.222%);
+  left: calc(18.32% + var(--i) * 3.268% - var(--i) * var(--i) * 0.0193%);
+  width: 1.7%;
+  aspect-ratio: 0.96;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(#f6ffe8 12%, #7bf0a0 40%, #1fa35f);
-  box-shadow: 0 0 0.9cqw #6dffa0;
+  background: radial-gradient(circle at 45% 40%, #fbfff4 10%, #a8ffc6 32%, #2fe283 62%, #0d8a4d);
+  box-shadow: 0 0 0.5cqw 0.05cqw #4dffa0, 0 0 2.4cqw rgba(53, 233, 138, 0.6);
   opacity: 0;
   transition: opacity 0.25s;
 }
@@ -220,12 +231,19 @@
 
   /* The lamps are at the foot of the lock: they stay clear */
   .at-lock .placeArt {
-    -webkit-mask-image: linear-gradient(#000 95%, transparent);
-    mask-image: linear-gradient(#000 95%, transparent);
+    -webkit-mask-image: linear-gradient(#000 97%, transparent);
+    mask-image: linear-gradient(#000 97%, transparent);
   }
 }
 
-@media (max-width: 860px) {
+/* A phone held sideways: the form stands beside the picture, with a little more room */
+@media (min-width: 601px) and (max-width: 860px) and (orientation: landscape) {
+  .place {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+}
+
+@media (max-width: 600px), (max-width: 860px) and (orientation: portrait) {
   .place {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -237,10 +255,20 @@
     height: clamp(80vw, 42vh, 100vw);
   }
 
+  /* The whole lock, from its bow to its lamps, on a small phone too */
+  .at-lock .placeArt {
+    height: max(clamp(80vw, 42vh, 100vw), min(92vw, 360px));
+  }
+
   /* Wide enough for the thing on it to stand in the middle */
   .stage {
     --w: max(178.6cqw, 177.78cqh);
     left: calc(50cqw - 0.28 * var(--w));
+  }
+
+  /* The open bow stays clear of the header */
+  .lockBow {
+    transform: translateY(calc(var(--rise) * -17%));
   }
 
   .placeForm {
