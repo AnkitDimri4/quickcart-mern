@@ -1,148 +1,89 @@
-import React, { Fragment, useState } from "react";
-import "../../styles/forms.css";
-import { useSelector, useDispatch } from "react-redux";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { Country, State } from "country-state-city";
 import { saveShippingInfo } from "../../actions/cartAction";
 import MetaData from "../layout/MetaData";
-
-// MUI v5 icons
-import PinDropIcon from "@mui/icons-material/PinDrop";
-import HomeIcon from "@mui/icons-material/Home";
-import LocationCityIcon from "@mui/icons-material/LocationCity";
-import PublicIcon from "@mui/icons-material/Public";
-import PhoneIcon from "@mui/icons-material/Phone";
-import TransferWithinAStationIcon from "@mui/icons-material/TransferWithinAStation";
-
-import { Country, State } from "country-state-city";
-import { toast } from "react-toastify";
+import { addressLine } from "../../utils/catalog";
+import { ChoiceField, TextField } from "../User/Fields";
 import Checkout from "./Checkout";
-import { useNavigate } from "react-router-dom"; 
+import "../../styles/forms.css";
+
+const COUNTRIES = Country.getAllCountries().map(({ isoCode, name }) => [isoCode, name]);
+const statesOf = (country) => State.getStatesOfCountry(country);
 
 const Shipping = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate(); 
-
+  const navigate = useNavigate();
   const { shippingInfo } = useSelector((state) => state.cart);
+  const [form, setForm] = useState(() => {
+    const { address = "", city = "", state = "", country = "", pinCode = "", phoneNo = "" } = shippingInfo;
+    // An address from before states were kept by name says "UT" for Uttarakhand
+    const known = statesOf(country).find(({ name, isoCode }) => name === state || isoCode === state);
+    return { address, city, state: known?.name || "", country, pinCode, phoneNo };
+  });
+  const set = (key) => (value) => setForm({ ...form, [key]: value });
+  const { country } = form;
+  const states = statesOf(country);
+  const inIndia = country === "IN";
 
-  const [address, setAddress] = useState(shippingInfo.address || "");
-  const [city, setCity] = useState(shippingInfo.city || "");
-  const [state, setState] = useState(shippingInfo.state || "");
-  const [country, setCountry] = useState(shippingInfo.country || "");
-  const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "");
-  const [phoneNo, setPhoneNo] = useState(shippingInfo.phoneNo || "");
-
-  const shippingSubmit = (e) => {
+  const submit = (e) => {
     e.preventDefault();
-
-    if (!/^[0-9]{10}$/.test(phoneNo)) {
-      toast.error("Phone Number should be 10 digits long");
-      return;
-    }
-
-    dispatch(saveShippingInfo({ address, city, state, country, pinCode, phoneNo }));
-    navigate("/order/confirm"); 
+    dispatch(saveShippingInfo(form));
+    navigate("/order/confirm");
   };
 
   return (
-    <Fragment>
-      <MetaData title="Shipping Details" />
-
-      <Checkout step={0} title="Where should it go?">
-          <form className="form" onSubmit={shippingSubmit}>
-            <div>
-              <HomeIcon />
-              <input
-                type="text"
-                placeholder="Address"
-                    aria-label="Address"
-                required
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <LocationCityIcon />
-              <input
-                type="text"
-                placeholder="City"
-                    aria-label="City"
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <PinDropIcon />
-              <input
-                type="text"
-                inputMode="numeric"
-                placeholder="PIN code"
-                    aria-label="PIN code"
-                required
-                value={pinCode}
-                onChange={(e) => setPinCode(e.target.value)}
-              />
-            </div>
-
-            <div>
-              <PhoneIcon />
-              <input
-                type="tel"
-                placeholder="Phone number"
-                    aria-label="Phone number"
-                required
-                value={phoneNo}
-                onChange={(e) => setPhoneNo(e.target.value)}
-                size="10"
-              />
-            </div>
-
-            <div>
-              <PublicIcon />
-              <select
-                required
-                aria-label="Country"
-                value={country}
-                onChange={(e) => {
-                  setCountry(e.target.value);
-                  setState("");
-                }}
-              >
-                <option value="">Country</option>
-                {Country.getAllCountries().map((item) => (
-                  <option key={item.isoCode} value={item.isoCode}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {country && (
-              <div>
-                <TransferWithinAStationIcon />
-                <select
-                  required
-                  aria-label="State"
-                  value={state}
-                  onChange={(e) => setState(e.target.value)}
-                >
-                  <option value="">State</option>
-                  {State.getStatesOfCountry(country).map((item) => (
-                    <option key={item.isoCode} value={item.isoCode}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            <button type="submit" className="btn" disabled={!country || (!state && State.getStatesOfCountry(country).length > 0)}>
-                  Continue
-                </button>
-          </form>
-      </Checkout>
-    </Fragment>
+    // The address is written on the parcel's label while it's typed
+    <Checkout step={0} title="Where should it go?" below={<span className="labelTo" aria-hidden="true">{addressLine(form)}</span>}>
+      <MetaData title="Where should it go? | QuickCart" />
+      <form className="form pairs" onSubmit={submit}>
+        <TextField label="Address" maxLength="300" autoComplete="street-address" value={form.address} onChange={set("address")} />
+        <ChoiceField
+          half
+          label="Country"
+          autoComplete="country"
+          options={COUNTRIES}
+          value={country}
+          onChange={(code) => setForm({ ...form, country: code, state: "" })}
+        />
+        {states.length > 0 && (
+          <ChoiceField
+            half
+            label="State"
+            autoComplete="address-level1"
+            options={states.map(({ name }) => [name, name])}
+            value={form.state}
+            onChange={set("state")}
+          />
+        )}
+        <TextField half label="City" maxLength="100" autoComplete="address-level2" value={form.city} onChange={set("city")} />
+        {/* Other countries have letters in theirs, or none at all */}
+        <TextField
+          half
+          label={inIndia || !country ? "PIN code" : "Postcode, if there is one"}
+          required={inIndia}
+          inputMode={inIndia ? "numeric" : "text"}
+          pattern={inIndia ? "[1-9][0-9]{5}" : "[A-Za-z0-9 \\-]{3,12}"}
+          title={inIndia ? "Six digits" : "Three to twelve letters and numbers"}
+          autoComplete="postal-code"
+          value={form.pinCode}
+          onChange={set("pinCode")}
+        />
+        <TextField
+          label="Phone number"
+          type="tel"
+          pattern="\+?[0-9 \-]{7,15}"
+          title="Seven to fifteen digits. It can start with + and the country's code."
+          autoComplete="tel"
+          value={form.phoneNo}
+          onChange={set("phoneNo")}
+        />
+        <button type="submit" className="btn">
+          Continue
+        </button>
+      </form>
+    </Checkout>
   );
 };
 

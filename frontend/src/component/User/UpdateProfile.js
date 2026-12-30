@@ -1,148 +1,54 @@
-import React, { Fragment, useState, useEffect } from "react";
-import "../../styles/forms.css";
-import Loader from "../layout/Loader/Loader";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import FaceIcon from "@mui/icons-material/Face";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { clearErrors, updateProfile, loadUser } from "../../actions/userAction";
-import { toast } from "react-toastify";
-import { UPDATE_PROFILE_RESET } from "../../constants/userConstants";
-import FormArt from "../layout/FormArt";
-import Title from "../layout/Title";
-import MetaData from "../layout/MetaData";
-import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom"; // v6
+import { useNavigate } from "react-router-dom";
+import axios from "../../axiosIn";
+import { signedIn } from "../../actions/userAction";
+import useSend from "../../utils/useSend";
+import Place, { Shot } from "../layout/Place";
+import { PhotoField, TextField } from "./Fields";
+
+// A staff badge with what's in the form on it
+const Badge = ({ name, photo }) => (
+  <div className="badgeStrap" data-sway="">
+    <Shot name="badge-card" />
+    <img className="badgePhoto" src={photo || "/Profile.png"} alt="" />
+    <span className="badgeName" style={{ "--letters": Math.max(name.length, 1) }}>
+      {name}
+    </span>
+  </div>
+);
 
 const UpdateProfile = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate(); // v6
-
+  const navigate = useNavigate();
   const { user } = useSelector((state) => state.user);
-  const { error, isUpdated, loading } = useSelector((state) => state.profile);
+  const [name, setName] = useState(user.name);
+  const [email, setEmail] = useState(user.email);
+  const [avatar, setAvatar] = useState(""); // empty keeps the picture there is
+  const [send, busy] = useSend();
+  const photo = avatar || user.avatar?.url;
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [avatar, setAvatar] = useState();
-  const [avatarPreview, setAvatarPreview] = useState("/Profile.png");
-
-  const updateProfileSubmit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-
-    const myForm = new FormData();
-    myForm.set("name", name);
-    myForm.set("email", email);
-    myForm.set("avatar", avatar || ""); // empty keeps the current picture
-
-    dispatch(updateProfile(myForm));
+    const form = new FormData();
+    Object.entries({ name, email, avatar }).forEach(([key, value]) => form.set(key, value));
+    const data = await send(() => axios.put("/api/v1/me/update", form), "Your profile is saved");
+    if (!data) return;
+    dispatch(signedIn(data.user));
+    navigate("/account");
   };
-
-  const updateProfileDataChange = (e) => {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      if (reader.readyState === 2) {
-        setAvatarPreview(reader.result);
-        setAvatar(reader.result);
-      }
-    };
-
-    if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
-  };
-
-  useEffect(() => {
-    if (user) {
-      setName(user.name);
-      setEmail(user.email);
-      setAvatarPreview(user.avatar?.url || "/Profile.png");
-    }
-
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
-
-    if (isUpdated) {
-      toast.success("Profile Updated Successfully");
-      dispatch(loadUser());
-      navigate("/account"); 
-      dispatch({ type: UPDATE_PROFILE_RESET });
-    }
-  }, [dispatch, error, user, isUpdated, navigate]);
 
   return (
-    <Fragment>
-      {loading ? (
-        <Loader />
-      ) : (
-        <Fragment>
-          <MetaData title="Update Profile" />
-          <div className="formPage">
-            <FormArt window={2} />
-            <div className="formCard">
-              <Title
-                look="badge"
-                below={
-                  <span className="badgeName" aria-hidden="true">
-                    <img src={avatarPreview} alt="" />
-                    {name}
-                  </span>
-                }
-              >
-                Edit your profile
-              </Title>
-
-              <form
-                className="form"
-                encType="multipart/form-data"
-                onSubmit={updateProfileSubmit}
-              >
-                <div>
-                  <FaceIcon />
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    aria-label="Name"
-                    minLength="4"
-                    maxLength="30"
-                    required
-                    name="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </div>
-
-                <div>
-                  <MailOutlineIcon />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    aria-label="Email"
-                    required
-                    name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-
-                <label className="avatarPick">
-                  Photo
-                  <input
-                    type="file"
-                    name="avatar"
-                    accept="image/*"
-                    onChange={updateProfileDataChange}
-                  />
-                </label>
-
-                <button type="submit" className="btn">
-                  Save changes
-                </button>
-              </form>
-            </div>
-          </div>
-        </Fragment>
-      )}
-    </Fragment>
+    <Place scene="badge" title="Edit your profile" over={<Badge name={name} photo={photo} />}>
+      <form className="form" onSubmit={submit}>
+        <TextField label="Name" minLength="2" maxLength="60" autoComplete="name" value={name} onChange={setName} />
+        <TextField label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} />
+        <PhotoField photo={photo} onPick={setAvatar} />
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? "Saving…" : "Save changes"}
+        </button>
+      </form>
+    </Place>
   );
 };
 

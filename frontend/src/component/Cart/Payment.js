@@ -9,9 +9,6 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
-import CreditCardIcon from "@mui/icons-material/CreditCard";
-import EventIcon from "@mui/icons-material/Event";
-import VpnKeyIcon from "@mui/icons-material/VpnKey";
 import axios from "../../axiosIn";
 import { refreshCart } from "../../actions/cartAction";
 import { createOrder } from "../../actions/orderAction";
@@ -24,7 +21,7 @@ import "../../styles/forms.css";
 // Stripe draws these fields itself, so they take their colours from here
 const cardStyle = {
   style: {
-    base: { color: "#14171c", fontSize: "16px", iconColor: "#555e65", "::placeholder": { color: "#555e65" } },
+    base: { color: "#14171c", fontSize: "22px", fontWeight: "600", iconColor: "#555e65", "::placeholder": { color: "#555e65" } },
     invalid: { color: "#b3261e", iconColor: "#b3261e" },
   },
 };
@@ -32,6 +29,14 @@ const cardStyle = {
 // The payment that was started last. It's noted before the card is charged and forgotten when its order is saved, so a
 // lost connection or a closed page can't lose a paid order, or charge someone twice.
 const STARTED = "paymentStarted";
+
+const CardField = ({ label, half, as: Input }) => (
+  <div className={half ? "field half" : "field"}>
+    <span className="fieldName">{label}</span>
+    <Input className="paymentInput" options={cardStyle} />
+    <i className="fieldLine" />
+  </div>
+);
 
 const Payment = () => {
   const dispatch = useDispatch();
@@ -159,22 +164,10 @@ const Payment = () => {
           </button>
         </form>
       ) : (
-        <form className="form" onSubmit={run(pay)}>
-          <div>
-            <CreditCardIcon />
-            <CardNumberElement className="paymentInput" options={cardStyle} />
-          </div>
-
-          <div>
-            <EventIcon />
-            <CardExpiryElement className="paymentInput" options={cardStyle} />
-          </div>
-
-          <div>
-            <VpnKeyIcon />
-            <CardCvcElement className="paymentInput" options={cardStyle} />
-          </div>
-
+        <form className="form pairs" onSubmit={run(pay)}>
+          <CardField label="Card number" as={CardNumberElement} />
+          <CardField half label="Runs out" as={CardExpiryElement} />
+          <CardField half label="Code on the back" as={CardCvcElement} />
           <button type="submit" className="btn" disabled={!stripe || busy}>
             Pay {rupees(totalPrice)}
           </button>

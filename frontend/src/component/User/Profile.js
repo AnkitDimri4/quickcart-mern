@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import { logout } from "../../actions/userAction";
+import useSignOut from "../../utils/useSignOut";
 import { myOrders } from "../../actions/orderAction";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
@@ -16,6 +15,7 @@ const things = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 const Profile = () => {
   const dispatch = useDispatch();
+  const signOut = useSignOut();
   const navigate = useNavigate();
   const { user, loading, isAuthenticated } = useSelector((state) => state.user);
   const saved = useSelector((state) => state.saved.products);
@@ -29,7 +29,7 @@ const Profile = () => {
   if (loading || !user) return <Loader />;
 
   const newest = [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
-  const kept = saved[saved.length - 1];
+  const kept = saved[0]; // the newest is first
 
   const tags = [
     {
@@ -57,12 +57,6 @@ const Profile = () => {
       ? [{ name: "Back office", text: "Products, orders and people", to: "/admin/dashboard", photo: "/shop/street/3-still.webp" }]
       : []),
   ];
-
-  const signOut = async () => {
-    await dispatch(logout());
-    toast.success("You're signed out");
-    navigate("/");
-  };
 
   return (
     <div className="railPage">

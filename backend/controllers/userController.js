@@ -2,158 +2,114 @@ const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const User = require("../models/userModel");
 const Product = require("../models/productModel");
-const sendToken = require("../utils/jwtToken");
+const { sendToken, clearToken } = require("../utils/jwtToken");
 const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
-const cloudinary = require("cloudinary");
 const { siteOf } = require("../utils/site");
+const { NO_PICTURE, isPicture, savePicture, removePictures } = require("../utils/pictures");
+const { tooMany, countTry, forgetTries } = require("../utils/tries");
 
-const NO_PICTURE = "default_avatar"; // the page shows its own placeholder for these
-
-// Only a picture chosen on the page is uploaded: never an address or a path sent in its place
-const isPicture = (avatar) => typeof avatar === "string" && /^data:image\/(png|jpe?g|webp|gif|avif);base64,/.test(avatar);
-
-const savePicture = async (avatar) => {
-  try {
-    const { public_id, secure_url } = await cloudinary.v2.uploader.upload(avatar, {
-      folder: "avatars",
-      width: 150,
-      crop: "scale",
-    });
-    return { public_id, url: secure_url };
-  } catch (error) {
-    console.error(error);
-    throw new ErrorHander("The picture couldn't be uploaded. Please try again.", 502);
-  }
-};
-
-const removePicture = async (user) => {
-  if (user.avatar.public_id !== NO_PICTURE) await cloudinary.v2.uploader.destroy(user.avatar.public_id);
-};
+const AVATAR = { folder: "avatars", width: 150, crop: "scale" };
+const TAKEN = "There's already an account with this email";
+const emailOf = (text) => String(text || "").trim().toLowerCase();
 
 // Register a User
 exports.registerUser = catchAsyncErrors(async (req, res, next) => {
   const { name, email, password, avatar } = req.body;
 
-  // 1️ Check if user already exists
-  const existingUser = await User.findOne({ email: String(email) });
-  if (existingUser) {
-    return next(new ErrorHander("Email is already registered", 400));
-  }
+  // Everything is checked before the picture is uploaded, so a mistake in the form leaves no picture behind
+  const user = new User({ name, email, password, avatar: { public_id: NO_PICTURE, url: "" } });
+  await user.validate();
+  if (await User.findOne({ email: user.email })) return next(new ErrorHander(TAKEN, 400));
 
-  const avatarData = isPicture(avatar) ? await savePicture(avatar) : { public_id: NO_PICTURE, url: "" };
+  if (isPicture(avatar)) user.avatar = await savePicture(avatar, AVATAR);
+  await user.save();
 
-  // 4️ Create user
-  const user = await User.create({
-    name,
-    email,
-    password,
-    avatar: avatarData,
-  });
-
-  // 5️ Send JWT token
   sendToken(user, 201, res);
 });
 
-
 // Login User
 exports.loginUser = catchAsyncErrors(async (req, res, next) => {
-  const { email, password } = req.body;
-
-  // checking if user has given password and email both
-
+  const email = emailOf(req.body.email);
+  const password = String(req.body.password || "");
   if (!email || !password) {
     return next(new ErrorHander("Please Enter Email & Password", 400));
   }
 
-  const user = await User.findOne({ email: String(email) }).select("+password");
+  // Ten wrong passwords from one place, or fifty from everywhere, and this account is closed for a quarter of an hour
+  const here = `${email} ${req.ip}`;
+  if (tooMany(here, 10) || tooMany(email, 50)) {
+    return next(new ErrorHander("Too many tries. Wait 15 minutes, or choose a new password.", 429));
+  }
 
-  if (!user) {
+  const user = await User.findOne({ email }).select("+password");
+  if (!user || !(await user.comparePassword(password))) {
+    countTry(here);
+    countTry(email);
     return next(new ErrorHander("Invalid email or password", 401));
   }
 
-  const isPasswordMatched = await user.comparePassword(password);
-
-  if (!isPasswordMatched) {
-    return next(new ErrorHander("Invalid email or password", 401));
-  }
-
+  forgetTries(here);
   sendToken(user, 200, res);
 });
 
 // Logout User
 exports.logout = catchAsyncErrors(async (req, res, next) => {
-  res.cookie("token", null, {
-    expires: new Date(Date.now()),
-    httpOnly: true,
-  });
-
+  clearToken(res);
   res.status(200).json({
     success: true,
     message: "Logged Out",
   });
 });
 
-// Forgot Password
+// Forgot Password. The answer is the same whether there's an account or not, so this form doesn't tell who shops here.
 exports.forgotPassword = catchAsyncErrors(async (req, res, next) => {
-  const user = await User.findOne({ email: String(req.body.email || "") });
-
-  if (!user) {
-    return next(new ErrorHander("User not found", 404));
+  const email = emailOf(req.body.email);
+  const mailbox = `mail ${email}`;
+  if (tooMany(mailbox, 3)) {
+    return next(new ErrorHander("We've sent a few links already. Look in your spam folder, or try again in 15 minutes.", 429));
   }
+  countTry(mailbox);
 
-  // Get ResetPassword Token
-  const resetToken = user.getResetPasswordToken();
-
-  await user.save({ validateBeforeSave: false });
-
-  const resetPasswordUrl = `${siteOf(req)}/password/reset/${resetToken}`;
-
-  const message = `Open this link within 15 minutes to choose a new password for your QuickCart account:\n\n${resetPasswordUrl}\n\nIf you didn't ask for this, you don't have to do anything.`;
-
-  try {
-    await sendEmail({
-      email: user.email,
-      subject: "Choose a new QuickCart password",
-      message,
-    });
-
-    res.status(200).json({
-      success: true,
-      message: `Email sent to ${user.email} successfully`,
-    });
-  } catch (error) {
-    user.resetPasswordToken = undefined;
-    user.resetPasswordExpire = undefined;
-
+  const user = await User.findOne({ email });
+  if (user) {
+    const resetToken = user.getResetPasswordToken();
     await user.save({ validateBeforeSave: false });
 
-    return next(new ErrorHander(error.message, 500));
+    const link = `${siteOf(req)}/password/reset/${resetToken}`;
+    try {
+      await sendEmail({
+        email: user.email,
+        subject: "Choose a new QuickCart password",
+        message: `Open this link within 15 minutes to choose a new password for your QuickCart account:\n\n${link}\n\nIf you didn't ask for this, you don't have to do anything.`,
+      });
+    } catch (error) {
+      console.error(`Email: ${error.message}`); // the reason is for the server's log
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpire = undefined;
+      await user.save({ validateBeforeSave: false });
+      return next(new ErrorHander("The email couldn't be sent. Please try again later.", 502));
+    }
   }
+
+  res.status(200).json({
+    success: true,
+    message: "If there's an account with this email, a link is on its way",
+  });
 });
 
 // Reset Password
 exports.resetPassword = catchAsyncErrors(async (req, res, next) => {
-  // creating token hash
-  const resetPasswordToken = crypto
-    .createHash("sha256")
-    .update(req.params.token)
-    .digest("hex");
-
+  // Only the token's hash is stored
+  const resetPasswordToken = crypto.createHash("sha256").update(req.params.token).digest("hex");
   const user = await User.findOne({
     resetPasswordToken,
     resetPasswordExpire: { $gt: Date.now() },
   }).select("+resetPasswordToken +resetPasswordExpire"); // read them, so they can be cleared below
 
   if (!user) {
-    return next(
-      new ErrorHander(
-        "Reset Password Token is invalid or has been expired",
-        400
-      )
-    );
+    return next(new ErrorHander("This link is too old or was used already. Ask for a new one.", 400));
   }
-
   if (req.body.password !== req.body.confirmPassword) {
     return next(new ErrorHander("The two passwords don't match", 400));
   }
@@ -161,9 +117,10 @@ exports.resetPassword = catchAsyncErrors(async (req, res, next) => {
   user.password = req.body.password;
   user.resetPasswordToken = undefined;
   user.resetPasswordExpire = undefined;
-
   await user.save();
 
+  forgetTries(user.email);
+  forgetTries(`${user.email} ${req.ip}`);
   sendToken(user, 200, res);
 });
 
@@ -179,20 +136,17 @@ exports.getUserDetails = catchAsyncErrors(async (req, res, next) => {
 
 // update User password
 exports.updatePassword = catchAsyncErrors(async (req, res, next) => {
+  const { oldPassword, newPassword, confirmPassword } = req.body;
   const user = await User.findById(req.user.id).select("+password");
 
-  const isPasswordMatched = await user.comparePassword(req.body.oldPassword);
-
-  if (!isPasswordMatched) {
+  if (!(await user.comparePassword(String(oldPassword || "")))) {
     return next(new ErrorHander("Old password is incorrect", 400));
   }
-
-  if (req.body.newPassword !== req.body.confirmPassword) {
-    return next(new ErrorHander("password does not match", 400));
+  if (newPassword !== confirmPassword) {
+    return next(new ErrorHander("The two passwords don't match", 400));
   }
 
-  user.password = req.body.newPassword;
-
+  user.password = newPassword;
   await user.save();
 
   sendToken(user, 200, res);
@@ -200,24 +154,24 @@ exports.updatePassword = catchAsyncErrors(async (req, res, next) => {
 
 // update User Profile
 exports.updateProfile = catchAsyncErrors(async (req, res, next) => {
-  const newUserData = {
-    name: req.body.name,
-    email: req.body.email,
-  };
+  const { name, email, avatar } = req.body;
+  const { user } = req;
+  user.set(Object.fromEntries(Object.entries({ name, email }).filter(([, value]) => value !== undefined)));
+  await user.validate();
 
-  if (isPicture(req.body.avatar)) {
-    // The new picture is saved before the old one goes, so a failed upload loses nothing
-    newUserData.avatar = await savePicture(req.body.avatar);
-    await removePicture(req.user);
-  }
+  const other = await User.findOne({ email: user.email });
+  if (other && !other._id.equals(user._id)) return next(new ErrorHander(TAKEN, 400));
 
-  const user = await User.findByIdAndUpdate(req.user.id, newUserData, {
-    returnDocument: "after",
-    runValidators: true,
-  });
+  // The old picture only goes once the new one is saved, so a failure loses nothing
+  const old = { public_id: user.avatar.public_id };
+  const changed = isPicture(avatar);
+  if (changed) user.avatar = await savePicture(avatar, AVATAR);
+  await user.save();
+  if (changed) await removePictures([old]);
 
   res.status(200).json({
     success: true,
+    user,
   });
 });
 
@@ -231,15 +185,30 @@ exports.getAllUser = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+const findUser = async (id) => {
+  const user = await User.findById(id);
+  if (!user) throw new ErrorHander("This account doesn't exist any more", 404);
+  return user;
+};
+
 // Get single user (admin)
 exports.getSingleUser = catchAsyncErrors(async (req, res, next) => {
-  const user = await User.findById(req.params.id);
+  res.status(200).json({
+    success: true,
+    user: await findUser(req.params.id),
+  });
+});
 
-  if (!user) {
-    return next(
-      new ErrorHander(`User does not exist with Id: ${req.params.id}`)
-    );
+// update User Role -- Admin
+exports.updateUserRole = catchAsyncErrors(async (req, res, next) => {
+  const { name, email, role } = req.body;
+  const user = await findUser(req.params.id);
+  // Otherwise the last admin could lock everyone out of the back office, themselves too
+  if (user._id.equals(req.user._id) && role && role !== "admin") {
+    return next(new ErrorHander("You can't take away your own admin rights. Another admin can.", 400));
   }
+  user.set(Object.fromEntries(Object.entries({ name, email, role }).filter(([, value]) => value !== undefined)));
+  await user.save();
 
   res.status(200).json({
     success: true,
@@ -247,37 +216,15 @@ exports.getSingleUser = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-// update User Role -- Admin
-exports.updateUserRole = catchAsyncErrors(async (req, res, next) => {
-  const newUserData = {
-    name: req.body.name,
-    email: req.body.email,
-    role: req.body.role,
-  };
-
-  await User.findByIdAndUpdate(req.params.id, newUserData, {
-    returnDocument: "after",
-    runValidators: true,
-  });
-
-  res.status(200).json({
-    success: true,
-  });
-});
-
 // Delete User --Admin
 exports.deleteUser = catchAsyncErrors(async (req, res, next) => {
-  const user = await User.findById(req.params.id);
-
-  if (!user) {
-    return next(
-      new ErrorHander(`User does not exist with Id: ${req.params.id}`, 400)
-    );
+  const user = await findUser(req.params.id);
+  if (user._id.equals(req.user._id)) {
+    return next(new ErrorHander("You can't delete the account you're signed in with", 400));
   }
 
-  await removePicture(user);
-
   await user.deleteOne();
+  await removePictures([user.avatar]);
 
   res.status(200).json({
     success: true,

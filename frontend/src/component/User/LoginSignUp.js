@@ -1,217 +1,93 @@
-import React, { Fragment, useState, useEffect } from "react";
-import "../../styles/forms.css";
-import "./LoginSignUp.css";
-import FormArt from "../layout/FormArt";
-import Title from "../layout/Title";
-import Loader from "../layout/Loader/Loader";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-
-// MUI icons
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import LockOpenIcon from "@mui/icons-material/LockOpen";
-import FaceIcon from "@mui/icons-material/Face";
-
-// Redux
+import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { clearErrors, login, register } from "../../actions/userAction";
+import axios from "../../axiosIn";
+import { signedIn } from "../../actions/userAction";
+import useSend from "../../utils/useSend";
+import Place, { Shot } from "../layout/Place";
+import { PhotoField, TextField } from "./Fields";
+import "./LoginSignUp.css";
 
-// Toastify
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+// Hangs on the shop's door and turns round when you're new here
+const DoorSign = ({ isNew }) => (
+  <div className="doorHook" data-sway="">
+    <div className={isNew ? "doorSign turned" : "doorSign"}>
+      <Shot name="door-welcome" />
+      <Shot name="door-new" className="otherSide" />
+    </div>
+  </div>
+);
 
 const LoginSignUp = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
-
-  const { error, loading, isAuthenticated } = useSelector(
-    (state) => state.user,
-  );
-
-  const [activeTab, setActiveTab] = useState("login");
-
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
-
-  const [user, setUser] = useState({ name: "", email: "", password: "" });
-  const { name, email, password } = user;
-
+  const { search } = useLocation();
+  const { isAuthenticated } = useSelector((state) => state.user);
+  const [isNew, setIsNew] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [avatar, setAvatar] = useState("");
-  const [avatarPreview, setAvatarPreview] = useState("/Profile.png");
+  const [send, busy] = useSend();
 
-  const redirect =
-    new URLSearchParams(location.search).get("redirect") || "/account";
-
-  // Login submit
-  const loginSubmit = (e) => {
-    e.preventDefault();
-    dispatch(login(loginEmail, loginPassword));
-  };
-
-  // Register submit
-  const registerSubmit = (e) => {
-    e.preventDefault();
-    const myForm = new FormData();
-    myForm.set("name", name);
-    myForm.set("email", email);
-    myForm.set("password", password);
-    myForm.set("avatar", avatar);
-    dispatch(register(myForm));
-  };
-
-  const registerDataChange = (e) => {
-    if (e.target.name === "avatar") {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (reader.readyState === 2) {
-          setAvatarPreview(reader.result);
-          setAvatar(reader.result);
-        }
-      };
-      if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
-    } else {
-      setUser({ ...user, [e.target.name]: e.target.value });
-    }
-  };
+  // Only to a page of this shop
+  const asked = new URLSearchParams(search).get("redirect") || "";
+  const next = /^\/(?![/\\])/.test(asked) ? asked : "/account";
 
   useEffect(() => {
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
+    if (isAuthenticated) navigate(next, { replace: true });
+  }, [isAuthenticated, navigate, next]);
 
-    if (isAuthenticated) {
-      navigate(redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : "/account");
-    }
-  }, [dispatch, error, isAuthenticated, navigate, redirect]);
+  const submit = async (e) => {
+    e.preventDefault();
+    const form = new FormData();
+    Object.entries({ name, email, password, avatar }).forEach(([key, value]) => form.set(key, value));
+    const data = await send(() =>
+      isNew ? axios.post("/api/v1/register", form) : axios.post("/api/v1/login", { email, password })
+    );
+    if (data) dispatch(signedIn(data.user));
+  };
 
   return (
-    <Fragment>
-      {loading ? (
-        <Loader />
-      ) : (
-        <div className="formPage">
-          <FormArt window={1} />
-          <div className="formCard">
-            <Title key={activeTab} look={activeTab === "login" ? "door" : "door-back"}>
-              {activeTab === "login" ? "Welcome back" : "Make an account"}
-            </Title>
-
-            {/* TABS */}
-            <div className="authTabs">
-              <button type="button" aria-pressed={activeTab === "login"} onClick={() => setActiveTab("login")}>
-                Sign in
-              </button>
-
-              <button type="button" aria-pressed={activeTab === "register"} onClick={() => setActiveTab("register")}>
-                New here
-              </button>
-            </div>
-
-            {/* LOGIN FORM */}
-            {activeTab === "login" && (
-              <form className="form" onSubmit={loginSubmit}>
-                <div>
-                  <MailOutlineIcon />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    aria-label="Email"
-                    required
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                  />
-                </div>
-
-                <div>
-                  <LockOpenIcon />
-                  <input
-                    type="password"
-                    placeholder="Password"
-                    aria-label="Password"
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                  />
-                </div>
-
-                <Link to="/password/forgot">Forgot your password?</Link>
-
-                <button type="submit" className="btn">
-                  Sign in
-                </button>
-              </form>
-            )}
-
-            {/* REGISTER FORM */}
-            {activeTab === "register" && (
-              <form
-                className="form"
-                encType="multipart/form-data"
-                onSubmit={registerSubmit}
-              >
-                <div>
-                  <FaceIcon />
-                  <input
-                    type="text"
-                    placeholder="Name"
-                    aria-label="Name"
-                    minLength="4"
-                    maxLength="30"
-                    required
-                    name="name"
-                    value={name}
-                    onChange={registerDataChange}
-                  />
-                </div>
-
-                <div>
-                  <MailOutlineIcon />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    aria-label="Email"
-                    required
-                    name="email"
-                    value={email}
-                    onChange={registerDataChange}
-                  />
-                </div>
-
-                <div>
-                  <LockOpenIcon />
-                  <input
-                    type="password"
-                    placeholder="Password, 8 characters or more"
-                    aria-label="Password, 8 characters or more"
-                    minLength="8"
-                    required
-                    name="password"
-                    value={password}
-                    onChange={registerDataChange}
-                  />
-                </div>
-
-                <div className="avatarPick">
-                  <img src={avatarPreview} alt="Avatar Preview" />
-                  <input
-                    type="file"
-                    aria-label="Photo"
-                    name="avatar"
-                    accept="image/*"
-                    onChange={registerDataChange}
-                  />
-                </div>
-
-                <button type="submit" className="btn">
-                  Create account
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-    </Fragment>
+    <Place
+      scene="door"
+      title={isNew ? "Make an account" : "Welcome back"}
+      tab={isNew ? "Make an account" : "Sign in"}
+      over={<DoorSign isNew={isNew} />}
+    >
+      <div className="authTabs">
+        <button type="button" aria-pressed={!isNew} onClick={() => setIsNew(false)}>
+          Sign in
+        </button>
+        <button type="button" aria-pressed={isNew} onClick={() => setIsNew(true)}>
+          New here
+        </button>
+      </div>
+      <form className="form" onSubmit={submit}>
+        {isNew && (
+          <TextField label="Name" minLength="2" maxLength="60" autoComplete="name" value={name} onChange={setName} />
+        )}
+        <TextField label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} />
+        <TextField
+          key={isNew ? "new" : "known"}
+          label="Password"
+          type="password"
+          meter={isNew}
+          minLength={isNew ? "8" : undefined}
+          autoComplete={isNew ? "new-password" : "current-password"}
+          value={password}
+          onChange={setPassword}
+        />
+        {isNew ? (
+          <PhotoField photo={avatar} onPick={setAvatar} />
+        ) : (
+          <Link to="/password/forgot">Forgot your password?</Link>
+        )}
+        <button type="submit" className="btn" disabled={busy}>
+          {busy ? "One moment…" : isNew ? "Create account" : "Sign in"}
+        </button>
+      </form>
+    </Place>
   );
 };
 

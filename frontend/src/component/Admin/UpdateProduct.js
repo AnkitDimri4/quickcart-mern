@@ -21,6 +21,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "./admin.css";
 import { CATEGORIES } from "../../utils/catalog";
 import ExtraFields, { EMPTY_EXTRAS } from "./ExtraFields";
+import { readPicture } from "../../utils/picture";
 
 const UpdateProduct = () => {
   const dispatch = useDispatch();
@@ -45,28 +46,32 @@ const UpdateProduct = () => {
   const [imagesPreview, setImagesPreview] = useState([]);
 
   useEffect(() => {
-    if (!product || product._id !== productId) {
-      dispatch(getProductDetails(productId));
-    } else {
-      setName(product.name);
-      setDescription(product.description);
-      setPrice(product.price);
-      setCategory(product.category);
-      setExtras({
-        brand: product.brand || "",
-        accent: product.accent || EMPTY_EXTRAS.accent,
-        featured: Boolean(product.featured),
-        highlights: (product.highlights || []).join("\n"),
-        specs: (product.specs || []).map(({ label, value }) => `${label}: ${value}`).join("\n"),
-        sizes: (product.sizes || []).join(", "),
-        colors: (product.colors || []).map((c) => `${c.name}, ${c.hex}, ${c.picture + 1}`).join("\n"),
-        tags: (product.tags || []).join(", "),
-        oldPrice: product.oldPrice || "",
-      });
-      setStock(product.Stock);
-      setOldImages(product.images);
-    }
+    dispatch(getProductDetails(productId));
+  }, [dispatch, productId]);
 
+  // Only when the product arrives, so nothing that's been typed gets lost after a mistake
+  useEffect(() => {
+    if (product?._id !== productId) return;
+    setName(product.name);
+    setDescription(product.description);
+    setPrice(product.price);
+    setCategory(product.category);
+    setExtras({
+      brand: product.brand || "",
+      accent: product.accent || EMPTY_EXTRAS.accent,
+      featured: Boolean(product.featured),
+      highlights: (product.highlights || []).join("\n"),
+      specs: (product.specs || []).map(({ label, value }) => `${label}: ${value}`).join("\n"),
+      sizes: (product.sizes || []).join(", "),
+      colors: (product.colors || []).map((c) => `${c.name}, ${c.hex}, ${c.picture + 1}`).join("\n"),
+      tags: (product.tags || []).join(", "),
+      oldPrice: product.oldPrice || "",
+    });
+    setStock(product.Stock);
+    setOldImages(product.images);
+  }, [product, productId]);
+
+  useEffect(() => {
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
@@ -82,7 +87,7 @@ const UpdateProduct = () => {
       navigate("/admin/products");
       dispatch({ type: UPDATE_PRODUCT_RESET });
     }
-  }, [dispatch, error, updateError, isUpdated, product, productId, navigate]);
+  }, [dispatch, error, updateError, isUpdated, navigate]);
 
   const updateProductSubmitHandler = (e) => {
     e.preventDefault();
@@ -101,22 +106,19 @@ const UpdateProduct = () => {
     dispatch(updateProduct(productId, myForm));
   };
 
-  const updateProductImagesChange = (e) => {
+  const updateProductImagesChange = async (e) => {
     const files = Array.from(e.target.files);
 
     setImages([]);
     setImagesPreview([]);
 
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (reader.readyState === 2) {
-          setImagesPreview((old) => [...old, reader.result]);
-          setImages((old) => [...old, reader.result]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+    try {
+      const pictures = await Promise.all(files.map((file) => readPicture(file, 1600)));
+      setImages(pictures);
+      setImagesPreview(pictures);
+    } catch (err) {
+      toast.error(err.message);
+    }
   };
 
   return (

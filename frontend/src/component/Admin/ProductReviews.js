@@ -23,6 +23,8 @@ const ProductReviews = () => {
   const [productId, setProductId] = useState("");
 
   const deleteReviewHandler = (reviewId) => {
+    const name = reviews?.find((r) => r._id === reviewId)?.name;
+    if (!window.confirm(`Delete the review${name ? ` by ${name}` : ""}? This can't be undone.`)) return;
     dispatch(deleteReviews(reviewId, productId));
   };
 

@@ -1,81 +1,49 @@
-import React, { Fragment, useState, useEffect } from "react";
-import "../../styles/forms.css";
-import Loader from "../layout/Loader/Loader";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import { useDispatch, useSelector } from "react-redux";
-import { clearErrors, forgotPassword } from "../../actions/userAction";
-import { toast } from "react-toastify";
-import FormArt from "../layout/FormArt";
-import Title from "../layout/Title";
-import MetaData from "../layout/MetaData";
-import "react-toastify/dist/ReactToastify.css";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import axios from "../../axiosIn";
+import useSend from "../../utils/useSend";
+import Place from "../layout/Place";
+import { TextField } from "./Fields";
 
 const ForgotPassword = () => {
-  const dispatch = useDispatch();
-
-  const { error, message, loading } = useSelector(
-    (state) => state.forgotPassword
-  );
-
   const [email, setEmail] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [send, busy] = useSend();
 
-  const forgotPasswordSubmit = (e) => {
+  const ask = async (e) => {
     e.preventDefault();
-    const myForm = new FormData();
-    myForm.set("email", email);
-    dispatch(forgotPassword(myForm));
+    const data = await send(() => axios.post("/api/v1/password/forgot", { email }), answer && "Sent again");
+    if (data) setAnswer(data.message);
   };
 
-  useEffect(() => {
-    if (error) {
-      toast.error(error);
-      dispatch(clearErrors());
-    }
-
-    if (message) {
-      toast.success(message);
-    }
-  }, [dispatch, error, message]);
-
   return (
-    <Fragment>
-      {loading ? (
-        <Loader />
+    <Place scene="keys" title="Reset your password" tab="Forgot your password?">
+      {answer ? (
+        <>
+          <p className="placeLead" role="status">
+            {answer}. It works for 15 minutes.
+          </p>
+          <p>
+            Nothing there? Look in your spam folder, or{" "}
+            <button type="button" className="textButton" disabled={busy} onClick={ask}>
+              send it again
+            </button>
+            .
+          </p>
+        </>
       ) : (
-        <Fragment>
-          <MetaData title="Forgot Password" />
-
-          <div className="formPage">
-            <FormArt window={1} />
-            <div className="formCard">
-              <Title look="fob">Reset your password</Title>
-
-              <form
-                className="form"
-                onSubmit={forgotPasswordSubmit}
-              >
-                <div>
-                  <MailOutlineIcon />
-                  <input
-                    type="email"
-                    placeholder="Email"
-                    aria-label="Email"
-                    required
-                    name="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-
-                <button type="submit" className="btn">
-                  Email me a link
-                </button>
-              </form>
-            </div>
-          </div>
-        </Fragment>
+        <>
+          <p className="placeLead">Lost the key? Tell us your email and we&rsquo;ll send a link to make a new one.</p>
+          <form className="form" onSubmit={ask}>
+            <TextField label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} />
+            <button type="submit" className="btn" disabled={busy}>
+              {busy ? "Sending…" : "Email me a link"}
+            </button>
+            <Link to="/login">Back to sign in</Link>
+          </form>
+        </>
       )}
-    </Fragment>
+    </Place>
   );
 };
 

@@ -35,14 +35,18 @@ const UpdateUser = () => {
   const [role, setRole] = useState("");
 
   useEffect(() => {
-    if (!user || user._id !== userId) {
-      dispatch(getUserDetails(userId));
-    } else {
-      setName(user.name);
-      setEmail(user.email);
-      setRole(user.role);
-    }
+    dispatch(getUserDetails(userId));
+  }, [dispatch, userId]);
 
+  // Only when the person arrives, so nothing that's been typed gets lost after a mistake
+  useEffect(() => {
+    if (user?._id !== userId) return;
+    setName(user.name);
+    setEmail(user.email);
+    setRole(user.role);
+  }, [user, userId]);
+
+  useEffect(() => {
     if (error) {
       toast.error(error);
       dispatch(clearErrors());
@@ -58,7 +62,7 @@ const UpdateUser = () => {
       navigate("/admin/users");
       dispatch({ type: UPDATE_USER_RESET });
     }
-  }, [dispatch, error, updateError, isUpdated, user, userId, navigate]);
+  }, [dispatch, error, updateError, isUpdated, navigate]);
 
   const updateUserSubmitHandler = (e) => {
     e.preventDefault();

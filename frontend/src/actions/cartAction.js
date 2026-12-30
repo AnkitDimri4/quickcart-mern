@@ -7,7 +7,7 @@ import axios from "../axiosIn";
 
 // Add to Cart
 export const addItemsToCart = (id, quantity, { size, color } = {}) => async (dispatch, getState) => {
-  const { data } = await axios.get(`/api/v1/product/${id}`);
+  const { data } = await axios.get(`/api/v1/product/${id}`, { params: { fresh: Date.now() } });
 
   const { images, colors = [] } = data.product;
   const picture = colors.find(({ name }) => name === color)?.picture || 0;

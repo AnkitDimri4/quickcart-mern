@@ -1,7 +1,7 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { choiceText, lineKey } from "../../utils/catalog";
+import { addressLine, choiceText, lineKey } from "../../utils/catalog";
 import MetaData from "../layout/MetaData";
 import Photo from "../Product/Photo";
 import Checkout from "./Checkout";
@@ -11,7 +11,6 @@ const ConfirmOrder = () => {
   const navigate = useNavigate();
   const { shippingInfo, cartItems } = useSelector((state) => state.cart);
   const { user } = useSelector((state) => state.user);
-  const { address, city, state, pinCode, country, phoneNo } = shippingInfo;
 
   return (
     <Checkout
@@ -40,11 +39,11 @@ const ConfirmOrder = () => {
         </div>
         <div>
           <dt>Address</dt>
-          <dd>{[address, city, state, pinCode, country].filter(Boolean).join(", ")}</dd>
+          <dd>{addressLine(shippingInfo)}</dd>
         </div>
         <div>
           <dt>Phone</dt>
-          <dd>{phoneNo}</dd>
+          <dd>{shippingInfo.phoneNo}</dd>
         </div>
       </dl>
       <Link to="/shipping" className="backLink">

@@ -10,8 +10,8 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, "Please Enter Your Name"],
     trim: true,
-    maxLength: [30, "Name cannot exceed 30 characters"],
-    minLength: [4, "Name should have at least 4 characters"],
+    maxLength: [60, "A name can be up to 60 letters"],
+    minLength: [2, "A name needs at least 2 letters"], // Om and Raj are names too
   },
   email: {
     type: String,
@@ -47,13 +47,21 @@ const userSchema = new mongoose.Schema({
   },
   resetPasswordToken: { type: String, select: false },
   resetPasswordExpire: { type: Date, select: false },
-}, { timestamps: true });
+  passwordChangedAt: { type: Date, select: false },
+}, {
+  timestamps: true,
+  toJSON: {
+    // An account that was just made or signed in to holds these. They never leave the server.
+    transform: (doc, { password, resetPasswordToken, resetPasswordExpire, passwordChangedAt, ...user }) => user,
+  },
+});
 
 userSchema.pre("save", async function () {
   // Without the return, saving anything else on the account hashed the password again
   if (!this.isModified("password")) return;
 
   this.password = await bcrypt.hash(this.password, 10);
+  if (!this.isNew) this.passwordChangedAt = new Date();
 });
 
 // JWT TOKEN

@@ -1,25 +1,32 @@
+/* Two big words: the one you chose is bright, the other waits */
 .authTabs {
   display: flex;
-  gap: 24px;
-  margin-bottom: 26px;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 30px;
 }
 
 .authTabs button {
-  min-height: 44px;
+  min-height: 52px;
   padding: 0;
   border: 0;
-  border-bottom: 3px solid transparent;
   background: none;
-  color: var(--soft);
-  font-weight: 620;
+  color: inherit;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 780;
+  font-stretch: 76%;
+  letter-spacing: -0.02em;
+  opacity: 0.62;
   cursor: pointer;
+  transition: opacity 0.2s;
 }
 
-.authTabs button:hover {
-  color: var(--text);
+.authTabs button:hover,
+.authTabs button[aria-pressed="true"] {
+  opacity: 1;
 }
 
 .authTabs button[aria-pressed="true"] {
-  border-color: var(--text);
-  color: var(--text);
+  text-decoration: underline 4px;
+  text-underline-offset: 0.22em;
 }

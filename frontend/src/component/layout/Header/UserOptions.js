@@ -6,14 +6,12 @@ import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { toast } from "react-toastify";
-import { logout } from "../../../actions/userAction";
+import useSignOut from "../../../utils/useSignOut";
 
 const UserOptions = ({ user }) => {
   const [anchor, setAnchor] = useState(null);
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const signOut = useSignOut();
 
   const go = (path) => () => {
     setAnchor(null);
@@ -22,9 +20,7 @@ const UserOptions = ({ user }) => {
 
   const logoutUser = () => {
     setAnchor(null);
-    dispatch(logout());
-    toast.success("You're signed out");
-    navigate("/");
+    signOut();
   };
 
   const options = [
@@ -45,7 +41,7 @@ const UserOptions = ({ user }) => {
         aria-expanded={Boolean(anchor)}
         onClick={(e) => setAnchor(e.currentTarget)}
       >
-        <img src={user?.avatar?.url || "/Profile.png"} alt="" />
+        <img src={user?.avatar?.url || "/Profile.png"} alt="" onError={(e) => e.target.src.endsWith("/Profile.png") || (e.target.src = "/Profile.png")} />
       </button>
       <Menu
         anchorEl={anchor}

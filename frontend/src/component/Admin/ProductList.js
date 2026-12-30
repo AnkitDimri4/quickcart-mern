@@ -40,6 +40,8 @@ const ProductList = () => {
   };
 
   const deleteProductHandler = (id) => {
+    const name = products?.find((p) => p._id === id)?.name;
+    if (!window.confirm(`Delete ${name ? `"${name}"` : "this product"}? Its pictures and reviews go too, and this can't be undone.`)) return;
     dispatch(deleteProduct(id));
   };
 

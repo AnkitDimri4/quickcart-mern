@@ -34,34 +34,8 @@ const PriceTag = ({ number, one }) => (
   </i>
 );
 
-// The two cords from the nail to the corners of a door sign
-const cords = (
-  <svg className="cords" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M50 4 10 40M50 4 90 40" vectorEffect="non-scaling-stroke" />
-  </svg>
-);
-
 // What a sign needs besides its words
 const PARTS = {
-  door: cords,
-  "door-back": cords,
-  badge: <i className="slot" />,
-  fob: (
-    <i className="keyRing" aria-hidden="true">
-      <i data-sway="">
-        <svg viewBox="0 0 48 132">
-          <path d="M24 3a21 21 0 0 1 5 41.4V120l-5 6-5-6V44.4A21 21 0 0 1 24 3Zm0 9a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z" />
-          <path d="M29 84h13v9H37v5h5v11H29Z" />
-        </svg>
-      </i>
-    </i>
-  ),
-  dots: (
-    <svg className="eye" viewBox="0 0 48 32" aria-hidden="true">
-      <path d="M2 16Q12 3 24 3T46 16Q36 29 24 29T2 16Z" />
-      <circle cx="24" cy="16" r="6.5" />
-    </svg>
-  ),
   bubble: <i className="tail" />,
   packed: (
     <svg className="sideUp" viewBox="0 0 60 50" aria-hidden="true">
@@ -80,8 +54,7 @@ const PARTS = {
   ),
 };
 
-const BY_LETTER = ["bubble", "packed", "paper", "keys", "dots"];
-const HANGS = ["door", "door-back", "badge"]; // the whole sign swings
+const BY_LETTER = ["bubble", "packed", "paper"];
 const IN_THE_SUN = ["block", "wall"];
 
 // A page's title. On a street every shop has a different sign, so every page has one too: `look` says which (Title.css).
@@ -91,8 +64,7 @@ const Title = ({ look = "block", edge, tag, below, children }) => {
   const words = [].concat(children).join("").split(" ");
   const letters = words.join("").length;
   const inPieces = look === "board" || BY_LETTER.includes(look);
-  const hangs = HANGS.includes(look);
-  useSway(title, look === "paper" ? letters : tag || hangs || look === "fob" ? 1 : 0);
+  useSway(title, look === "paper" ? letters : tag ? 1 : 0);
 
   // The pointer is the sun: the shadow of the letters turns away from it. Or it holds the magnifying glass.
   const lens = look === "lens";
@@ -188,13 +160,7 @@ const Title = ({ look = "block", edge, tag, below, children }) => {
       aria-label={inPieces ? words.join(" ") : undefined}
       style={edge && { "--edge": edge }}
     >
-      {hangs ? (
-        <span className="hanging" data-sway="">
-          {sign}
-        </span>
-      ) : (
-        sign
-      )}
+      {sign}
     </h1>
   );
 };

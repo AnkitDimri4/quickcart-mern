@@ -4,7 +4,6 @@ const { ACCENTS, CATEGORIES } = require("../utils/catalog");
 const imageSchema = new mongoose.Schema({
   public_id: { type: String, required: true },
   url: { type: String, required: true },
-  // True for a picture with no background, which can stand in front of large type
 });
 
 const reviewSchema = new mongoose.Schema(
@@ -89,6 +88,12 @@ const productSchema = new mongoose.Schema(
       type: Number,
       min: [0, "A price can't be below 0"],
       max: [99999999, "That price is too high"],
+      validate: {
+        validator(oldPrice) {
+          return oldPrice == null || oldPrice > this.price;
+        },
+        message: "The price before the offer has to be higher than the price now",
+      },
     },
     // Colours to choose from. `picture` is the place in `images` of that colour's first picture.
     colors: {

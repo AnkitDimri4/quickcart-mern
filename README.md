@@ -34,6 +34,8 @@
 
 ### 👤 User Features
 
+* Every small form stands in a place of its own: the shop's door, a key with its tag, a lock, a keyboard, a staff badge
+* The lock counts the letters of a new password and closes as it gets harder to guess
 * User Authentication (Login / Signup using JWT cookies)
 * Profile Management
 * Product Search, Filtering & Pagination
@@ -71,6 +73,9 @@
 
 ###  Backend Features
 
+* Signing out clears the cookie, and a new password signs out every other device
+* After ten wrong passwords from one place, an account is closed there for 15 minutes. The forgotten password page never says whether an email has an account
+* The stock goes down when an order is paid, once, and comes back when an unsent order is deleted
 * REST API Development using Express.js
 * MongoDB Database Integration using Mongoose
 * JWT Authentication with Secure Cookies
@@ -176,6 +181,9 @@ The code is in `backend/utils/checkout.js`, `backend/controllers/paymentControll
 ## Environment Variables
 
 ### Frontend `.env`
+
+Only needed on your own computer. The live site asks its own address, and `frontend/vercel.json` passes that on to the
+server. Safari only keeps the sign-in cookie that way. A new server address goes into that file.
 
 ```
 REACT_APP_API_URL=https://your-backend-url.onrender.com

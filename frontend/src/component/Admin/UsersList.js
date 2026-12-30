@@ -23,6 +23,8 @@ const UsersList = () => {
   );
 
   const deleteUserHandler = (id) => {
+    const name = users?.find((u) => u._id === id)?.name;
+    if (!window.confirm(`Delete the account${name ? ` of ${name}` : ""}? This can't be undone.`)) return;
     dispatch(deleteUser(id));
   };
 

@@ -12,7 +12,7 @@ const STEPS = ["Address", "Check", "Pay"];
 // The three checkout pages: the step on the left, the receipt on the counter
 const LOOKS = ["label", "checked", "card"];
 
-const Checkout = ({ step, title, action, children }) => {
+const Checkout = ({ step, title, below, action, children }) => {
   const { cartItems, shippingInfo } = useSelector((state) => state.cart);
 
   // Nothing to pay for, or nowhere to send it
@@ -29,7 +29,9 @@ const Checkout = ({ step, title, action, children }) => {
             </li>
           ))}
         </ol>
-        <Title look={LOOKS[step]}>{title}</Title>
+        <Title look={LOOKS[step]} below={below}>
+          {title}
+        </Title>
         {children}
       </div>
       <Receipt items={cartItems} sums={totals(cartItems)}>
