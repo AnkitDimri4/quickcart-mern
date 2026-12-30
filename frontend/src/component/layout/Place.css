@@ -40,11 +40,13 @@
 }
 
 /* The lamp shines brightly on this wall, so it's a little darker under the words */
-.at-lock .placeArt::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--wall) 65%, transparent) 64%);
+@media (min-width: 861px) {
+  .at-lock .placeArt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--wall) 65%, transparent) 64%);
+  }
 }
 
 /* The picture covers the place, and the thing on it stays in the middle of the left side. Everything laid on the picture
@@ -214,6 +216,12 @@
   .placeArt {
     -webkit-mask-image: linear-gradient(#000 84%, transparent);
     mask-image: linear-gradient(#000 84%, transparent);
+  }
+
+  /* The lamps are at the foot of the lock: they stay clear */
+  .at-lock .placeArt {
+    -webkit-mask-image: linear-gradient(#000 95%, transparent);
+    mask-image: linear-gradient(#000 95%, transparent);
   }
 }
 
