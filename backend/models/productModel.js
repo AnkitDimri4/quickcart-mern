@@ -22,6 +22,9 @@ const reviewSchema = new mongoose.Schema(
       trim: true,
       maxLength: [1000, "A review can be up to 1,000 characters"],
     },
+    // The shop's answer, shown under the review
+    answer: { type: String, trim: true, maxLength: [600, "An answer can be up to 600 characters"] },
+    answeredAt: Date,
   },
   { timestamps: true }
 );

@@ -8,6 +8,8 @@ const {
   createProductReview,
   getProductReviews,
   deleteReview,
+  getAdminReviews,
+  answerReview,
   getAdminProducts,
   getKinds,
   addSamples,
@@ -52,6 +54,9 @@ router
 router.route("/product/:id").get(forEveryone, getProductDetails);
 
 router.route("/review").put(isAuthenticatedUser, createProductReview);
+
+router.route("/admin/reviews").get(isAuthenticatedUser, authorizeRoles("admin"), getAdminReviews);
+router.route("/admin/reviews/:product/:id").put(isAuthenticatedUser, authorizeRoles("admin"), answerReview);
 
 router
   .route("/reviews")

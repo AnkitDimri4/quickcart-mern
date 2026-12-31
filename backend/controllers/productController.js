@@ -299,19 +299,50 @@ exports.getProductReviews = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// Finds a review of a product, or says what's missing
+const findReview = async (productId, id) => {
+  const product = await Product.findById(productId);
+  if (!product) throw new ErrorHander("Product not found", 404);
+  const review = product.reviews.id(id);
+  if (!review) throw new ErrorHander("Review not found", 404);
+  return { product, review };
+};
+
+// The reviews of all products, newest first -- Admin
+exports.getAdminReviews = catchAsyncErrors(async (req, res, next) => {
+  const products = await Product.find({ numOfReviews: { $gt: 0 } }).select("name accent category images reviews");
+  const reviews = products
+    .flatMap(({ _id, name, accent, category, images, reviews: all }) =>
+      all.map((review) => ({ ...review.toObject(), product: { _id, name, accent, category, images: images.slice(0, 1) } }))
+    )
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  res.status(200).json({
+    success: true,
+    reviews,
+  });
+});
+
+// The shop's answer to a review. An empty one takes it away. -- Admin
+exports.answerReview = catchAsyncErrors(async (req, res, next) => {
+  const { answer } = req.body;
+  if (typeof answer !== "string") return next(new ErrorHander("Write an answer first", 400));
+
+  const { product, review } = await findReview(req.params.product, req.params.id);
+  review.answer = answer.trim() || undefined;
+  review.answeredAt = review.answer && new Date();
+  await product.save({ validateModifiedOnly: true });
+
+  res.status(200).json({
+    success: true,
+    answer: review.answer,
+    answeredAt: review.answeredAt,
+  });
+});
+
 // Delete Review
 exports.deleteReview = catchAsyncErrors(async (req, res, next) => {
-  const product = await Product.findById(req.query.productId);
-
-  if (!product) {
-    return next(new ErrorHander("Product not found", 404));
-  }
-
-  const review = product.reviews.id(req.query.id);
-
-  if (!review) {
-    return next(new ErrorHander("Review not found", 404));
-  }
+  const { product, review } = await findReview(req.query.productId, req.query.id);
 
   if (req.user.role !== "admin" && !review.user.equals(req.user._id)) {
     return next(new ErrorHander("You can only delete your own review", 403));
