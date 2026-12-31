@@ -1,0 +1,626 @@
+.productFormBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 0 72px;
+  padding-block: 20px 72px;
+}
+
+/* One question, with its name on the left */
+.part {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px 44px;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid var(--text);
+}
+
+.part:last-child {
+  border-bottom: 0;
+}
+
+.part h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.part h2 + p {
+  max-width: 30ch;
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.words {
+  display: block;
+}
+
+.words textarea {
+  display: block;
+  width: 100%;
+  min-height: 8.4em;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.words small {
+  display: block;
+  margin-top: 6px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lines to type on. The next one is always there. */
+.rows {
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows input[type="text"] {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+  font-weight: 560;
+}
+
+.rows input[list] {
+  flex: 0 1 34%;
+}
+
+.rows input::placeholder,
+.words textarea::placeholder,
+.chips input::placeholder {
+  color: var(--soft);
+  font-weight: 440;
+  opacity: 0.85;
+}
+
+.rows li:focus-within {
+  border-bottom-color: var(--text);
+}
+
+.rows input:focus,
+.words textarea:focus,
+.chips input:focus {
+  outline: none;
+}
+
+.words textarea:focus {
+  border-bottom-color: var(--text);
+}
+
+.rowsGone,
+.chips li button {
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rowsGone:hover,
+.chips li button:hover {
+  color: var(--bad);
+}
+
+/* A drop of paint: the colour itself is the button */
+.rows input[type="color"] {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.rows input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.rows input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+}
+
+.rows input[type="color"]::-moz-color-swatch {
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+}
+
+.rows input[type="color"] + input[type="text"] {
+  flex: 1 1 150px;
+}
+
+.pickPicture {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.pickPicture button {
+  width: 44px;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.pickPicture img {
+  width: 44px;
+  height: 55px;
+  border-radius: 3px;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.pickPicture button:hover img,
+.pickPicture [aria-pressed="true"] img {
+  opacity: 1;
+}
+
+.pickPicture [aria-pressed="true"] {
+  border-bottom-color: var(--text);
+}
+
+.chips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-left: 18px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-weight: 620;
+}
+
+.chips li button {
+  margin: 0;
+}
+
+.chips .chipsNext {
+  flex: 1 1 130px;
+  max-width: 260px;
+  padding: 0 4px;
+  border-width: 0 0 1px;
+  border-color: var(--line-strong);
+  border-radius: 0;
+}
+
+.chips .chipsNext:focus-within {
+  border-color: var(--text);
+}
+
+.chips input {
+  width: 100%;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 560;
+}
+
+.chipsMore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 12px 0 0;
+}
+
+.chipsMore button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.chipsMore button:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Rolls of paper to choose from. The chosen one is pulled up. */
+.rolls {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.rolls [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 10px;
+}
+
+.rolls [role="group"] > * {
+  position: relative;
+  width: 36px;
+  height: 112px;
+  padding: 0;
+  border: 0;
+  border-radius: 18px / 7px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.2) 30%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.42)), var(--roll);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease);
+}
+
+/* The open end, with its cardboard tube */
+.rolls [role="group"] > *::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #3a2c1c 0 17%, #b99566 18% 27%, transparent 28%), linear-gradient(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.34)), var(--roll);
+}
+
+.rolls [role="group"] > *:hover {
+  transform: translateY(-5px);
+}
+
+.rolls [aria-pressed="true"],
+.rolls .chosen {
+  transform: translateY(-13px);
+}
+
+.rolls [aria-pressed="true"]::after,
+.rolls .chosen::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px -9px;
+  height: 3px;
+  background: var(--text);
+}
+
+.rolls .own {
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.rolls input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rolls .own:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 54px;
+  height: 30px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 14px 50%, var(--line-strong) 9px, transparent 9.5px);
+  appearance: none;
+  cursor: pointer;
+}
+
+.switch input:checked {
+  border-color: var(--green);
+  background: radial-gradient(circle at 38px 50%, #fff 9px, var(--green) 9.5px);
+}
+
+.productMore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.btn.danger {
+  color: var(--bad);
+}
+
+/* The card, the way the shop shows it */
+.productFormBody aside {
+  position: sticky;
+  top: calc(var(--head) + 24px);
+  align-self: start;
+  padding-top: 34px;
+}
+
+.productFormBody aside h2 {
+  margin: 0 0 18px;
+  font-size: 1.75rem;
+}
+
+.productFormBody aside > a {
+  display: inline-block;
+  margin-top: 14px;
+  line-height: 44px;
+  text-underline-offset: 4px;
+}
+
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--night);
+  color: #fff;
+  animation: riseUp 0.35s var(--ease);
+}
+
+.saveBar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  padding-block: 13px;
+}
+
+.saveBar p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.saveBar .btn:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.saveBar :focus-visible {
+  outline-color: #fff;
+}
+
+/* All of its pictures, like a strip of film under the studio */
+.strip {
+  padding: 26px 0 14px;
+  background: var(--night);
+  color: #fff;
+}
+
+.strip ol,
+.strip p {
+  width: var(--wide);
+  margin: 0 auto;
+}
+
+.strip ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.strip li {
+  width: 104px;
+}
+
+.strip li button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+}
+
+.strip img {
+  width: 100%;
+  height: 130px;
+  border-radius: 4px;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+.strip li button b {
+  display: block;
+  padding-top: 5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.strip li button:hover img {
+  transform: scale(1.03);
+}
+
+.strip [aria-pressed="true"] img {
+  outline: 3px solid var(--tag);
+  outline-offset: 2px;
+}
+
+.strip .held {
+  opacity: 0.35;
+}
+
+.stripAdd {
+  position: relative; /* or its hidden field makes the page wider */
+  display: grid;
+  place-items: center;
+  height: 130px;
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.stripAdd:hover {
+  border-color: #fff;
+}
+
+.stripAdd:focus-within,
+.strip :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.stripAdd b {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 460;
+  line-height: 1;
+}
+
+.strip p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  min-height: 52px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.strip p b {
+  color: #fff;
+  font-weight: 620;
+}
+
+.strip p button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.strip p button:disabled {
+  color: rgba(255, 255, 255, 0.42);
+  text-decoration: none;
+  cursor: default;
+}
+
+@media (max-width: 1180px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .productFormBody {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 0 44px;
+  }
+}
+
+@media (max-width: 820px) {
+  .productFormBody {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0 40px;
+  }
+
+  .productFormBody > div {
+    width: 100%;
+  }
+
+  .productFormBody aside {
+    position: static;
+    width: min(320px, 100%);
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .part {
+    padding: 26px 0 28px;
+  }
+
+  .strip ol {
+    flex-wrap: nowrap;
+    width: auto;
+    padding: 4px var(--side);
+    overflow-x: auto;
+  }
+
+  .strip li {
+    flex: none;
+    width: 88px;
+  }
+
+  .strip img,
+  .stripAdd {
+    height: 110px;
+  }
+
+  /* What the fact is about stands small above it */
+  .rows input[list] {
+    flex: 1 0 100%;
+    height: 34px;
+    margin: 8px 0 -12px;
+    color: var(--soft);
+    font-size: 0.95rem;
+  }
+
+  .rolls [role="group"] > * {
+    width: 34px;
+    height: 92px;
+  }
+
+  .saveBar p.long {
+    flex-basis: 100%;
+  }
+
+  .saveBar p {
+    flex-basis: auto;
+  }
+
+  .saveBar .btn {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveBar {
+    animation: none;
+  }
+}
