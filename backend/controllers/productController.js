@@ -1,4 +1,5 @@
 const Product = require("../models/productModel");
+const isIdList = require("../utils/idList");
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
@@ -207,14 +208,11 @@ exports.addStock = catchAsyncErrors(async (req, res, next) => {
 // Starts an offer for several products, or ends it with 0 percent. A second offer starts from the full price again, so two
 // times 20% isn't 36% -- Admin
 exports.setOffer = catchAsyncErrors(async (req, res, next) => {
-  const { percent } = req.body;
-  const ids = [].concat(req.body.products || []).map(String);
+  const { percent, products: ids } = req.body;
   if (!Number.isInteger(percent) || percent < 0 || percent > 90) {
     return next(new ErrorHander("An offer is a whole number from 1 to 90 percent", 400));
   }
-  if (!ids.length || ids.length > 500 || !ids.every((id) => /^[0-9a-f]{24}$/i.test(id))) {
-    return next(new ErrorHander("Choose the products first", 400));
-  }
+  if (!isIdList(ids)) return next(new ErrorHander("Choose the products first", 400));
 
   const found = await Product.find({ _id: { $in: ids } }).select("price oldPrice");
   const products = found.map(({ _id, price, oldPrice }) => {

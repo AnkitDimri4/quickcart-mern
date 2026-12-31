@@ -4,6 +4,7 @@ const {
   getCollection,
   getAdminCollections,
   createCollection,
+  orderCollections,
   updateCollection,
   deleteCollection,
 } = require("../controllers/collectionController");
@@ -18,6 +19,7 @@ router.route("/collections").get(forEveryone, getCollections);
 router.route("/collections/:slug").get(forEveryone, getCollection);
 
 router.route("/admin/collections").get(admin, getAdminCollections).post(admin, createCollection);
+router.route("/admin/collections/order").put(admin, orderCollections);
 router.route("/admin/collections/:id").put(admin, updateCollection).delete(admin, deleteCollection);
 
 module.exports = router;
