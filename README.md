@@ -8,25 +8,83 @@
 ---
 
 > **Live Frontend:** [https://quickcart-mern.vercel.app/](https://quickcart-mern.vercel.app/)
-- > **Backend API (Deployed on Render):** `https://your-backend-url.onrender.com`
+> **Server:** on Render. The website passes everything under `/api` on to it, so there's only one address to remember.
 ---
-## Project Screenshots
+## Before and now
 
-### UI Preview
+On the left is the first version. On the right is the shop as it looks today, where every page has a design of its own.
 
-| ![img1](https://github.com/user-attachments/assets/2eefd77e-6808-472b-85be-f4e43edf3b20) | ![img2](https://github.com/user-attachments/assets/33ce5548-26be-4ada-b385-a697c73b7ef8) | ![img3](https://github.com/user-attachments/assets/5fc3aff4-c5fe-4357-92e9-6f078a243502) 
-|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| ![img4](https://github.com/user-attachments/assets/edd1acd3-cff0-4c4d-a5b1-972b49fda2e2) | ![img5](https://github.com/user-attachments/assets/c0ac5cb3-8654-4b3d-9b51-de218058464f) | ![img6](https://github.com/user-attachments/assets/f6cf1e1a-3fa8-4f01-bf8e-cdbec67234c4) 
-| ![img7](https://github.com/user-attachments/assets/576dddd4-eb13-4eae-a87e-7c05a3074527) | ![img8](https://github.com/user-attachments/assets/508074b4-1e2e-46db-8288-50c8a5e693a3) | ![img9](https://github.com/user-attachments/assets/e51fd885-b93e-453a-bf5b-f76c03c25dd1) 
-| ![img10](https://github.com/user-attachments/assets/69418177-ee4f-4560-b44d-0523ef59795e) | ![img11](https://github.com/user-attachments/assets/f60f0b9f-4a45-451f-9ff6-c25481e0551f) | ![img12](https://github.com/user-attachments/assets/2e4e9335-ed00-495e-bdbd-755fb77baa6e) 
-| ![img13](https://github.com/user-attachments/assets/b2ac65e8-8c12-4b04-9de4-2d953e6c5043) | ![img14](https://github.com/user-attachments/assets/2799900a-98dc-4d72-b675-ac2f59aedf0f) | ![img15](https://github.com/user-attachments/assets/429efbf3-ae46-4583-91cf-0e4abdb80091) 
-| ![img16](https://github.com/user-attachments/assets/871dfa61-c84f-48da-92e1-61b0179852f0) | ![img17](https://github.com/user-attachments/assets/af50924d-4e99-45e5-ab4f-ed66b75241dd) | ![img18](https://github.com/user-attachments/assets/4e99d202-66f9-4d05-b706-bc34679e632d) 
-| ![img19](https://github.com/user-attachments/assets/9dfceeef-8945-4d84-bf0a-936d2dc13982) | ![img20](https://github.com/user-attachments/assets/b702dc76-6059-4aaf-9bbf-f4918b26bbf6) | ![img21](https://github.com/user-attachments/assets/6d44569c-69c2-495c-b929-dba06a0846cd) 
-| ![img22](https://github.com/user-attachments/assets/b8862fcc-98ef-4905-9004-0db099d174a7) | ![img23](https://github.com/user-attachments/assets/a19297a7-ad41-4e2e-bc20-066e64f203c7) | ![img24](https://github.com/user-attachments/assets/98c3129a-674f-4932-b608-3d14fd743d27) 
-| ![img25](https://github.com/user-attachments/assets/31c8ee4a-ae14-4fc6-858a-84674107afb2) | ![img26](https://github.com/user-attachments/assets/0673d60a-8337-4826-b033-ca50632fed6a) | ![img27](https://github.com/user-attachments/assets/c2c62936-e61e-4910-8765-a612a2497c9e) 
-| ![img28](https://github.com/user-attachments/assets/dce7bbd4-9e27-4cee-b41b-6706dbad1d06) | ![img29](https://github.com/user-attachments/assets/20da398b-30d0-4be2-9814-d0384f8a146c) | ![img30](https://github.com/user-attachments/assets/1cdae0d9-d1ea-48a8-9b75-6da1a6036015) 
-| ![img31](https://github.com/user-attachments/assets/b64ff2eb-d801-4fbe-8e7f-fef7b38d3184) | ![img32](https://github.com/user-attachments/assets/261a2537-eb14-4c2a-ab6d-f83ed9b35440) | ![img33](https://github.com/user-attachments/assets/3199c71a-cd4f-45d8-85c3-3a2e69455a24) 
-| ![img34](https://github.com/user-attachments/assets/a59bfc3e-ae03-4995-9935-8cec2bdb61cb) | ![img35](https://github.com/user-attachments/assets/e7fa9be1-e6c2-4cd2-863a-0821ea7090e5) | ![img36](https://github.com/user-attachments/assets/b47f3dbd-afa6-42bd-911c-054a2e55a661) 
+<table>
+  <tr><th width="50%">Before</th><th width="50%">Now</th></tr>
+  <tr><td colspan="2"><b>Home</b>: a street of lit shop windows to walk past</td></tr>
+  <tr><td><img src="docs/pictures/before/home.webp" alt="Home, before"></td><td><img src="docs/pictures/now/home.webp" alt="Home, now"></td></tr>
+  <tr><td colspan="2"><b>Further down the home page</b>: every window is a scene of its own</td></tr>
+  <tr><td><img src="docs/pictures/before/more.webp" alt="Further down the home page, before"></td><td><img src="docs/pictures/now/more.webp" alt="Further down the home page, now"></td></tr>
+  <tr><td colspan="2"><b>All products</b>: departments with pictures, filters, offers and saved things</td></tr>
+  <tr><td><img src="docs/pictures/before/products.webp" alt="All products, before"></td><td><img src="docs/pictures/now/products.webp" alt="All products, now"></td></tr>
+  <tr><td colspan="2"><b>Basket</b>: the title is a trolley, and the receipt adds up as you shop</td></tr>
+  <tr><td><img src="docs/pictures/before/basket.webp" alt="Basket, before"></td><td><img src="docs/pictures/now/basket.webp" alt="Basket, now"></td></tr>
+  <tr><td colspan="2"><b>Paying</b>: the card stands above its fields, with the receipt beside it</td></tr>
+  <tr><td><img src="docs/pictures/before/pay.webp" alt="Paying, before"></td><td><img src="docs/pictures/now/pay.webp" alt="Paying, now"></td></tr>
+  <tr><td colspan="2"><b>Your orders</b>: a board, and a line that shows how far each parcel has come</td></tr>
+  <tr><td><img src="docs/pictures/before/orders.webp" alt="Your orders, before"></td><td><img src="docs/pictures/now/orders.webp" alt="Your orders, now"></td></tr>
+  <tr><td colspan="2"><b>Account</b>: tags on a rail lead to orders, saved things and the profile</td></tr>
+  <tr><td><img src="docs/pictures/before/account.webp" alt="Account, before"></td><td><img src="docs/pictures/now/account.webp" alt="Account, now"></td></tr>
+  <tr><td colspan="2"><b>Sign in</b>: the sign hangs in the shop's door</td></tr>
+  <tr><td><img src="docs/pictures/before/signin.webp" alt="Sign in, before"></td><td><img src="docs/pictures/now/signin.webp" alt="Sign in, now"></td></tr>
+  <tr><td colspan="2"><b>About</b>: the shop cut open, with a room for every part of the work</td></tr>
+  <tr><td><img src="docs/pictures/before/about.webp" alt="About, before"></td><td><img src="docs/pictures/now/about.webp" alt="About, now"></td></tr>
+  <tr><td colspan="2"><b>The foot of every page</b>: the whole shop at night, with the time in Dehradun</td></tr>
+  <tr><td><img src="docs/pictures/before/footer.webp" alt="The foot of every page, before"></td><td><img src="docs/pictures/now/footer.webp" alt="The foot of every page, now"></td></tr>
+</table>
+
+<details>
+<summary><b>9 more pages, before and now</b></summary>
+<br>
+
+<table>
+  <tr><th width="50%">Before</th><th width="50%">Now</th></tr>
+  <tr><td colspan="2"><b>Search</b>: a shop window to look into while you search</td></tr>
+  <tr><td><img src="docs/pictures/before/search.webp" alt="Search, before"></td><td><img src="docs/pictures/now/search.webp" alt="Search, now"></td></tr>
+  <tr><td colspan="2"><b>New account</b>: the same door, with another sign</td></tr>
+  <tr><td><img src="docs/pictures/before/signup.webp" alt="New account, before"></td><td><img src="docs/pictures/now/signup.webp" alt="New account, now"></td></tr>
+  <tr><td colspan="2"><b>Delivery address</b>: what you type is written on the parcel's label</td></tr>
+  <tr><td><img src="docs/pictures/before/address.webp" alt="Delivery address, before"></td><td><img src="docs/pictures/now/address.webp" alt="Delivery address, now"></td></tr>
+  <tr><td colspan="2"><b>Checking the order</b>: everything once more before paying</td></tr>
+  <tr><td><img src="docs/pictures/before/check.webp" alt="Checking the order, before"></td><td><img src="docs/pictures/now/check.webp" alt="Checking the order, now"></td></tr>
+  <tr><td colspan="2"><b>Order placed</b>: the shop says it with a neon sign</td></tr>
+  <tr><td><img src="docs/pictures/before/placed.webp" alt="Order placed, before"></td><td><img src="docs/pictures/now/placed.webp" alt="Order placed, now"></td></tr>
+  <tr><td colspan="2"><b>Forgotten password</b>: keys with a tag</td></tr>
+  <tr><td><img src="docs/pictures/before/forgot.webp" alt="Forgotten password, before"></td><td><img src="docs/pictures/now/forgot.webp" alt="Forgotten password, now"></td></tr>
+  <tr><td colspan="2"><b>Change password</b>: the words are on the keys of a keyboard</td></tr>
+  <tr><td><img src="docs/pictures/before/password.webp" alt="Change password, before"></td><td><img src="docs/pictures/now/password.webp" alt="Change password, now"></td></tr>
+  <tr><td colspan="2"><b>Edit profile</b>: a badge that shows the name and photo as you change them</td></tr>
+  <tr><td><img src="docs/pictures/before/profile.webp" alt="Edit profile, before"></td><td><img src="docs/pictures/now/profile.webp" alt="Edit profile, now"></td></tr>
+  <tr><td colspan="2"><b>Contact</b>: the title is a speech bubble</td></tr>
+  <tr><td><img src="docs/pictures/before/contact.webp" alt="Contact, before"></td><td><img src="docs/pictures/now/contact.webp" alt="Contact, now"></td></tr>
+</table>
+
+</details>
+
+### New since the first version
+
+<table>
+  <tr><td width="50%"><img src="docs/pictures/now/turn.webp" alt="Products that turn"><br>Products that turn: drag the picture to see all the way round</td><td width="50%"><img src="docs/pictures/now/collections.webp" alt="Collections, each with a shop window"><br>Collections, each with a shop window</td></tr>
+  <tr><td width="50%"><img src="docs/pictures/now/collection.webp" alt="One collection"><br>One collection: its window first, then the things in it</td><td width="50%"><img src="docs/pictures/now/saved.webp" alt="Saved things"><br>Saved things</td></tr>
+  <tr><td width="50%"><img src="docs/pictures/now/parcel.webp" alt="One order"><br>One order: the parcel, how far it is, and the receipt</td><td width="50%"><img src="docs/pictures/now/lock.webp" alt="New password"><br>New password: the lock closes as it gets harder to guess</td></tr>
+  <tr><td width="50%"><img src="docs/pictures/now/lost.webp" alt="A page that doesn't exist"><br>A page that doesn't exist</td><td width="50%"><img src="docs/pictures/now/phone.webp" alt="The shop on a phone"><br>The shop on a phone</td></tr>
+</table>
+
+### Back office
+
+These pages still have their first look. The new one comes next.
+
+<table>
+  <tr><td width="33%"><img src="docs/pictures/before/admin-dashboard.webp" alt="Back office: Dashboard"><br>Dashboard</td><td width="33%"><img src="docs/pictures/before/admin-products.webp" alt="Back office: Products"><br>Products</td><td width="33%"><img src="docs/pictures/before/admin-new.webp" alt="Back office: New product"><br>New product</td></tr>
+  <tr><td width="33%"><img src="docs/pictures/before/admin-orders.webp" alt="Back office: Orders"><br>Orders</td><td width="33%"><img src="docs/pictures/before/admin-people.webp" alt="Back office: Users"><br>Users</td><td width="33%"><img src="docs/pictures/before/admin-reviews.webp" alt="Back office: Reviews"><br>Reviews</td></tr>
+</table>
+
+Names, emails, phone numbers and addresses in the old pictures are covered. The customer in the new ones is made up.
 
 ---
 
