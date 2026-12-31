@@ -7,6 +7,7 @@ const {
   updateOrder,
   deleteOrder,
 } = require("../controllers/orderController");
+const { getNumbers } = require("../controllers/numbersController");
 const router = express.Router();
 
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
@@ -16,6 +17,10 @@ router.route("/order/new").post(isAuthenticatedUser, newOrder);
 router.route("/order/:id").get(isAuthenticatedUser, getSingleOrder);
 
 router.route("/orders/me").get(isAuthenticatedUser, myOrders);
+
+router
+  .route("/admin/numbers")
+  .get(isAuthenticatedUser, authorizeRoles("admin"), getNumbers);
 
 router
   .route("/admin/orders")

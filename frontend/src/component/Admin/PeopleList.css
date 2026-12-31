@@ -1,0 +1,210 @@
+/* Every row of badges hangs on one line */
+.badges {
+  --row: 484px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  grid-auto-rows: var(--row);
+  background: repeating-linear-gradient(var(--text) 0 1px, transparent 1px var(--row));
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 0 14px;
+  perspective: 1100px;
+}
+
+/* The hook, the band around it, and the clip */
+.badge > i {
+  position: relative;
+  width: 30px;
+  height: 84px;
+  margin-bottom: -20px;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent 40% 60%, rgba(0, 0, 0, 0.2)), var(--band);
+  clip-path: polygon(12% 0, 88% 0, 64% 78%, 64% 100%, 36% 100%, 36% 78%);
+  transform-origin: 50% 0;
+}
+
+.badge > i::after {
+  content: "";
+  position: absolute;
+  inset: 62px 0 0;
+  background: linear-gradient(90deg, #7b8387, #eef0f1 45%, #8b9397);
+}
+
+.badgeCard {
+  position: relative;
+  width: min(100%, 300px);
+  height: 372px;
+  transform-origin: 50% -64px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s var(--ease);
+}
+
+.badge:hover:not(.turned) .badgeCard {
+  transform: rotate(1.6deg);
+}
+
+.badge.turned .badgeCard {
+  transform: rotateY(180deg);
+}
+
+.badgeFront,
+.badgeBack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(ellipse 24px 5.5px at 50% 17px, var(--night) 96%, transparent) var(--panel);
+  box-shadow: 0 14px 22px -14px rgba(11, 15, 22, 0.4);
+  backface-visibility: hidden;
+}
+
+.badgeFront {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  width: 100%;
+  padding: 34px 16px 20px;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.badgeFront small {
+  width: calc(100% + 32px);
+  padding: 7px 0;
+  background: var(--band);
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 640;
+}
+
+.staff .badgeFront small {
+  color: #fffdf6;
+}
+
+.badgeFace {
+  position: relative;
+  display: grid;
+  width: 148px;
+  aspect-ratio: 1;
+  align-self: center;
+  overflow: hidden;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--text);
+  font: 800 4.6rem/1 var(--display);
+  font-stretch: 68%;
+}
+
+.badgeFace img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge strong {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font: 780 1.75rem/1.06 var(--display);
+  font-stretch: 74%;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.badgeFront > span:last-child {
+  margin-top: 8px;
+}
+
+.badgeBack {
+  display: flex;
+  flex-direction: column;
+  padding: 42px 20px 12px;
+  transform: rotateY(180deg);
+}
+
+.badgeBack > * {
+  flex: none;
+}
+
+.badgeBack strong {
+  font-size: 1.5rem;
+  -webkit-line-clamp: 1;
+}
+
+.badgeBack > a {
+  overflow: hidden;
+  padding: 6px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badgeBack p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.badgeBack ul {
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.badgeBack ul li {
+  color: var(--soft);
+  line-height: 1.65;
+}
+
+.badgeBack ul a {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.badgeBack > div {
+  display: grid;
+  justify-items: start;
+  margin-top: auto;
+}
+
+.badgeBack .plain {
+  min-height: 34px;
+  line-height: 34px;
+}
+
+.badgeBack .danger,
+.badgeBack .asked {
+  color: var(--bad);
+}
+
+.badges ~ .officeFoot {
+  padding-bottom: 80px;
+}
+
+.officeFoot p {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeCard {
+    transition: none;
+  }
+
+  .badge:hover:not(.turned) .badgeCard {
+    transform: none;
+  }
+}

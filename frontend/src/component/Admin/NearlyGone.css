@@ -1,0 +1,226 @@
+.nearlyGone {
+  margin-top: 88px;
+}
+
+.nearlyGone h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  font-weight: 820;
+}
+
+.nearlyGone > p {
+  color: var(--soft);
+}
+
+/* One metre in the picture of the board is 590px. Every product lies on its own part of it, so the wood goes on. */
+.nearlyGone ul {
+  --row: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--row), minmax(0, 1fr));
+  gap: 44px 0;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  container-type: inline-size;
+}
+
+.nearlyGone li {
+  --at: 0;
+  background: calc(var(--at) * -100cqw / var(--row)) 196px / auto 112px repeat-x;
+}
+
+.nearlyGone li:nth-child(4n + 2) {
+  --at: 1;
+}
+
+.nearlyGone li:nth-child(4n + 3) {
+  --at: 2;
+}
+
+.nearlyGone li:nth-child(4n + 4) {
+  --at: 3;
+}
+
+.facing {
+  position: relative;
+  display: block;
+  height: 226px;
+}
+
+/* An empty place: the outline and a faint picture of what stood there */
+.facing::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  width: 152px;
+  height: 190px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 5px;
+}
+
+.facing img {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  z-index: calc(6 - var(--i));
+  width: 152px;
+  height: 190px;
+  border-radius: 5px;
+  object-fit: cover;
+  box-shadow: 2px 1px 3px rgba(20, 23, 28, 0.32);
+  filter: brightness(calc(1 - var(--i) * 0.07));
+  --i: 0;
+  transform: translate(calc(var(--i) * 19px), calc(var(--i) * -5px)) scale(calc(1 - var(--i) * 0.025));
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease);
+  animation: faceIn 0.45s var(--ease) calc(var(--i) * 0.05s) backwards;
+}
+
+.facing:is(:hover, :focus-visible) img {
+  transform: translate(calc(var(--i) * 24px), calc(var(--i) * -6px)) scale(calc(1 - var(--i) * 0.025));
+}
+
+.facing .ghost {
+  opacity: 0.2;
+  box-shadow: none;
+  filter: grayscale(1);
+  animation: none;
+}
+
+@keyframes faceIn {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--i) * 19px), -46px);
+  }
+}
+
+.shelfTag {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 46px;
+  margin: 18px 14px 0;
+  padding: 0 12px;
+  border-radius: 2px;
+  background: #fff;
+  color: #14171c;
+  font-size: 0.92rem;
+  line-height: 1.15;
+}
+
+.shelfTag b {
+  font-size: 1.45rem;
+  font-weight: 820;
+  font-stretch: 68%;
+  white-space: nowrap;
+}
+
+.nearlyGone form {
+  display: grid;
+  grid-template-columns: 72px auto;
+  justify-content: start;
+  gap: 8px;
+  padding: 26px 14px 0;
+}
+
+.nearlyGone form span {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+.nearlyGone input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.nearlyGone .btn {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+@media (max-width: 1100px) {
+  .nearlyGone ul {
+    --row: 2;
+  }
+
+  .nearlyGone li:nth-child(odd) {
+    --at: 0;
+  }
+
+  .nearlyGone li:nth-child(even) {
+    --at: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .nearlyGone {
+    margin-top: 60px;
+  }
+
+  .nearlyGone li {
+    background-position-y: 134px;
+  }
+
+  .facing {
+    height: 164px;
+  }
+
+  .facing::before {
+    left: 8px;
+    width: 104px;
+    height: 130px;
+  }
+
+  .facing img {
+    left: 8px;
+    width: 104px;
+    height: 130px;
+    transform: translate(calc(var(--i) * 11px), calc(var(--i) * -4px)) scale(calc(1 - var(--i) * 0.025));
+  }
+
+  .shelfTag {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    height: 50px;
+    margin: 16px 6px 0;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .shelfTag span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shelfTag b {
+    font-size: 1.15rem;
+  }
+
+  .nearlyGone form {
+    grid-template-columns: 56px auto;
+    padding: 24px 6px 0;
+  }
+
+  .nearlyGone .btn {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facing img {
+    animation: none;
+    transition: none;
+  }
+}

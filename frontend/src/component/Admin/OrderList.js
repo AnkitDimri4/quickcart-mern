@@ -1,133 +1,198 @@
-import React, { Fragment, useEffect } from "react";
-import { DataGrid } from "@mui/x-data-grid"; 
-import "./admin.css";
+import React, { useCallback, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { rupees } from "../../utils/catalog";
-import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom"; 
-import { Button } from "@mui/material"; 
+import { customer, dayText, shortNumber, STEPS, things, waitText } from "../../utils/office";
+import smoothly from "../../utils/smoothly";
+import { saveTable } from "../../utils/table";
+import useFetch from "../../utils/useFetch";
+import ShopError from "../Home/ShopError";
+import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
-import EditIcon from "@mui/icons-material/Edit"; 
-import DeleteIcon from "@mui/icons-material/Delete";
-import Sidebar from "./Sidebar"; 
-import {
-  deleteOrder,
-  getAllOrders,
-  clearErrors,
-} from "../../actions/orderAction";
-import { DELETE_ORDER_RESET } from "../../constants/orderConstants";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import Photo from "../Product/Photo";
+import NextStep from "./NextStep";
+import OfficeNav from "./OfficeNav";
+import Slips from "./Slips";
+import "./Orders.css";
+
+const LISTS = [
+  ["pack", "To pack", "Nothing to pack. Every order is on its way or delivered."],
+  ["way", "On the way", "Nothing is on its way."],
+  ["there", "Delivered", "Nothing has been delivered yet."],
+  ["all", "All", "No orders yet."],
+];
+const AT_ONCE = 25;
+
+// Everything about an order that somebody might look for
+const wordsOf = (order) =>
+  [
+    order._id,
+    customer(order),
+    order.user?.email,
+    order.shippingInfo.city,
+    order.shippingInfo.state,
+    order.shippingInfo.phoneNo,
+    ...order.orderItems.map(({ name }) => name),
+  ]
+    .join(" ")
+    .toLowerCase();
+
+const has = (order, words) => {
+  const text = wordsOf(order);
+  return words.every((word) => text.includes(word));
+};
+
+const saveOrders = (orders) =>
+  saveTable("quickcart-orders.csv", [
+    ["Order", "Date", "Status", "Customer", "Email", "City", "Country", "Things", "Subtotal", "GST", "Shipping", "Total"],
+    ...orders.map((order) => [
+      shortNumber(order._id),
+      order.createdAt.slice(0, 10),
+      order.orderStatus,
+      customer(order),
+      order.user?.email,
+      order.shippingInfo.city,
+      order.shippingInfo.country,
+      order.orderItems.map(({ name, quantity }) => `${quantity} x ${name}`).join("; "),
+      order.itemsPrice,
+      order.taxPrice,
+      order.shippingPrice,
+      order.totalPrice,
+    ]),
+  ]);
+
+// Such as "2 × Road Jacket and 1 more"
+const inside = (order) => {
+  if (!order.orderItems.length) return "Nothing in it";
+  const [{ name, quantity }] = order.orderItems;
+  const more = things(order) - quantity;
+  return `${quantity > 1 ? `${quantity} × ` : ""}${name}${more ? ` and ${more} more` : ""}`;
+};
+
+const Row = ({ order, onChange }) => (
+  <li style={{ viewTransitionName: `order-${order._id}` }}>
+    <Link to={`/admin/order/${order._id}`}>
+      <span className="rowPhotos">
+        {order.orderItems.slice(0, 3).map(({ _id, image }) => (
+          <Photo key={_id} src={image} small width="200" height="250" />
+        ))}
+      </span>
+      <span className="rowTo">
+        <strong>{order.shippingInfo.city}</strong>
+        {customer(order)}
+      </span>
+      <span className="rowThings">
+        {inside(order)}
+        <small>
+          {order.orderStatus === "Processing" ? waitText(order.createdAt) : `Ordered ${dayText(order.createdAt)}`}
+        </small>
+      </span>
+      <b>{rupees(order.totalPrice)}</b>
+    </Link>
+    <span className="rowStep">
+      {STEPS[order.orderStatus].next ? <NextStep order={order} onChange={onChange} /> : `Delivered ${order.deliveredAt ? dayText(order.deliveredAt) : ""}`}
+    </span>
+  </li>
+);
 
 const OrderList = () => {
-  const dispatch = useDispatch();
-  const navigate = useNavigate(); 
+  const { data, error, retry } = useFetch("/api/v1/admin/orders");
+  const [query, setQuery] = useSearchParams();
+  const [changed, setChanged] = useState({});
+  const [shown, setShown] = useState(AT_ONCE);
+  const [slips, setSlips] = useState(null);
+  const printed = useCallback(() => setSlips(null), []);
 
-  const { error, orders = [] } = useSelector((state) => state.allOrders);
-  const { error: deleteError, isDeleted } = useSelector((state) => state.order);
+  const list = LISTS.some(([name]) => name === query.get("show")) ? query.get("show") : "pack";
+  const find = query.get("find") || "";
 
-  const deleteOrderHandler = (id) => {
-    if (!window.confirm("Delete this order for good? If it hasn't been sent, its things go back on the shelf.")) return;
-    dispatch(deleteOrder(id));
+  // The orders that fit the search, in the list each of them is under
+  const found = useMemo(() => {
+    const words = find.toLowerCase().split(/\s+/).filter(Boolean);
+    const all = (data?.orders || []).map((order) => changed[order._id] || order).filter((order) => has(order, words));
+    const under = (name) => all.filter(({ orderStatus }) => STEPS[orderStatus].list === name);
+    return { pack: under("pack").reverse(), way: under("way"), there: under("there"), all }; // what waits longest is packed first
+  }, [data, changed, find]);
+
+  const go = (to) => {
+    const next = { show: list, find, ...to };
+    setQuery(Object.fromEntries(Object.entries(next).filter(([, value]) => value)), { replace: true });
+    setShown(AT_ONCE);
   };
 
-  useEffect(() => {
-    dispatch(getAllOrders()); 
-
-    if (error) {
-      toast.dismiss();
-      toast.error(error);
-      dispatch(clearErrors());
-    }
-
-    if (deleteError) {
-      toast.dismiss();
-      toast.error(deleteError);
-      dispatch(clearErrors());
-    }
-
-    if (isDeleted) {
-      toast.dismiss();
-      toast.success("Order Deleted Successfully");
-      navigate("/admin/orders");
-      dispatch({ type: DELETE_ORDER_RESET });
-    }
-  }, [dispatch, error, deleteError, isDeleted, navigate]);
-
-  const columns = [
-    { field: "id", headerName: "Order ID", minWidth: 150, flex: 1 , headerClassName: "superHeader"},
-    {
-      field: "status",
-      headerName: "Status",
-      minWidth: 110,
-      flex: 0.5,
-      headerClassName: "superHeader",
-      cellClassName: (params) =>
-        params.value === "Delivered" ? "greenColor" : "redColor",
-    },
-    {
-      field: "itemsQty",
-      headerName: "Items Qty",
-      type: "number",
-      headerClassName: "superHeader",
-      minWidth: 110,
-      flex: 0.4,
-    },
-    {
-      field: "amount",
-      valueFormatter: ({ value }) => rupees(value),
-      headerName: "Amount",
-      type: "number",
-      headerClassName: "superHeader",
-      minWidth: 110,
-      flex: 0.5,
-    },
-    {
-      field: "actions",
-      headerName: "Actions",
-      headerClassName: "superHeader",
-      minWidth: 110,
-      flex: 0.3,
-      sortable: false,
-      renderCell: (params) => (
-        <Fragment>
-          <Link to={`/admin/order/${params.id}`}>
-            <EditIcon />
-          </Link>
-          <Button onClick={() => deleteOrderHandler(params.id)}>
-            <DeleteIcon />
-          </Button>
-        </Fragment>
-      ),
-    },
-  ];
-
-  const rows = orders.map((item) => ({
-    id: item._id,
-    itemsQty: item.orderItems?.length || 0,
-    amount: item.totalPrice,
-    status: item.orderStatus,
-  }));
+  const orders = found[list];
 
   return (
-    <Fragment>
-      <MetaData title="Orders - Admin" />
+    <div className="ordersPage">
+      <MetaData title="Orders | Back office" />
+      <OfficeNav />
+      <h1 className="ordersTitle">
+        <img src="/shop/office/orders.webp" alt="Orders" />
+      </h1>
 
-      <div className="dashboard">
-        <Sidebar />
-        <div className="productListContainer">
-          <h1 id="productListHeading">Orders</h1>
+      {error && <ShopError onRetry={retry} />}
+      {!error && !data && <Loader />}
+      {data && (
+        <div className="wrap">
+          <div className="ordersBar">
+            <div className="officeLists" role="group" aria-label="Which orders">
+              {LISTS.map(([name, label]) => (
+                <button key={name} type="button" aria-pressed={name === list} onClick={() => go({ show: name })}>
+                  {label} <b>{found[name].length}</b>
+                </button>
+              ))}
+            </div>
+            <input
+              type="search"
+              className="officeFind"
+              value={find}
+              onChange={(e) => go({ find: e.target.value })}
+              placeholder="Name, city, product or number"
+              aria-label="Find an order"
+            />
+          </div>
 
-          <DataGrid
-            rows={rows}
-            columns={columns}
-            initialState={{ pagination: { paginationModel: { pageSize: 10 } } }}
-            pageSizeOptions={[10, 25]}
-            disableRowSelectionOnClick
-            autoHeight
-          />
+          {orders.length ? (
+            <ul className="orderRows">
+              {orders.slice(0, shown).map((order) => (
+                <Row
+                  key={order._id}
+                  order={order}
+                  onChange={(next) => smoothly(() => setChanged((before) => ({ ...before, [next._id]: next })))}
+                />
+              ))}
+            </ul>
+          ) : (
+            <div className="ordersNone">
+              <p>{find ? `No order here fits “${find}”.` : LISTS.find(([name]) => name === list)[2]}</p>
+              {find && (
+                <button type="button" className="btn quiet" onClick={() => go({ find: "" })}>
+                  Clear the search
+                </button>
+              )}
+            </div>
+          )}
+
+          {orders.length > 0 && (
+            <div className="officeFoot">
+              {orders.length > shown && (
+                <button type="button" className="btn" onClick={() => setShown(shown + AT_ONCE)}>
+                  Show more
+                </button>
+              )}
+              {list === "pack" && (
+                <button type="button" className="btn quiet" onClick={() => setSlips(orders)}>
+                  Print {orders.length === 1 ? "the packing slip" : `${orders.length} packing slips`}
+                </button>
+              )}
+              <button type="button" className="btn quiet" onClick={() => saveOrders(orders)}>
+                Save this list for Excel
+              </button>
+            </div>
+          )}
         </div>
-      </div>
-    </Fragment>
+      )}
+      {slips && <Slips orders={slips} onDone={printed} />}
+    </div>
   );
 };
 

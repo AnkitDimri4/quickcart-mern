@@ -1,0 +1,361 @@
+/* A photo studio, made in 3D. Everything on it is placed in percent of the picture, for each of its three shapes. */
+.studio {
+  --shape: 2400 / 1001;
+  --mask: var(--wide);
+  position: relative;
+  overflow: hidden;
+  background: #14181f;
+  color: #fff;
+}
+
+.studio > picture:first-child img {
+  width: 100%;
+  aspect-ratio: var(--shape);
+}
+
+/* The colour lies on the paper only, and its light and shade stay */
+.studioPaper {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mask: var(--wide) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  transition: background-color 0.6s var(--ease);
+}
+
+.studioPrint,
+.studioBehind {
+  position: absolute;
+  bottom: 9.5%;
+  left: 66.7%;
+  width: 19.6%;
+  aspect-ratio: 4 / 5;
+  transform: translateX(-50%);
+}
+
+.studioPrint {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  cursor: pointer;
+}
+
+.studioPrint img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.studioPrint img,
+.studioBehind {
+  border: 5px solid #fdfcfa;
+  box-shadow: 16px 10px 30px rgba(0, 0, 0, 0.3), 4px 3px 7px rgba(0, 0, 0, 0.28);
+}
+
+.studioBehind {
+  bottom: 13%;
+  width: 13%;
+  object-fit: cover;
+  transform: translateX(-108%) rotate(-5deg);
+}
+
+.studioBehind + .studioBehind {
+  transform: translateX(8%) rotate(4deg);
+}
+
+.studioPrint input {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 1px;
+  opacity: 0;
+}
+
+.studioPrint:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+.studioPrint.empty {
+  place-items: center;
+  border: 2px dashed rgba(20, 23, 28, 0.55);
+  color: #14171c;
+  text-align: center;
+}
+
+.studioPrint.empty span {
+  max-width: 15ch;
+}
+
+.studioPrint strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+  font-weight: 820;
+  font-stretch: 72%;
+  line-height: 1.05;
+}
+
+.studioPrint.over {
+  outline: 4px solid var(--tag);
+  outline-offset: 6px;
+}
+
+/* The lamps go off when a picture comes in */
+.studioFlash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 90% at 66% 45%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  opacity: 0;
+  animation: lampsFlash 0.7s ease-out;
+  pointer-events: none;
+}
+
+@keyframes lampsFlash {
+  from {
+    opacity: 0.9;
+  }
+}
+
+.slate {
+  position: absolute;
+  top: 63.03%;
+  left: 23.17%;
+  display: grid;
+  grid-template: 42% 28% 30% / repeat(6, minmax(0, 1fr));
+  width: 38.54%;
+  aspect-ratio: 0.3 / 0.205;
+  padding: 0 1.16%; /* of the whole picture */
+  transform: translate(-50%, -50%) rotate(-1.4deg);
+  container-type: inline-size;
+}
+
+.slateCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.7cqi 1.6cqi 0;
+  grid-column: span 2;
+}
+
+.slateCell.name {
+  grid-column: 1 / -1;
+}
+
+.slateCell.kind,
+.slateCell.brand {
+  grid-column: span 3;
+}
+
+.slateCell > span:first-child {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(0.8rem, 2.5cqi, 1rem);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slate input,
+.slate select,
+.slate textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: clamp(1.15rem, 5.4cqi, 2.1rem);
+  font-weight: 820;
+  font-stretch: 70%;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+}
+
+.slate input,
+.slate select {
+  flex: 1;
+  min-height: 0;
+  margin-top: -0.7cqi;
+}
+
+.slate select {
+  margin-left: -4px;
+  cursor: pointer;
+}
+
+.slate select option {
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.slate textarea {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-size: calc(var(--fit) * var(--larger, 1) * 1cqi);
+  line-height: 0.96;
+  resize: none;
+}
+
+.slate ::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.slateCell:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.slate :focus-visible {
+  outline: none;
+}
+
+/* The price is on its tag here too */
+.slateTag {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  max-width: 100%;
+  margin-top: 0.8cqi;
+  padding: 0.7cqi 2.2cqi 0.7cqi 5cqi;
+  background: radial-gradient(circle at 2.6cqi 50%, transparent 0.62cqi, var(--tag) 0.72cqi);
+  clip-path: polygon(2.4cqi 0, 100% 0, 100% 100%, 2.4cqi 100%, 0 50%);
+  color: var(--text);
+  font-size: clamp(1.15rem, 5.4cqi, 2.1rem);
+  font-weight: 820;
+  font-stretch: 70%;
+}
+
+.slateTag input {
+  flex: none;
+  margin: 0;
+  color: var(--text);
+}
+
+.slateTag input::placeholder {
+  color: rgba(20, 23, 28, 0.6);
+}
+
+/* The upper stick stands open, and claps when the product is saved */
+.studioStick {
+  position: absolute;
+  top: 12.59%;
+  left: 3.12%;
+  width: 39%;
+  transform: rotate(-7deg);
+  transform-origin: 4.85% 74.3%;
+  pointer-events: none;
+}
+
+.studioStick img {
+  width: 100%;
+}
+
+.studioStick.clap {
+  animation: clap 1.1s linear;
+}
+
+@keyframes clap {
+  0% {
+    transform: rotate(-7deg);
+    animation-timing-function: ease-out;
+  }
+  16% {
+    transform: rotate(-10deg);
+    animation-timing-function: ease-in;
+  }
+  27%,
+  72% {
+    transform: rotate(0deg);
+    animation-timing-function: var(--ease);
+  }
+}
+
+@media (max-width: 1000px) {
+  .studio {
+    --shape: 1800 / 1283;
+  }
+
+  .studioPaper {
+    mask-image: var(--tablet);
+  }
+
+  .slate {
+    --larger: 1.16;
+    top: 58%;
+    left: 26.77%;
+    width: 50.04%;
+    aspect-ratio: 0.3 / 0.262;
+    padding: 0 1.5%;
+  }
+
+  .studioStick {
+    top: 12.86%;
+    left: 0.67%;
+    width: 50.5%;
+    transform-origin: 4.73% 75.6%;
+  }
+
+  .studioPrint {
+    bottom: 7.5%;
+    left: 68.4%;
+    width: 25%;
+  }
+
+  .studioBehind {
+    display: none;
+  }
+
+  .studioPrint strong {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .studio {
+    --shape: 1056 / 2228;
+  }
+
+  .studioPaper {
+    mask-image: var(--phone);
+  }
+
+  .slate {
+    top: 32.94%;
+    left: 51%;
+    width: 90.08%;
+    padding: 0 2.7%;
+  }
+
+  .studioStick {
+    top: 5.25%;
+    left: 4.26%;
+    width: 91%;
+    transform-origin: 4.47% 80.2%;
+  }
+
+  .studioPrint {
+    bottom: 5%;
+    left: 50%;
+    width: 50%;
+  }
+
+  .studioFlash {
+    background: radial-gradient(90% 34% at 50% 80%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studioFlash {
+    display: none;
+  }
+
+  .studioStick.clap {
+    animation: none;
+  }
+}

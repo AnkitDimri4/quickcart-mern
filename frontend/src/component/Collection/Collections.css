@@ -1,20 +1,183 @@
+/* A window of the street. The picture fills whatever holds it, and all that hangs in it keeps its place on the picture. */
 .windowPicture {
-  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+}
+
+.windowSet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 190cqh);
+  aspect-ratio: 1.9;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.windowSet > img {
+  width: 100%;
+  height: 100%;
+}
+
+/* The paint lies on the walls only, and their light and shade stay */
+.windowSet > i {
+  position: absolute;
+  inset: 0;
+  background: var(--paint);
+  mask: var(--walls) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  filter: brightness(1.22); /* the white walls are a little grey in the photo, which would dull the paint */
+  transition: background-color 0.6s var(--ease);
+}
+
+/* Where each photo hangs is given in percent of the picture: its middle, its upper edge and its width */
+.windowSet > span {
+  --width: calc(var(--big) * var(--smaller, 1));
+  --from: calc(var(--high) + var(--lower, 0));
+  position: absolute;
+  top: calc(var(--from) * 1%);
+  left: calc((var(--middle) - var(--width) / 2) * 1%);
+  z-index: 1;
+  width: calc(var(--width) * 1%);
+  aspect-ratio: 4 / 5;
+  background: #d9d5cc;
+  box-shadow: 0.4cqi 1.5cqi 2.6cqi rgba(0, 0, 0, 0.42), 0 0.3cqi 0.6cqi rgba(0, 0, 0, 0.3);
+}
+
+.windowSet > span img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.windowPicture.ofThings {
-  display: flex;
-  gap: 4px;
+/* The wires, up to the ceiling. One percent of the window's height is 0.5263cqi. */
+.windowSet > span::before {
+  --percent: 0.5263cqi;
+  content: "";
+  position: absolute;
+  inset: auto 9% 100%;
+  height: calc((var(--from) - 3.2) * var(--percent));
+  border: solid rgba(240, 240, 236, 0.62);
+  border-width: 0 1px;
 }
 
-.windowPicture.ofThings img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  object-fit: cover;
+/* The light in the window comes from above */
+.windowSet > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, rgba(255, 236, 206, 0.12), rgba(8, 12, 22, 0.2));
+}
+
+/* The first one is the largest, in the middle. The last two are further back. */
+.windowSet > span:nth-of-type(1) {
+  --middle: 50;
+  --high: 15;
+  --big: 23.6;
+  z-index: 3;
+}
+
+.windowSet > span:nth-of-type(2) {
+  --middle: 29.2;
+  --high: 22;
+  --big: 17;
+  z-index: 2;
+}
+
+.windowSet > span:nth-of-type(3) {
+  --middle: 71;
+  --high: 18;
+  --big: 17;
+  z-index: 2;
+}
+
+.windowSet > span:nth-of-type(4) {
+  --middle: 18.6;
+  --high: 12;
+  --big: 10.6;
+}
+
+.windowSet > span:nth-of-type(5) {
+  --middle: 82;
+  --high: 33;
+  --big: 10.6;
+}
+
+.windowSet.of2 > span:nth-of-type(1) {
+  --middle: 38;
+  --big: 21;
+}
+
+.windowSet.of2 > span:nth-of-type(2) {
+  --middle: 62;
+  --high: 19;
+  --big: 21;
+}
+
+/* On its own page the name stands above them */
+.collectionHero .windowSet {
+  --lower: 21;
+  --smaller: 0.84;
+}
+
+/* Where the light can be switched off: night falls behind the glass */
+.windowPicture:is(.lit, .unlit) .windowSet::after {
+  content: "";
+  position: absolute;
+  inset: 2.9% 12% 7.6%;
+  z-index: 4;
+  background: rgba(6, 10, 19, 0.84);
+  opacity: 0;
+}
+
+.windowPicture.unlit .windowSet::after {
+  opacity: 1;
+  transition: opacity 0.25s;
+}
+
+.windowPicture.lit .windowSet::after {
+  animation: lightOn 0.8s linear calc(var(--i, 0) * 90ms) backwards;
+}
+
+@keyframes lightOn {
+  0%,
+  22%,
+  44% {
+    opacity: 1;
+  }
+  14%,
+  36% {
+    opacity: 0.25;
+  }
+}
+
+/* The name on the glass. A long one is set smaller. */
+.windowName {
+  color: #fffdf6;
+  font-family: var(--display);
+  font-size: calc(clamp(3.4rem, 11vw, 10rem) * var(--fit, 1));
+  font-weight: 850;
+  font-stretch: 64%;
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  text-shadow: 0 2px 24px rgba(11, 15, 22, 0.35);
+  overflow-wrap: anywhere;
+}
+
+.windowName.ink {
+  color: var(--text);
+  text-shadow: none;
+}
+
+/* A dark name stays on the glass, clear of the dark frame */
+@media (min-width: 701px) {
+  .collectionHero > .wrap.ink {
+    padding-left: calc(12.9vw - (100vw - var(--wide)) / 2);
+  }
 }
 
 /* The board above the windows, where the sign hangs */
@@ -79,7 +242,6 @@
 }
 
 .windowList .windowPicture {
-  position: relative;
   z-index: -2;
 }
 
@@ -105,12 +267,6 @@
   top: 7%;
   left: 50%;
   translate: -50% 0;
-  color: #fffdf6;
-  font-size: clamp(3.4rem, 11vw, 10rem);
-  font-weight: 850;
-  font-stretch: 64%;
-  line-height: 0.84;
-  text-shadow: 0 2px 24px rgba(11, 15, 22, 0.35);
 }
 
 .collectionStory {
@@ -120,7 +276,7 @@
   padding: 48px 0 56px;
 }
 
-.collectionStory > p {
+.storyLine {
   max-width: 14ch;
   font: 780 clamp(2.2rem, 4.4vw, 3.8rem)/0.98 var(--display);
   font-stretch: 74%;
@@ -132,6 +288,10 @@
   gap: 16px;
   max-width: 52ch;
   font-size: 1.12rem;
+}
+
+.collectionStory div p {
+  white-space: pre-line;
 }
 
 .collectionPage .nextWindow {
@@ -154,5 +314,11 @@ main:has(.windowList) + .siteFooter {
   .collectionStory {
     grid-template-columns: 1fr;
     padding: 28px 0 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windowPicture.lit .windowSet::after {
+    animation: none;
   }
 }

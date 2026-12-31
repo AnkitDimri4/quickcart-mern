@@ -98,7 +98,7 @@ exports.myOrders = catchAsyncErrors(async (req, res, next) => {
 
 // get all Orders -- Admin
 exports.getAllOrders = catchAsyncErrors(async (req, res, next) => {
-  const orders = await Order.find().sort({ createdAt: -1 });
+  const orders = await Order.find().sort({ createdAt: -1 }).populate("user", "name email").lean();
 
   let totalAmount = 0;
 
@@ -143,8 +143,10 @@ exports.updateOrder = catchAsyncErrors(async (req, res, next) => {
   }
 
   await order.save({ validateBeforeSave: false });
+
   res.status(200).json({
     success: true,
+    order,
   });
 });
 

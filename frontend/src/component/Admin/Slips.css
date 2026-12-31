@@ -1,0 +1,104 @@
+.slips {
+  display: none;
+}
+
+@media print {
+  body:has(> .slips) > :not(.slips) {
+    display: none !important;
+  }
+
+  .slips {
+    display: block;
+    background: #fff;
+    color: #000;
+  }
+
+  .slips article {
+    break-after: page;
+  }
+
+  .slips article:last-child {
+    break-after: auto;
+  }
+
+  .slips header,
+  .slipTo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 16px;
+  }
+
+  .slips header svg {
+    width: 190px;
+    height: auto;
+  }
+
+  .slips header p {
+    text-align: right;
+  }
+
+  .slipTo {
+    padding: 18px;
+    border: 2px solid #000;
+    border-radius: 6px;
+  }
+
+  .slipTo p:first-child {
+    max-width: 34ch;
+  }
+
+  .slipTo p:last-child {
+    width: 240px;
+    text-align: center;
+  }
+
+  .slipTo strong {
+    display: block;
+    font-size: 26px;
+    font-stretch: 74%;
+    line-height: 1.15;
+  }
+
+  .slips .barcode {
+    height: 54px;
+  }
+
+  .slips ul {
+    margin: 22px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slips li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #000;
+    break-inside: avoid;
+  }
+
+  .slips li i {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #000;
+    border-radius: 3px;
+  }
+
+  .slips li img {
+    width: 40px;
+    height: 50px;
+    object-fit: cover;
+  }
+
+  .slips li small {
+    display: block;
+  }
+
+  .slips li b {
+    margin-left: auto;
+    font-size: 20px;
+  }
+}

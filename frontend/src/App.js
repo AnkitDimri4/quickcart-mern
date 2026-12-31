@@ -44,14 +44,13 @@ const ConfirmOrder = lazy(() => import("./component/Cart/ConfirmOrder"));
 const Payment = lazy(() => import("./component/Cart/Payment"));
 const Dashboard = lazy(() => import("./component/Admin/Dashboard"));
 const ProductList = lazy(() => import("./component/Admin/ProductList"));
-const NewProduct = lazy(() => import("./component/Admin/NewProduct"));
-const UpdateProduct = lazy(() => import("./component/Admin/UpdateProduct"));
-const AdminCollections = lazy(() => import("./component/Admin/AdminCollections"));
+const ProductForm = lazy(() => import("./component/Admin/ProductForm"));
+const CollectionList = lazy(() => import("./component/Admin/CollectionList"));
+const CollectionForm = lazy(() => import("./component/Admin/CollectionForm"));
 const OrderList = lazy(() => import("./component/Admin/OrderList"));
 const ProcessOrder = lazy(() => import("./component/Admin/ProcessOrder"));
-const UsersList = lazy(() => import("./component/Admin/UsersList"));
-const UpdateUser = lazy(() => import("./component/Admin/UpdateUser"));
-const ProductReviews = lazy(() => import("./component/Admin/ProductReviews"));
+const PeopleList = lazy(() => import("./component/Admin/PeopleList"));
+const ReviewList = lazy(() => import("./component/Admin/ReviewList"));
 const MyOrders = lazy(() => import("./component/Order/MyOrders"));
 
 function App() {
@@ -134,14 +133,15 @@ function App() {
             {/* Admin Routes */}
             <Route path="/admin/dashboard" element={<ProtectedRoute isAdmin><Dashboard /></ProtectedRoute>} />
             <Route path="/admin/products" element={<ProtectedRoute isAdmin><ProductList /></ProtectedRoute>} />
-            <Route path="/admin/product" element={<ProtectedRoute isAdmin><NewProduct /></ProtectedRoute>} />
-            <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><UpdateProduct /></ProtectedRoute>} />
-            <Route path="/admin/collections" element={<ProtectedRoute isAdmin><AdminCollections /></ProtectedRoute>} />
+            <Route path="/admin/product" element={<ProtectedRoute isAdmin><ProductForm /></ProtectedRoute>} />
+            <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><ProductForm /></ProtectedRoute>} />
+            <Route path="/admin/collections" element={<ProtectedRoute isAdmin><CollectionList /></ProtectedRoute>} />
+            <Route path="/admin/collection" element={<ProtectedRoute isAdmin><CollectionForm /></ProtectedRoute>} />
+            <Route path="/admin/collection/:id" element={<ProtectedRoute isAdmin><CollectionForm /></ProtectedRoute>} />
             <Route path="/admin/orders" element={<ProtectedRoute isAdmin><OrderList /></ProtectedRoute>} />
             <Route path="/admin/order/:id" element={<ProtectedRoute isAdmin><ProcessOrder /></ProtectedRoute>} />
-            <Route path="/admin/users" element={<ProtectedRoute isAdmin><UsersList /></ProtectedRoute>} />
-            <Route path="/admin/user/:id" element={<ProtectedRoute isAdmin><UpdateUser /></ProtectedRoute>} />
-            <Route path="/admin/reviews" element={<ProtectedRoute isAdmin><ProductReviews /></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute isAdmin><PeopleList /></ProtectedRoute>} />
+            <Route path="/admin/reviews" element={<ProtectedRoute isAdmin><ReviewList /></ProtectedRoute>} />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

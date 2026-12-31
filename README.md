@@ -77,14 +77,31 @@ On the left is the first version. On the right is the shop as it looks today, wh
 
 ### Back office
 
-These pages still have their first look. The new one comes next.
+Where the shop is run. Only people with the key get in.
 
 <table>
-  <tr><td width="33%"><img src="docs/pictures/before/admin-dashboard.webp" alt="Back office: Dashboard"><br>Dashboard</td><td width="33%"><img src="docs/pictures/before/admin-products.webp" alt="Back office: Products"><br>Products</td><td width="33%"><img src="docs/pictures/before/admin-new.webp" alt="Back office: New product"><br>New product</td></tr>
-  <tr><td width="33%"><img src="docs/pictures/before/admin-orders.webp" alt="Back office: Orders"><br>Orders</td><td width="33%"><img src="docs/pictures/before/admin-people.webp" alt="Back office: Users"><br>Users</td><td width="33%"><img src="docs/pictures/before/admin-reviews.webp" alt="Back office: Reviews"><br>Reviews</td></tr>
+  <tr><th width="50%">Before</th><th width="50%">Now</th></tr>
+  <tr><td colspan="2"><b>Dashboard</b>: today's parcels on a belt, what runs low, and what sells</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-dashboard.webp" alt="Back office, Dashboard, before"></td><td><img src="docs/pictures/now/admin-dashboard.webp" alt="Back office, Dashboard, now"></td></tr>
+  <tr><td colspan="2"><b>Products</b>: price, stock and offers are changed right in the list</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-products.webp" alt="Back office, Products, before"></td><td><img src="docs/pictures/now/admin-products.webp" alt="Back office, Products, now"></td></tr>
+  <tr><td colspan="2"><b>One product</b>: a photo studio: its pictures hang on paper in its own colour, and its facts stand on the slate</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-new.webp" alt="Back office, One product, before"></td><td><img src="docs/pictures/now/admin-new.webp" alt="Back office, One product, now"></td></tr>
+  <tr><td colspan="2"><b>Orders</b>: parcels to pack, on their way, and delivered</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-orders.webp" alt="Back office, Orders, before"></td><td><img src="docs/pictures/now/admin-orders.webp" alt="Back office, Orders, now"></td></tr>
+  <tr><td colspan="2"><b>People</b>: name badges to turn round, with their orders and the key to the back office</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-people.webp" alt="Back office, People, before"></td><td><img src="docs/pictures/now/admin-people.webp" alt="Back office, People, now"></td></tr>
+  <tr><td colspan="2"><b>Reviews</b>: five smiley buttons show who's happy and who waits for an answer</td></tr>
+  <tr><td><img src="docs/pictures/before/admin-reviews.webp" alt="Back office, Reviews, before"></td><td><img src="docs/pictures/now/admin-reviews.webp" alt="Back office, Reviews, now"></td></tr>
 </table>
 
-Personal details in the old pictures are covered. The customer in the new ones is made up.
+New since the first version:
+
+<table>
+  <tr><td width="33%"><img src="docs/pictures/now/admin-order.webp" alt="Back office: One order"><br>One order: its shipping label with a barcode, and the next step</td><td width="33%"><img src="docs/pictures/now/admin-collections.webp" alt="Back office: Collections"><br>Collections: every one is a shop window, with a light to switch off</td><td width="33%"><img src="docs/pictures/now/admin-window.webp" alt="Back office: Dressing a window"><br>Dressing a window: paint it, hang things in it, and type its name on the glass</td></tr>
+</table>
+
+Personal details in the old pictures are covered. The people in the new ones are made up.
 
 ---
 
@@ -106,11 +123,12 @@ Personal details in the old pictures are covered. The customer in the new ones i
 
 ### Admin Features
 
-* Product Management (Add / Update / Delete Products)
-* Order Processing & Status Management
-* User Management
-* Reviews Management
-* Sales Analytics Dashboard (Chart Visualization)
+* Dashboard: what to pack, what runs low (refilled with one press) and what sells
+* Products: price, stock and offers changed in the list, several at once, and a form like a photo studio
+* Orders: packing steps, shipping labels with a barcode, and printing
+* Collections: shop windows to paint, fill, put in order and switch on or off
+* Reviews: five smiley buttons, and the shop's answer under a review
+* People: name badges with their orders, and who has the key to the back office
 
 ---
 
@@ -157,7 +175,6 @@ Personal details in the old pictures are covered. The customer in the new ones i
 * React Router DOM
 * Material UI
 * Axios
-* Chart.js
 * Stripe Payment Integration
 * React Toastify
 
@@ -305,7 +322,7 @@ Full-stack Developer
 
 ![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow?logo=javascript) ![Node.js](https://img.shields.io/badge/Backend-Node.js-green?logo=node.js) ![Express.js](https://img.shields.io/badge/Framework-Express-black?logo=express) ![MongoDB](https://img.shields.io/badge/Database-MongoDB-green?logo=mongodb) ![Status](https://img.shields.io/badge/Status-Active-brightgreen) ![Version](https://img.shields.io/badge/Version-1.0-blue) 
 
-![React](https://img.shields.io/badge/React.js-18-blue?logo=react)  ![Redux](https://img.shields.io/badge/Redux-State_Management-purple?logo=redux)  ![React Router](https://img.shields.io/badge/React_Router-DOM-red?logo=reactrouter)  ![Material UI](https://img.shields.io/badge/Material_UI-Components-blue?logo=mui)  ![Axios](https://img.shields.io/badge/Axios-API_Requests-green)  ![Chart.js](https://img.shields.io/badge/Chart.js-Analytics-orange)  ![Stripe](https://img.shields.io/badge/Stripe-Payments-purple?logo=stripe)  ![Toastify](https://img.shields.io/badge/React_Toastify-Notifications-brightgreen)
+![React](https://img.shields.io/badge/React.js-18-blue?logo=react)  ![Redux](https://img.shields.io/badge/Redux-State_Management-purple?logo=redux)  ![React Router](https://img.shields.io/badge/React_Router-DOM-red?logo=reactrouter)  ![Material UI](https://img.shields.io/badge/Material_UI-Components-blue?logo=mui)  ![Axios](https://img.shields.io/badge/Axios-API_Requests-green)  ![Stripe](https://img.shields.io/badge/Stripe-Payments-purple?logo=stripe)  ![Toastify](https://img.shields.io/badge/React_Toastify-Notifications-brightgreen)
 
 ![License](https://img.shields.io/badge/License-MIT-green)  ![Status](https://img.shields.io/badge/Status-Active-brightgreen) 
 

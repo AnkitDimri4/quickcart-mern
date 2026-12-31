@@ -5,6 +5,7 @@ const Product = require("../models/productModel");
 const { sendToken, clearToken } = require("../utils/jwtToken");
 const sendEmail = require("../utils/sendEmail");
 const crypto = require("crypto");
+const { ROLES } = require("../utils/catalog");
 const { siteOf } = require("../utils/site");
 const { NO_PICTURE, isPicture, savePicture, removePictures } = require("../utils/pictures");
 const { tooMany, countTry, forgetTries } = require("../utils/tries");
@@ -199,15 +200,17 @@ exports.getSingleUser = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
-// update User Role -- Admin
+// Lets somebody work in the back office, or not any more. Their name and email are theirs to change. -- Admin
 exports.updateUserRole = catchAsyncErrors(async (req, res, next) => {
-  const { name, email, role } = req.body;
+  const { role } = req.body;
+  if (!ROLES.includes(role)) return next(new ErrorHander("Choose what they may do", 400));
+
   const user = await findUser(req.params.id);
   // Otherwise the last admin could lock everyone out of the back office, themselves too
-  if (user._id.equals(req.user._id) && role && role !== "admin") {
+  if (user._id.equals(req.user._id) && role !== "admin") {
     return next(new ErrorHander("You can't take away your own admin rights. Another admin can.", 400));
   }
-  user.set(Object.fromEntries(Object.entries({ name, email, role }).filter(([, value]) => value !== undefined)));
+  user.role = role;
   await user.save();
 
   res.status(200).json({

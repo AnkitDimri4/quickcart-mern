@@ -1,0 +1,348 @@
+/* What all pages of the back office share */
+.officeNav {
+  overflow-x: auto;
+  background: var(--night);
+  color: #fff;
+  scrollbar-width: none;
+}
+
+.officeNav::-webkit-scrollbar {
+  display: none;
+}
+
+.officeNav .wrap {
+  display: flex;
+  gap: 4px;
+  padding-block: 8px;
+}
+
+.officeNav a {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.officeNav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.officeNav a[aria-current] {
+  background: var(--tag);
+  color: var(--text);
+}
+
+.officeNav :focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
+
+/* The title of a page, made in 3D. It says the name of the page. */
+.officeTitle img {
+  width: 100%;
+  height: auto;
+  background: var(--raised);
+}
+
+/* A shipping label */
+.label {
+  display: grid;
+  align-content: space-between;
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.label > * {
+  padding: 14px 16px;
+}
+
+.label > * + * {
+  border-top: 1.5px solid var(--text);
+}
+
+.labelTo small,
+.labelFoot small {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+
+.labelTo strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 2.3rem;
+  font-weight: 820;
+  font-stretch: 66%;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.labelFoot {
+  display: grid;
+  gap: 6px;
+}
+
+.barcode {
+  width: 100%;
+  height: 34px;
+  shape-rendering: crispEdges;
+}
+
+/* Pressed once, a button like this asks if you're sure */
+.btn.asked {
+  border-color: var(--text);
+  background: var(--tag);
+  color: var(--text);
+}
+
+/* The dark bar at the lower edge comes up */
+@keyframes riseUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* What isn't saved yet, and the button that saves it */
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--night);
+  color: #fff;
+  animation: riseUp 0.35s var(--ease);
+}
+
+.saveBar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  padding-block: 13px;
+}
+
+.saveBar p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.saveBar .btn:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.saveBar :focus-visible {
+  outline-color: #fff;
+}
+
+/* Something smaller to press on it */
+.plain {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* A switch with its name under it */
+.toggle {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.toggle::before {
+  content: "";
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 12px 50%, var(--line-strong) 7.5px, transparent 8px);
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.toggle[aria-pressed="true"]::before {
+  border-color: var(--green);
+  background: radial-gradient(circle at 32px 50%, #fff 7.5px, var(--green) 8px);
+}
+
+/* The same with its words beside it */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 54px;
+  height: 30px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 14px 50%, var(--line-strong) 9px, transparent 9.5px);
+  appearance: none;
+  cursor: pointer;
+}
+
+.switch input:checked {
+  border-color: var(--green);
+  background: radial-gradient(circle at 38px 50%, #fff 9px, var(--green) 9.5px);
+}
+
+/* Takes one away from a list */
+.rowsGone,
+.chips li button {
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rowsGone:hover,
+.chips li button:hover {
+  color: var(--bad);
+}
+
+/* Lists to choose from, with their numbers; the search; and the buttons under a list */
+.officeLists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: -16px;
+}
+
+.officeLists button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.officeLists button:hover {
+  background: var(--raised);
+}
+
+.officeLists button[aria-pressed="true"] {
+  background: var(--tag);
+}
+
+.officeLists b {
+  margin-left: 4px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.officeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 26px 0 22px;
+}
+
+.officeBar .officeFind {
+  margin-left: auto;
+}
+
+.officeFind {
+  flex: 0 1 330px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background: none;
+}
+
+/* A choice from a few, underlined like the search beside it */
+.officeSort {
+  height: 46px;
+  padding: 0 34px 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.officeNone {
+  margin: 0;
+  padding: 40px 0;
+  border-block: 1px solid var(--text);
+  font-size: 1.15rem;
+}
+
+.officeFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 28px;
+}
+
+@media (max-width: 700px) {
+  .officeLists {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: calc(var(--side) - 14px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .officeLists button {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  .officeFind {
+    flex: 1 1 100%;
+  }
+
+  .saveBar p.long {
+    flex-basis: 100%;
+  }
+
+  .saveBar p {
+    flex-basis: auto;
+  }
+
+  .saveBar .btn {
+    margin-left: auto;
+  }
+
+  .officeFoot .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveBar {
+    animation: none;
+  }
+}

@@ -1,0 +1,187 @@
+.sellers {
+  margin-top: 88px;
+}
+
+.sellersHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+
+.sellersHead h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  font-weight: 820;
+}
+
+.sellersHead button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.sellersHead button:hover {
+  background: var(--raised);
+}
+
+.sellersHead button[aria-pressed="true"] {
+  background: var(--tag);
+}
+
+.sellers ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A bar is the left part of the product's picture (--w wide), and then the last line of it, pulled as long as the bar */
+.sellers li {
+  --w: 176px;
+  --h: 128px;
+  --words: 400px;
+  container-type: inline-size;
+  contain: layout;
+}
+
+.sellers a {
+  position: relative;
+  display: block;
+  height: var(--h);
+  text-decoration: none;
+}
+
+.sellerBar {
+  position: absolute;
+  inset: 0 var(--words) 0 0;
+  overflow: hidden;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.sellerBar i {
+  position: absolute;
+  inset: 0;
+  background-color: var(--raised);
+  background-image: var(--picture);
+  background-repeat: no-repeat;
+}
+
+.sellerBar i:first-child {
+  left: calc(var(--w) * 0.62 - 1px);
+  background-position: calc(var(--w) * -0.62 * 400) 50%;
+  background-size: calc(var(--w) * 400) calc(var(--w) * 1.25);
+  transform: scaleX(var(--share));
+  transform-origin: left;
+}
+
+.sellerBar i:last-child {
+  width: calc(var(--w) * 0.62);
+  background-position: 0 50%;
+  background-size: var(--w) calc(var(--w) * 1.25);
+}
+
+.sellerText {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: var(--words);
+  padding-left: 22px;
+  transform: translateX(calc((var(--share) - 1) * (100cqw - var(--words) - var(--w) * 0.62)));
+}
+
+.sellerText > b {
+  font-size: 4.3rem;
+  font-weight: 820;
+  font-stretch: 64%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.sellers .sum .sellerText > b {
+  font-size: 3.1rem;
+}
+
+.sellerText strong,
+.sellerText small {
+  display: block;
+}
+
+.sellerText strong {
+  line-height: 1.2;
+}
+
+.sellerText small {
+  color: var(--soft);
+}
+
+.sellers a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .sellers li {
+    --w: 144px;
+    --h: 104px;
+    --words: 330px;
+  }
+
+  .sellerText > b {
+    font-size: 3.2rem;
+  }
+
+  .sellers .sum .sellerText > b {
+    font-size: 2.4rem;
+  }
+}
+
+/* On a phone the words go under the bar */
+@media (max-width: 700px) {
+  .sellers {
+    margin-top: 60px;
+  }
+
+  .sellers ol {
+    gap: 24px;
+  }
+
+  .sellers li {
+    --words: 0px;
+    --h: 92px;
+  }
+
+  .sellers a {
+    height: auto;
+    padding-top: calc(var(--h) + 8px);
+  }
+
+  .sellerBar {
+    bottom: auto;
+    height: var(--h);
+  }
+
+  .sellerText {
+    position: static;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    width: auto;
+    padding: 0;
+    transform: none;
+  }
+
+  .sellerText > b,
+  .sellers .sum .sellerText > b {
+    font-size: 2.1rem;
+  }
+}

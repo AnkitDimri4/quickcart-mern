@@ -8,9 +8,13 @@ const {
   createProductReview,
   getProductReviews,
   deleteReview,
+  getAdminReviews,
+  answerReview,
   getAdminProducts,
   getKinds,
   addSamples,
+  addStock,
+  setOffer,
 } = require("../controllers/productController");
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
 
@@ -27,12 +31,20 @@ router
   .get(isAuthenticatedUser, authorizeRoles("admin"), getAdminProducts);
 
 router
+  .route("/admin/products/offer")
+  .put(isAuthenticatedUser, authorizeRoles("admin"), setOffer);
+
+router
   .route("/admin/products/samples")
   .post(isAuthenticatedUser, authorizeRoles("admin"), addSamples);
 
 router
   .route("/admin/product/new")
   .post(isAuthenticatedUser, authorizeRoles("admin"), createProduct);
+
+router
+  .route("/admin/product/:id/stock")
+  .put(isAuthenticatedUser, authorizeRoles("admin"), addStock);
 
 router
   .route("/admin/product/:id")
@@ -42,6 +54,9 @@ router
 router.route("/product/:id").get(forEveryone, getProductDetails);
 
 router.route("/review").put(isAuthenticatedUser, createProductReview);
+
+router.route("/admin/reviews").get(isAuthenticatedUser, authorizeRoles("admin"), getAdminReviews);
+router.route("/admin/reviews/:product/:id").put(isAuthenticatedUser, authorizeRoles("admin"), answerReview);
 
 router
   .route("/reviews")

@@ -1,4 +1,5 @@
 const Product = require("../models/productModel");
+const isIdList = require("../utils/idList");
 const ErrorHander = require("../utils/errorhander");
 const catchAsyncErrors = require("../middleware/catchAsyncErrors");
 const ApiFeatures = require("../utils/apifeatures");
@@ -32,6 +33,8 @@ const readLists = (body) => {
     });
   }
 };
+
+const MOST = 9999; // of one product in stock
 
 // Only these can be set, whatever else a request holds
 const FIELDS = ["name", "brand", "description", "highlights", "specs", "price", "oldPrice", "category", "Stock", "colors", "tags", "sizes", "accent", "featured", "turn"];
@@ -185,6 +188,50 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// More of a product has arrived. It's added to what's there, so an order that comes in meanwhile still counts -- Admin
+exports.addStock = catchAsyncErrors(async (req, res, next) => {
+  const add = Number(req.body.add);
+  if (!Number.isInteger(add) || add < 1 || add > MOST) {
+    return next(new ErrorHander(`Enter a whole number from 1 to ${MOST}`, 400));
+  }
+
+  const { _id } = await findProduct(req.params.id);
+  const product = await Product.findOneAndUpdate({ _id, Stock: { $lte: MOST - add } }, { $inc: { Stock: add } }, { new: true });
+  if (!product) return next(new ErrorHander(`There can't be more than ${MOST} of one product`, 400));
+
+  res.status(200).json({
+    success: true,
+    Stock: product.Stock,
+  });
+});
+
+// Starts an offer for several products, or ends it with 0 percent. A second offer starts from the full price again, so two
+// times 20% isn't 36% -- Admin
+exports.setOffer = catchAsyncErrors(async (req, res, next) => {
+  const { percent, products: ids } = req.body;
+  if (!Number.isInteger(percent) || percent < 0 || percent > 90) {
+    return next(new ErrorHander("An offer is a whole number from 1 to 90 percent", 400));
+  }
+  if (!isIdList(ids)) return next(new ErrorHander("Choose the products first", 400));
+
+  const found = await Product.find({ _id: { $in: ids } }).select("price oldPrice");
+  const products = found.map(({ _id, price, oldPrice }) => {
+    const full = oldPrice || price;
+    const now = percent ? Math.min(full, Math.max(1, Math.round((full * (100 - percent)) / 100))) : full;
+    return { _id, price: now, oldPrice: now < full ? full : null };
+  });
+  if (products.length) {
+    await Product.bulkWrite(
+      products.map(({ _id, ...prices }) => ({ updateOne: { filter: { _id }, update: { $set: prices } } }))
+    );
+  }
+
+  res.status(200).json({
+    success: true,
+    products,
+  });
+});
+
 // Delete Product
 exports.deleteProduct = catchAsyncErrors(async (req, res, next) => {
   const product = await findProduct(req.params.id);
@@ -252,19 +299,50 @@ exports.getProductReviews = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// Finds a review of a product, or says what's missing
+const findReview = async (productId, id) => {
+  const product = await Product.findById(productId);
+  if (!product) throw new ErrorHander("Product not found", 404);
+  const review = product.reviews.id(id);
+  if (!review) throw new ErrorHander("Review not found", 404);
+  return { product, review };
+};
+
+// The reviews of all products, newest first -- Admin
+exports.getAdminReviews = catchAsyncErrors(async (req, res, next) => {
+  const products = await Product.find({ numOfReviews: { $gt: 0 } }).select("name accent category images reviews");
+  const reviews = products
+    .flatMap(({ _id, name, accent, category, images, reviews: all }) =>
+      all.map((review) => ({ ...review.toObject(), product: { _id, name, accent, category, images: images.slice(0, 1) } }))
+    )
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  res.status(200).json({
+    success: true,
+    reviews,
+  });
+});
+
+// The shop's answer to a review. An empty one takes it away. -- Admin
+exports.answerReview = catchAsyncErrors(async (req, res, next) => {
+  const { answer } = req.body;
+  if (typeof answer !== "string") return next(new ErrorHander("Write an answer first", 400));
+
+  const { product, review } = await findReview(req.params.product, req.params.id);
+  review.answer = answer.trim() || undefined;
+  review.answeredAt = review.answer && new Date();
+  await product.save({ validateModifiedOnly: true });
+
+  res.status(200).json({
+    success: true,
+    answer: review.answer,
+    answeredAt: review.answeredAt,
+  });
+});
+
 // Delete Review
 exports.deleteReview = catchAsyncErrors(async (req, res, next) => {
-  const product = await Product.findById(req.query.productId);
-
-  if (!product) {
-    return next(new ErrorHander("Product not found", 404));
-  }
-
-  const review = product.reviews.id(req.query.id);
-
-  if (!review) {
-    return next(new ErrorHander("Review not found", 404));
-  }
+  const { product, review } = await findReview(req.query.productId, req.query.id);
 
   if (req.user.role !== "admin" && !review.user.equals(req.user._id)) {
     return next(new ErrorHander("You can only delete your own review", 403));
