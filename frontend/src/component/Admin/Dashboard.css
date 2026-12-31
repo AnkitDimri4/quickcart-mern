@@ -1,0 +1,543 @@
+.dashboardPage {
+  padding-bottom: 96px;
+}
+
+/* The back office itself. The picture has a blank sheet, blank notes, a clock without hands and an empty table. What's
+   on them is laid over it, measured in % of the picture. --u is a hundredth of the picture's width. */
+.desk {
+  overflow: hidden;
+  background: #2c2378;
+  color: #fff;
+}
+
+.deskRoom {
+  --u: 1cqw;
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, max(1000px, (100svh - 124px) * 2.4)); /* all of it fits under the header */
+  margin-left: auto;
+  aspect-ratio: 12 / 5;
+}
+
+/* In a low, wide window the bricks go on to the left, as if in a mirror */
+.deskMore {
+  position: absolute;
+  inset: 0 100% 0 -30%;
+  background-size: auto 100%;
+  transform: scaleX(-1);
+}
+
+.deskScene {
+  position: absolute;
+  inset: 0;
+}
+
+.deskScene picture img {
+  width: 100%;
+  height: 100%;
+}
+
+/* As many parcels as there are orders to pack */
+.deskParcels {
+  position: absolute;
+  inset: 0;
+}
+
+.deskParcels img {
+  position: absolute;
+  animation: putDown 0.6s var(--ease) backwards;
+}
+
+.deskParcels img:nth-child(1) {
+  left: 66.67%;
+  top: 38.33%;
+  width: 33.25%;
+}
+
+.deskParcels img:nth-child(2) {
+  left: 67.17%;
+  top: 39.03%;
+  width: 32.83%;
+  animation-delay: 0.09s;
+}
+
+.deskParcels img:nth-child(3) {
+  left: 67.67%;
+  top: 39.84%;
+  width: 32.33%;
+  animation-delay: 0.18s;
+}
+
+.deskParcels img:nth-child(4) {
+  left: 67.71%;
+  top: 39.13%;
+  width: 32.25%;
+  animation-delay: 0.27s;
+}
+
+.deskParcels img:nth-child(5) {
+  left: 69.33%;
+  top: 41.24%;
+  width: 30.67%;
+  animation-delay: 0.36s;
+}
+
+.deskParcels img:nth-child(6) {
+  left: 67.75%;
+  top: 41.34%;
+  width: 31.29%;
+  animation-delay: 0.45s;
+}
+
+@keyframes putDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14%);
+  }
+}
+
+.deskSheet {
+  position: absolute;
+  left: 44.15%;
+  top: 12.26%;
+  display: flex;
+  flex-direction: column;
+  width: 27.01%;
+  height: 50.1%;
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 1.7) calc(var(--u) * 1.1);
+  color: var(--text);
+}
+
+.deskSheet p {
+  font-size: max(11px, var(--u) * 0.98);
+  line-height: 1.3;
+}
+
+.deskSheet strong {
+  display: block;
+  font-size: calc(var(--u) * 3.7);
+  font-weight: 820;
+  font-stretch: 70%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sheetDays {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  flex: 1;
+  margin-top: calc(var(--u) * 0.8);
+  border-bottom: 1.5px solid var(--text);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.sheetDays:focus-visible {
+  outline-color: var(--text);
+}
+
+.sheetDays span {
+  position: relative;
+}
+
+.sheetDays i {
+  position: absolute;
+  inset: 0 12%;
+  background: var(--text);
+  transform: scaleY(var(--tall));
+  transform-origin: bottom;
+  animation: growUp 0.7s var(--ease) calc(var(--i) * 16ms) backwards;
+}
+
+.sheetDays .here i {
+  background: var(--tag);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.deskSheet .sheetFoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--u) * 0.35);
+}
+
+.deskNote {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 6.53%;
+  aspect-ratio: 47 / 43;
+  color: var(--text);
+  font-size: max(10.5px, var(--u) * 0.86);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  translate: -50% -50%;
+  transition: scale 0.3s var(--ease);
+}
+
+.deskNote:hover {
+  scale: 1.09;
+}
+
+.deskNote:focus-visible {
+  outline-color: var(--text);
+  outline-offset: 0;
+}
+
+.deskNote b {
+  font-size: calc(var(--u) * 2.8);
+  font-weight: 820;
+  font-stretch: 70%;
+}
+
+.deskNote:nth-of-type(1) {
+  left: 76.46%;
+  top: 19.94%;
+  rotate: -3deg;
+}
+
+.deskNote:nth-of-type(2) {
+  left: 76.32%;
+  top: 36.64%;
+  rotate: 2.5deg;
+}
+
+.deskNote:nth-of-type(3) {
+  left: 76.6%;
+  top: 53.34%;
+  rotate: -2deg;
+}
+
+.deskClock > img {
+  display: none; /* it's in the large picture already */
+}
+
+.deskClock > span {
+  position: absolute;
+  left: 91.7%;
+  top: 22.48%;
+  width: 8.5%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.deskClock i {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 5%;
+  height: 27%;
+  margin-left: -2.5%;
+  border-radius: 9px;
+  background: #15171c;
+  transform-origin: 50% 100%;
+}
+
+.deskClock i:nth-child(2) {
+  width: 3.4%;
+  height: 38%;
+  margin-left: -1.7%;
+}
+
+.deskClock i:nth-child(3) {
+  width: 1.4%;
+  height: 40%;
+  margin-left: -0.7%;
+  background: #d8261c;
+  animation: seconds 60s steps(60) infinite;
+}
+
+.deskClock > span::after {
+  content: "";
+  position: absolute;
+  inset: 46.5%;
+  border-radius: 50%;
+  background: #d8261c;
+}
+
+@keyframes seconds {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.deskWords {
+  position: absolute;
+  left: 1.39%;
+  top: 3.33%;
+  width: 38.9%;
+  pointer-events: none; /* its empty parts lie over the picture */
+}
+
+.deskWords h1 img {
+  width: 100%;
+}
+
+.deskWords p {
+  max-width: 36ch;
+  margin: calc(var(--u) * 0.4) 0 calc(var(--u) * 1.5) calc(var(--u) * 1.3);
+  font-size: clamp(14px, var(--u) * 1.18, 24px);
+  line-height: 1.45;
+}
+
+.deskWords strong {
+  display: block;
+  font-size: 1.36em;
+  font-weight: 700;
+}
+
+.deskWords .btn {
+  margin-left: calc(var(--u) * 1.3);
+  pointer-events: auto;
+}
+
+@media (max-width: 1000px) {
+  .deskWords .btn {
+    min-height: 40px;
+    padding-inline: 18px;
+  }
+}
+
+/* A phone gets an upright picture with a lot of wall on top, for the title and the words */
+@media (max-width: 700px) {
+  .deskRoom {
+    --u: 2.35cqw;
+    width: 100%;
+    aspect-ratio: auto;
+    padding-bottom: 113%;
+  }
+
+  .deskScene {
+    inset: auto 0 0;
+    aspect-ratio: 3.06 / 6.6;
+  }
+
+  /* The table has the same scale in both pictures */
+  .deskParcels {
+    inset: auto 0 0 auto;
+    width: 235.3%;
+    aspect-ratio: 12 / 5;
+  }
+
+  .deskParcels img:nth-child(6) {
+    display: none; /* it would hide the foot of the sheet */
+  }
+
+  .deskSheet {
+    left: 8.39%;
+    top: 54.56%;
+    width: 63.56%;
+    height: 22.78%;
+  }
+
+  .deskNote {
+    width: 15.36%;
+  }
+
+  .deskNote:nth-of-type(1) {
+    left: 84.4%;
+    top: 58.05%;
+  }
+
+  .deskNote:nth-of-type(2) {
+    left: 84.07%;
+    top: 65.64%;
+  }
+
+  .deskNote:nth-of-type(3) {
+    left: 84.73%;
+    top: 73.24%;
+  }
+
+  .deskClock {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28%;
+  }
+
+  .deskClock > img {
+    display: block;
+  }
+
+  .deskClock > span {
+    left: 49.25%;
+    top: 63.03%;
+    width: 60.00%;
+  }
+
+  .deskWords {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: 12px 0 0;
+  }
+
+  .deskWords h1 img {
+    width: 74%;
+    margin-left: calc(var(--side) - 8px);
+  }
+
+  .deskWords p {
+    margin: 4px var(--side) 18px;
+    font-size: 1.05rem;
+  }
+
+  .deskWords .btn {
+    min-height: 48px;
+    margin: 0 var(--side) 30px;
+    padding-inline: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deskClock i:nth-child(3) {
+    display: none;
+  }
+}
+
+/* Under the room: calm rows */
+.officePart,
+.officePair,
+.officeFacts {
+  margin-top: 72px;
+}
+
+.officePart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.officePart h2,
+.officePair h2 {
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  font-weight: 820;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.officePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px clamp(32px, 6vw, 96px);
+}
+
+.sellers,
+.shelf {
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.sellers li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--text);
+}
+
+/* How much of it was sold, next to the best one */
+.sellers li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--text);
+  transform: scaleX(var(--share));
+  transform-origin: left;
+}
+
+.sellers img,
+.shelf img {
+  width: 44px;
+  height: 55px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.sellers a,
+.shelf a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sellers a:hover,
+.shelf a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sellers span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sellers b {
+  display: block;
+  color: var(--text);
+}
+
+.shelf li {
+  border-top: 1px solid var(--text);
+}
+
+.shelf a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.officeFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--text);
+}
+
+.officeFacts dt {
+  color: var(--soft);
+}
+
+.officeFacts dd {
+  font-size: 1.7rem;
+  font-weight: 760;
+  font-stretch: 78%;
+}
+
+@media (max-width: 860px) {
+  .officePart,
+  .officePair,
+  .officeFacts {
+    margin-top: 52px;
+  }
+
+  .officePair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

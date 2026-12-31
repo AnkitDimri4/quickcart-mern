@@ -17,10 +17,10 @@ exports.getNumbers = catchAsyncErrors(async (req, res, next) => {
   const waiting = { orderStatus: "Processing" };
   const low = { Stock: { $lte: NEARLY_GONE } };
 
-  const [recent, toPack, oldest, onTheWay, nearlyGone, nearlyGoneCount, products, people] = await Promise.all([
+  const [recent, toPack, first, onTheWay, nearlyGone, nearlyGoneCount, products, people] = await Promise.all([
     Order.find({ createdAt: { $gte: new Date(start) } }).select("createdAt totalPrice orderItems").lean(),
     Order.countDocuments(waiting),
-    Order.findOne(waiting).sort({ createdAt: 1 }).select("createdAt").lean(),
+    Order.find(waiting).sort({ createdAt: 1 }).limit(4).select("createdAt orderItems shippingInfo.city").populate("user", "name").lean(),
     Order.countDocuments({ orderStatus: "Shipped" }),
     Product.find(low).sort({ Stock: 1, name: 1 }).limit(8).select("name images Stock").lean(),
     Product.countDocuments(low),
@@ -54,7 +54,7 @@ exports.getNumbers = catchAsyncErrors(async (req, res, next) => {
     days,
     best: [...sold.values()].sort((a, b) => b.sold - a.sold || b.sum - a.sum).slice(0, 5),
     toPack,
-    oldest,
+    first,
     onTheWay,
     nearlyGone: nearlyGone.map(({ _id, name, images, Stock }) => ({ _id, name, image: images[0]?.url, Stock })),
     nearlyGoneCount,

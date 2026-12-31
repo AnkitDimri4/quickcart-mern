@@ -8,7 +8,7 @@ import { Button } from "@mui/material";
 import MetaData from "../layout/MetaData";
 import EditIcon from "@mui/icons-material/Edit"; 
 import DeleteIcon from "@mui/icons-material/Delete";
-import Sidebar from "./Sidebar"; 
+import OfficeNav from "./OfficeNav";
 import {
   deleteOrder,
   getAllOrders,
@@ -113,7 +113,7 @@ const OrderList = () => {
       <MetaData title="Orders - Admin" />
 
       <div className="dashboard">
-        <Sidebar />
+        <OfficeNav />
         <div className="productListContainer">
           <h1 id="productListHeading">Orders</h1>
 

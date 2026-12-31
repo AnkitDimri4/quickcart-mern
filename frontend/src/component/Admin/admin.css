@@ -1,24 +1,15 @@
 .dashboard {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
   width: var(--wide);
   margin: 0 auto;
-  padding-top: 40px;
 }
 
-.sidebar {
-  align-self: start;
-  position: sticky;
-  top: 100px;
-}
-
-.sidebar .MuiListItemButton-root {
-  border-radius: var(--radius);
-}
-
-.sidebar .MuiListItemIcon-root {
-  min-width: 40px;
+/* The row of links runs over the whole width */
+.dashboard > .officeNav {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 
 .dashboardContainer h1,
@@ -38,59 +29,6 @@
   justify-content: space-between;
   gap: 0 20px;
   margin-bottom: 24px;
-}
-
-.dashboardSummary {
-  display: grid;
-  grid-template-columns: 1.4fr 2fr;
-  gap: 14px;
-}
-
-.dashboardSummary > div:first-child,
-.dashboardSummaryBox2 a {
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--panel);
-  text-decoration: none;
-}
-
-.dashboardSummary > div:first-child {
-  background: var(--text);
-  color: #fff;
-}
-
-.dashboardSummary strong,
-.dashboardSummaryBox2 p:last-child {
-  font: 600 1.9rem/1.4 var(--body);
-  font-variant-numeric: tabular-nums;
-}
-
-.dashboardSummaryBox2 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.dashboardSummaryBox2 a:hover {
-  background: var(--raised);
-}
-
-.dashboardSummaryBox2 p:first-child {
-  color: var(--soft);
-}
-
-.charts {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.charts > div {
-  overflow: hidden; /* the chart follows a moment later when a window gets smaller */
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--panel);
 }
 
 .createProductForm,
@@ -157,25 +95,8 @@
 }
 
 @media (max-width: 960px) {
-  .dashboard,
-  .dashboard .confirmOrderPage,
-  .dashboardSummary,
-  .charts {
+  .dashboard .confirmOrderPage {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .dashboard {
-    gap: 24px;
-  }
-
-  .sidebar {
-    position: static;
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-
-  .dashboardSummaryBox2 a {
-    padding: 16px;
   }
 }
 

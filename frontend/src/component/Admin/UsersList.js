@@ -7,7 +7,7 @@ import { Button } from "@mui/material";
 import MetaData from "../layout/MetaData";
 import EditIcon from "@mui/icons-material/Edit"; 
 import DeleteIcon from "@mui/icons-material/Delete";
-import SideBar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
 import { getAllUsers, clearErrors, deleteUser } from "../../actions/userAction";
 import { DELETE_USER_RESET } from "../../constants/userConstants";
 import { toast } from "react-toastify";
@@ -95,7 +95,7 @@ const UsersList = () => {
       <MetaData title="People - Admin" />
 
       <div className="dashboard">
-        <SideBar />
+        <OfficeNav />
         <div className="productListContainer">
           <h1 id="productListHeading">People</h1>
 

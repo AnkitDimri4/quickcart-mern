@@ -7,7 +7,7 @@ import { Button } from "@mui/material";
 import MetaData from "../layout/MetaData";
 import DeleteIcon from "@mui/icons-material/Delete"; 
 import StarIcon from "@mui/icons-material/Star";
-import SideBar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
 import { DELETE_REVIEW_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -99,7 +99,7 @@ const ProductReviews = () => {
       <MetaData title="Reviews - Admin" />
 
       <div className="dashboard">
-        <SideBar />
+        <OfficeNav />
         <div className="productReviewsContainer">
           <form className="productReviewsForm" onSubmit={productReviewsSubmitHandler}>
             <h1 className="productReviewsFormHeading">Reviews</h1>

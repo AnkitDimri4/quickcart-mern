@@ -121,7 +121,12 @@ shop, the checkout, the account room and the back office, and the other rooms go
 CSS moves one picture, so it stays smooth. The rooms and the roof letters are 3D pictures in `public/shop/open`, with a
 second set of letters for upright screens. With animations off, the camera is simply there.
 
-The back office has no signs yet. It's the room behind the shop, and work comes first there.
+The back office is the room behind the shop: painted bricks, a cork board, a packing table. Work comes first there, so
+everything real in the picture is real on the page: the sheet shows the last 30 days, the notes count, the clock tells the
+time in India, and there are as many parcels on the table as orders to pack. The picture (`public/shop/office/`) has blank
+places for them, and `Dashboard.css` lays them on it in % of the picture. Its title is a strip from a label maker. An order
+is a shipping label (`.label` in `Office.css`) with a barcode that can be scanned (`Barcode.js`, Code 39). The other pages of
+the back office still have their old look, under the new row of links.
 
 A new kind of page gets a new sign:
 

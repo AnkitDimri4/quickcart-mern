@@ -8,7 +8,8 @@ import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import InputAdornment from "@mui/material/InputAdornment";
 
-import SideBar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
+import "./admin.css";
 import { UPDATE_USER_RESET } from "../../constants/userConstants";
 import {
   getUserDetails,
@@ -78,7 +79,7 @@ const UpdateUser = () => {
     <Fragment>
       <MetaData title="Update User" />
       <div className="dashboard">
-        <SideBar />
+        <OfficeNav />
         <div className="newProductContainer">
           {loading ? (
             <Loader />

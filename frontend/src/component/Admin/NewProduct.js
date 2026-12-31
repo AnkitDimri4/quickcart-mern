@@ -13,7 +13,7 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import StorageIcon from "@mui/icons-material/Storage";
 import SpellcheckIcon from "@mui/icons-material/Spellcheck";
 import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import Sidebar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
 import { NEW_PRODUCT_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -85,7 +85,7 @@ const NewProduct = () => {
     <Fragment>
       <MetaData title="Create Product" />
       <div className="dashboard">
-        <Sidebar />
+        <OfficeNav />
         <div className="newProductContainer">
           <form
             className="createProductForm"

@@ -10,7 +10,7 @@ import { Button } from "@mui/material";
 import MetaData from "../layout/MetaData";
 import EditIcon from "@mui/icons-material/Edit"; 
 import DeleteIcon from "@mui/icons-material/Delete";
-import SideBar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
 import { DELETE_PRODUCT_RESET } from "../../constants/productConstants";
 import { toast } from "react-toastify"; 
 import "react-toastify/dist/ReactToastify.css";
@@ -103,7 +103,7 @@ const ProductList = () => {
     <Fragment>
       <MetaData title="Products - Admin" />
       <div className="dashboard">
-        <SideBar />
+        <OfficeNav />
         <div className="productListContainer">
           <div className="adminHead">
             <h1 id="productListHeading">Products</h1>

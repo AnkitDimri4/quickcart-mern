@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from "react";
 import MetaData from "../layout/MetaData";
 import { Link, useParams } from "react-router-dom"; 
 import { Typography, Button } from "@mui/material"; 
-import Sidebar from "./Sidebar"; 
+import OfficeNav from "./OfficeNav";
 import { useSelector, useDispatch } from "react-redux";
 import Loader from "../layout/Loader/Loader";
 import AccountTreeIcon from "@mui/icons-material/AccountTree";
@@ -10,7 +10,7 @@ import { getOrderDetails, clearErrors, updateOrder } from "../../actions/orderAc
 import { UPDATE_ORDER_RESET } from "../../constants/orderConstants";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { choiceText, lineKey, rupees } from "../../utils/catalog";
+import { addressLine, choiceText, lineKey, rupees } from "../../utils/catalog";
 import "../../styles/orders.css";
 import "./admin.css";
 import { useNavigate } from "react-router-dom";
@@ -58,7 +58,7 @@ const ProcessOrder = () => {
     <Fragment>
       <MetaData title="Process Order" />
       <div className="dashboard">
-        <Sidebar />
+        <OfficeNav />
         <div className="newProductContainer">
           {loading ? (
             <Loader />
@@ -84,8 +84,7 @@ const ProcessOrder = () => {
                     <div>
                       <p>Address:</p>
                       <span>
-                        {order?.shippingInfo &&
-                          `${order.shippingInfo.address}, ${order.shippingInfo.city}, ${order.shippingInfo.state}, ${order.shippingInfo.pinCode}, ${order.shippingInfo.country}`}
+                        {addressLine(order?.shippingInfo)}
                       </span>
                     </div>
                   </div>

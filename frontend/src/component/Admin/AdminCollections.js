@@ -3,7 +3,7 @@ import { Checkbox, FormControlLabel, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import axios from "../../axiosIn";
 import MetaData from "../layout/MetaData";
-import SideBar from "./Sidebar";
+import OfficeNav from "./OfficeNav";
 import "./admin.css";
 
 const EMPTY = { name: "", line: "", story: "", accent: "#4a7dff", position: 100, hidden: false, products: [] };
@@ -70,7 +70,7 @@ const AdminCollections = () => {
   return (
     <div className="dashboard">
       <MetaData title="Collections - Admin" />
-      <SideBar />
+      <OfficeNav />
       <div className="productListContainer">
         <div className="adminHead">
           <h1>{form ? form.name || "New collection" : "Collections"}</h1>
