@@ -108,25 +108,6 @@
   border-bottom-color: var(--text);
 }
 
-.rowsGone,
-.chips li button {
-  width: 44px;
-  height: 44px;
-  margin-right: -14px;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--soft);
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.rowsGone:hover,
-.chips li button:hover {
-  color: var(--bad);
-}
-
 /* A drop of paint: the colour itself is the button */
 .rows input[type="color"] {
   width: 34px;
@@ -330,31 +311,6 @@
   outline-offset: 3px;
 }
 
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 46px;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.switch input {
-  width: 54px;
-  height: 30px;
-  margin: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: radial-gradient(circle at 14px 50%, var(--line-strong) 9px, transparent 9.5px);
-  appearance: none;
-  cursor: pointer;
-}
-
-.switch input:checked {
-  border-color: var(--green);
-  background: radial-gradient(circle at 38px 50%, #fff 9px, var(--green) 9.5px);
-}
-
 .productMore {
   display: flex;
   flex-wrap: wrap;
@@ -384,37 +340,6 @@
   margin-top: 14px;
   line-height: 44px;
   text-underline-offset: 4px;
-}
-
-.saveBar {
-  position: sticky;
-  bottom: 0;
-  z-index: 6;
-  background: var(--night);
-  color: #fff;
-  animation: riseUp 0.35s var(--ease);
-}
-
-.saveBar .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 26px;
-  padding-block: 13px;
-}
-
-.saveBar p {
-  flex: 1 1 240px;
-  margin: 0;
-}
-
-.saveBar .btn:disabled {
-  background: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.saveBar :focus-visible {
-  outline-color: #fff;
 }
 
 /* All of its pictures, like a strip of film under the studio */
@@ -604,23 +529,5 @@
   .rolls [role="group"] > * {
     width: 34px;
     height: 92px;
-  }
-
-  .saveBar p.long {
-    flex-basis: 100%;
-  }
-
-  .saveBar p {
-    flex-basis: auto;
-  }
-
-  .saveBar .btn {
-    margin-left: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .saveBar {
-    animation: none;
   }
 }

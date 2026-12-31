@@ -38,6 +38,13 @@
   outline-offset: -2px;
 }
 
+/* The title of a page, made in 3D. It says the name of the page. */
+.officeTitle img {
+  width: 100%;
+  height: auto;
+  background: var(--raised);
+}
+
 /* A shipping label */
 .label {
   display: grid;
@@ -97,6 +104,38 @@
   }
 }
 
+/* What isn't saved yet, and the button that saves it */
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--night);
+  color: #fff;
+  animation: riseUp 0.35s var(--ease);
+}
+
+.saveBar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  padding-block: 13px;
+}
+
+.saveBar p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.saveBar .btn:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.saveBar :focus-visible {
+  outline-color: #fff;
+}
+
 /* Something smaller to press on it */
 .plain {
   min-height: 44px;
@@ -108,6 +147,83 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+}
+
+/* A switch with its name under it */
+.toggle {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.toggle::before {
+  content: "";
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 12px 50%, var(--line-strong) 7.5px, transparent 8px);
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.toggle[aria-pressed="true"]::before {
+  border-color: var(--green);
+  background: radial-gradient(circle at 32px 50%, #fff 7.5px, var(--green) 8px);
+}
+
+/* The same with its words beside it */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 54px;
+  height: 30px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 14px 50%, var(--line-strong) 9px, transparent 9.5px);
+  appearance: none;
+  cursor: pointer;
+}
+
+.switch input:checked {
+  border-color: var(--green);
+  background: radial-gradient(circle at 38px 50%, #fff 9px, var(--green) 9.5px);
+}
+
+/* Takes one away from a list */
+.rowsGone,
+.chips li button {
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rowsGone:hover,
+.chips li button:hover {
+  color: var(--bad);
 }
 
 /* Lists to choose from, with their numbers; the search; and the buttons under a list */
@@ -179,7 +295,25 @@
     flex: 1 1 100%;
   }
 
+  .saveBar p.long {
+    flex-basis: 100%;
+  }
+
+  .saveBar p {
+    flex-basis: auto;
+  }
+
+  .saveBar .btn {
+    margin-left: auto;
+  }
+
   .officeFoot .btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveBar {
+    animation: none;
   }
 }

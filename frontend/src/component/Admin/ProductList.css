@@ -1,9 +1,3 @@
-/* The title: the shop's own things on a shelf, and letter cards in its price rail */
-.stockTitle img {
-  width: 100%;
-  background: #1d4a3a;
-}
-
 .stockBar {
   display: flex;
   flex-wrap: wrap;
@@ -213,36 +207,6 @@
 }
 
 /* A switch: is it on the stage of the home page? */
-.stockStage {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: var(--soft);
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.stockStage::before {
-  content: "";
-  width: 46px;
-  height: 26px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: radial-gradient(circle at 12px 50%, var(--line-strong) 7.5px, transparent 8px);
-}
-
-.stockStage[aria-pressed="true"] {
-  color: var(--text);
-}
-
-.stockStage[aria-pressed="true"]::before {
-  border-color: var(--green);
-  background: radial-gradient(circle at 32px 50%, #fff 7.5px, var(--green) 8px);
-}
-
 .stockNone {
   margin: 0;
   padding: 40px 0;
@@ -385,7 +349,7 @@
     align-self: start;
   }
 
-  .stockStage {
+  .stockRows .toggle {
     grid-column: 1 / 4;
     grid-auto-flow: column;
     align-items: center;

@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import axios from "../../axiosIn";
-import { CATEGORIES, edgeOf } from "../../utils/catalog";
+import { edgeOf } from "../../utils/catalog";
 import { edgeColour, readPicture } from "../../utils/picture";
 import { LISTS, missing, often, toBody, toForm, toProduct, withId } from "../../utils/productForm";
+import useDraft from "../../utils/useDraft";
 import useFetch from "../../utils/useFetch";
 import useSend from "../../utils/useSend";
 import ProductCard from "../Home/ProductCard";
@@ -13,14 +14,13 @@ import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
 import AskTwice from "./AskTwice";
 import Chips from "./Chips";
+import Colours from "./Colours";
 import OfficeNav from "./OfficeNav";
 import Pictures from "./Pictures";
 import Rows from "./Rows";
+import SaveBar from "./SaveBar";
 import Studio from "./Studio";
 import "./ProductForm.css";
-
-const drafts = new Map(); // what was typed and not saved, by product. It's kept until the tab is closed or reloaded.
-const andList = new Intl.ListFormat("en", { type: "conjunction" });
 
 const Part = ({ title, help, children }) => (
   <section className="part">
@@ -32,78 +32,16 @@ const Part = ({ title, help, children }) => (
   </section>
 );
 
-// Rolls of paper in the colours of the shop, one in a colour of your own, or the colour behind the thing in its picture
-const PaperRolls = ({ form, set }) => {
-  const colour = form.accent || edgeOf(form.category);
-  const colours = CATEGORIES.map(({ edge }) => edge);
-  const own = colour && !colours.includes(colour);
-
-  const fromPicture = async () => {
-    const accent = await edgeColour(form.pictures[0].src);
-    if (accent) set({ accent });
-    else toast.info("There's no clear colour behind it. Choose one of the rolls.");
-  };
-
-  return (
-    <div className="rolls">
-      <div role="group" aria-label="Colour of the paper">
-        {CATEGORIES.map(({ value, label, edge }) => (
-          <button
-            key={value}
-            type="button"
-            style={{ "--roll": edge }}
-            aria-pressed={edge === colour}
-            aria-label={`The colour of ${label}`}
-            onClick={() => set({ accent: edge })}
-          />
-        ))}
-        <label className={own ? "own chosen" : "own"} style={{ "--roll": own ? colour : "#e8e6e1" }}>
-          <input type="color" aria-label="A colour of your own" value={colour || "#e8e6e1"} onChange={(e) => set({ accent: e.target.value })} />
-          {!own && "+"}
-        </label>
-      </div>
-      {form.pictures.length > 0 && (
-        <button type="button" className="btn quiet" onClick={fromPicture}>
-          Take it from the first picture
-        </button>
-      )}
-    </div>
-  );
-};
-
-const Form = ({ id, product, isNew, draft = "new" }) => {
+const Form = ({ id, product, isNew, draft = "new product" }) => {
   const navigate = useNavigate();
   const key = id || draft;
-  const [saved, setSaved] = useState(() => toForm(product));
-  const [form, setForm] = useState(() => drafts.get(key) || saved);
+  const { place, form, saved, changed, set, start, settle, undo, forget } = useDraft(key, () => toForm(product));
   const [claps, setClaps] = useState(isNew ? 1 : 0);
   const [flashes, setFlashes] = useState(0);
   const [over, setOver] = useState(false);
   const [send, busy] = useSend();
-  const place = useRef(null);
   const { data } = useFetch("/api/v1/admin/products");
-  const changed = form !== saved;
   const needed = missing(form);
-
-  const set = useCallback((change) => setForm((now) => ({ ...now, ...(typeof change === "function" ? change(now) : change) })), []);
-  const start = (next) => {
-    setSaved(next);
-    setForm(next);
-  };
-
-  useEffect(() => {
-    if (!changed) {
-      drafts.delete(key);
-      return undefined;
-    }
-    drafts.set(key, form);
-    const ask = (e) => {
-      e.preventDefault();
-      e.returnValue = "";
-    };
-    window.addEventListener("beforeunload", ask);
-    return () => window.removeEventListener("beforeunload", ask);
-  }, [changed, form, key]);
 
   const addFiles = useCallback(
     async (files) => {
@@ -121,21 +59,11 @@ const Form = ({ id, product, isNew, draft = "new" }) => {
     [set]
   );
 
-  // Ctrl or Cmd and S saves. A copied picture can be pasted anywhere on the page.
+  // A copied picture can be pasted anywhere on the page
   useEffect(() => {
-    const keys = (e) => {
-      if (e.key !== "s" || !(e.metaKey || e.ctrlKey)) return;
-      e.preventDefault();
-      document.activeElement?.blur(); // so a word that's still being typed is added first
-      setTimeout(() => place.current?.requestSubmit());
-    };
     const paste = (e) => e.clipboardData.files.length && addFiles([...e.clipboardData.files]);
-    window.addEventListener("keydown", keys);
     window.addEventListener("paste", paste);
-    return () => {
-      window.removeEventListener("keydown", keys);
-      window.removeEventListener("paste", paste);
-    };
+    return () => window.removeEventListener("paste", paste);
   }, [addFiles]);
 
   const save = async (e) => {
@@ -149,9 +77,7 @@ const Form = ({ id, product, isNew, draft = "new" }) => {
     );
     if (!answer) return;
     if (id) {
-      const next = toForm(answer.product);
-      setSaved(next);
-      setForm((now) => (now === form ? next : now)); // something typed while it was being saved stays
+      settle(toForm(answer.product), form);
       setClaps(claps + 1);
     } else if (again) {
       start(toForm({ category: form.category, brand: form.brand }));
@@ -159,15 +85,15 @@ const Form = ({ id, product, isNew, draft = "new" }) => {
       window.scrollTo({ top: 0 });
       place.current.querySelector("textarea").focus({ preventScroll: true });
     } else {
-      drafts.delete(key);
+      forget();
       navigate(`/admin/product/${answer.product._id}`, { replace: true, state: { made: answer.product } });
     }
   };
 
   const remove = async () => {
     if (!(await send(() => axios.delete(`/api/v1/admin/product/${id}`), `${saved.name} is deleted`))) return;
-    setForm(saved);
-    drafts.delete(key);
+    undo();
+    forget();
     navigate("/admin/products");
   };
 
@@ -313,8 +239,16 @@ const Form = ({ id, product, isNew, draft = "new" }) => {
           <Part title="Search words" help="Words people may type that aren't in its name.">
             <Chips label="Such as: gift" values={form.tags} onChange={(tags) => set({ tags })} most={15} longest={30} suggest={words.map((word) => [word, [word]])} small />
           </Part>
-          <Part title="Colour of its page" help="The paper behind it, and the light on its page.">
-            <PaperRolls form={form} set={set} />
+          <Part title="Its colour" help="The paper behind its pictures, here and in the shop.">
+            <Colours
+              look="rolls"
+              label="Colour of the paper"
+              value={form.accent || edgeOf(form.category)}
+              picture={form.pictures[0]?.src}
+              onChange={(accent) => set({ accent })}
+            >
+              Take it from the first picture
+            </Colours>
           </Part>
           <Part title="Home page">
             <label className="switch">
@@ -345,24 +279,19 @@ const Form = ({ id, product, isNew, draft = "new" }) => {
       </div>
 
       {changed && (
-        <div className="saveBar">
-          <div className="wrap">
-            <p role="status" className={needed.length ? "long" : undefined}>
-              {needed.length ? `Still needed: ${andList.format(needed)}.` : "Not saved yet."}
-            </p>
-            <button type="button" className="plain" onClick={() => setForm(saved)}>
-              {id ? "Undo the changes" : "Start again"}
+        <SaveBar
+          needed={needed}
+          busy={busy}
+          undo={id ? "Undo the changes" : "Start again"}
+          onUndo={undo}
+          save={id ? "Save" : "Put it in the shop"}
+        >
+          {!id && (
+            <button type="submit" value="again" className="plain" disabled={busy}>
+              Save and make another
             </button>
-            {!id && (
-              <button type="submit" value="again" className="plain" disabled={busy}>
-                Save and make another
-              </button>
-            )}
-            <button type="submit" className="btn light" disabled={busy}>
-              {busy ? "Saving…" : id ? "Save" : "Put it in the shop"}
-            </button>
-          </div>
-        </div>
+          )}
+        </SaveBar>
       )}
     </form>
   );

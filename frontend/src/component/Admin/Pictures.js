@@ -1,18 +1,14 @@
-import React, { useState } from "react";
-import smoothly from "../../utils/smoothly";
+import React from "react";
+import useOrder from "../../utils/useOrder";
+import MoveButtons from "./MoveButtons";
 
 // All pictures of a product in their order. They can be dragged with a mouse. On a phone or with the keyboard, choose one
 // and use the buttons.
 const Pictures = ({ pictures, onChange, onFiles }) => {
-  const [held, setHeld] = useState(null);
-  const [chosenId, setChosen] = useState(null);
-  const at = pictures.findIndex(({ id }) => id === chosenId);
-
-  const move = (id, to) => {
-    const rest = pictures.filter((one) => one.id !== id);
-    rest.splice(to, 0, pictures.find((one) => one.id === id));
-    onChange(rest);
-  };
+  const { held, chosen, at, choose, move, drag } = useOrder(
+    pictures.map(({ id }) => id),
+    (ids) => onChange(ids.map((id) => pictures.find((one) => one.id === id)))
+  );
 
   return (
     <div className="strip">
@@ -21,18 +17,10 @@ const Pictures = ({ pictures, onChange, onFiles }) => {
           <li key={id} className={held === id ? "held" : undefined} style={{ viewTransitionName: `picture-${id}` }}>
             <button
               type="button"
-              draggable
-              aria-pressed={id === chosenId}
+              aria-pressed={id === chosen}
               aria-label={`Picture ${i + 1}`}
-              onClick={() => setChosen(id === chosenId ? null : id)}
-              onDragStart={(e) => {
-                e.dataTransfer.effectAllowed = "move";
-                e.dataTransfer.setData("text/plain", String(id));
-                setHeld(id);
-              }}
-              onDragEnter={() => held && held !== id && move(held, i)}
-              onDragOver={(e) => held && e.preventDefault()}
-              onDragEnd={() => setHeld(null)}
+              onClick={() => choose(id)}
+              {...drag(id)}
             >
               <img src={src} alt="" draggable="false" />
               <b>{i + 1}</b>
@@ -65,18 +53,14 @@ const Pictures = ({ pictures, onChange, onFiles }) => {
             <b>
               Picture {at + 1} of {pictures.length}
             </b>
-            <button type="button" disabled={!at} onClick={() => smoothly(() => move(chosenId, 0))}>
-              Make it the first
-            </button>
-            <button type="button" disabled={!at} onClick={() => smoothly(() => move(chosenId, at - 1))}>
-              Earlier
-            </button>
-            <button type="button" disabled={at === pictures.length - 1} onClick={() => smoothly(() => move(chosenId, at + 1))}>
-              Later
-            </button>
-            <button type="button" onClick={() => smoothly(() => onChange(pictures.filter(({ id }) => id !== chosenId)))}>
+            <MoveButtons
+              at={at}
+              many={pictures.length}
+              onMove={(to) => move(chosen, to)}
+              onAway={() => onChange(pictures.filter(({ id }) => id !== chosen))}
+            >
               Take it away
-            </button>
+            </MoveButtons>
           </>
         )}
       </p>

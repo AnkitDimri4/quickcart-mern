@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import axios from "../../axiosIn";
-import { categoryLabel, offerPercent, rupees } from "../../utils/catalog";
+import { categoryLabel, offerPercent, rupees, wordsOf } from "../../utils/catalog";
 import { count } from "../../utils/office";
 import smoothly from "../../utils/smoothly";
 import { saveTable } from "../../utils/table";
@@ -13,6 +13,7 @@ import MetaData from "../layout/MetaData";
 import Photo from "../Product/Photo";
 import Amount from "./Amount";
 import OfficeNav from "./OfficeNav";
+import OfficeTitle from "./OfficeTitle";
 import "./ProductList.css";
 
 const LISTS = [
@@ -30,9 +31,6 @@ const SORTS = {
   name: ["By name", (a, b) => a.name.localeCompare(b.name)],
 };
 const AT_ONCE = 25;
-
-const wordsOf = ({ name, brand, category, tags }) =>
-  [name, brand, categoryLabel(category), category, ...(tags || [])].join(" ").toLowerCase();
 
 const saveProducts = (products) =>
   saveTable("quickcart-products.csv", [
@@ -88,7 +86,7 @@ const Row = ({ product, chosen, onChoose, onChange }) => {
       </p>
       <button
         type="button"
-        className="stockStage"
+        className="toggle"
         aria-pressed={Boolean(featured)}
         disabled={busy}
         onClick={() => set({ featured: !featured }, `${name} ${featured ? "left" : "is on"} the home page's stage`)}
@@ -180,12 +178,9 @@ const ProductList = () => {
     <div className="stockPage">
       <MetaData title="Products | Back office" />
       <OfficeNav />
-      <h1 className="stockTitle">
-        <picture>
-          <source media="(max-width: 700px)" srcSet="/shop/office/products-phone.webp" />
-          <img src="/shop/office/products.webp" alt="Products" />
-        </picture>
-      </h1>
+      <OfficeTitle picture="products" sizes={[[2400, 581], [1176, 550]]}>
+        Products
+      </OfficeTitle>
 
       {error && <ShopError onRetry={retry} />}
       {!error && !data && <Loader />}
