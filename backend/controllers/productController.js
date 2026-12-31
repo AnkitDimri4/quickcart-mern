@@ -33,6 +33,8 @@ const readLists = (body) => {
   }
 };
 
+const MOST = 9999; // of one product in stock
+
 // Only these can be set, whatever else a request holds
 const FIELDS = ["name", "brand", "description", "highlights", "specs", "price", "oldPrice", "category", "Stock", "colors", "tags", "sizes", "accent", "featured", "turn"];
 const readFields = (body) => {
@@ -182,6 +184,23 @@ exports.updateProduct = catchAsyncErrors(async (req, res, next) => {
   res.status(200).json({
     success: true,
     product,
+  });
+});
+
+// More of a product has arrived. It's added to what's there, so an order that comes in meanwhile still counts -- Admin
+exports.addStock = catchAsyncErrors(async (req, res, next) => {
+  const add = Number(req.body.add);
+  if (!Number.isInteger(add) || add < 1 || add > MOST) {
+    return next(new ErrorHander(`Enter a whole number from 1 to ${MOST}`, 400));
+  }
+
+  const { _id } = await findProduct(req.params.id);
+  const product = await Product.findOneAndUpdate({ _id, Stock: { $lte: MOST - add } }, { $inc: { Stock: add } }, { new: true });
+  if (!product) return next(new ErrorHander(`There can't be more than ${MOST} of one product`, 400));
+
+  res.status(200).json({
+    success: true,
+    Stock: product.Stock,
   });
 });
 

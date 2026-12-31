@@ -11,6 +11,7 @@ const {
   getAdminProducts,
   getKinds,
   addSamples,
+  addStock,
 } = require("../controllers/productController");
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
 
@@ -33,6 +34,10 @@ router
 router
   .route("/admin/product/new")
   .post(isAuthenticatedUser, authorizeRoles("admin"), createProduct);
+
+router
+  .route("/admin/product/:id/stock")
+  .put(isAuthenticatedUser, authorizeRoles("admin"), addStock);
 
 router
   .route("/admin/product/:id")
