@@ -1,0 +1,444 @@
+/* The window that's being dressed. It stands as high as on its page in the shop, and its name is typed on the glass. */
+.dresser .collectionHero {
+  height: min(74vh, 52.6vw);
+}
+
+.dresserName {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+}
+
+/* The same words once more, unseen, so the field is as high as they need */
+.dresserName::after {
+  content: attr(data-name) " ";
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.dresserName::after,
+.dresserName textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 0 0 0.18em; /* for the tails of letters like y */
+  overflow-wrap: anywhere;
+}
+
+.dresserName textarea {
+  width: 100%;
+  border: 0;
+  background: none;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  overflow: hidden;
+  resize: none;
+}
+
+.dresserName textarea::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.dresserName textarea:focus {
+  outline: none;
+  box-shadow: 0 3px 0 var(--tag);
+}
+
+/* The board under the window, with the tins on it */
+.bench {
+  background: linear-gradient(#16241f, #0b1412);
+  color: #fffdf6;
+}
+
+.bench .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 40px;
+  padding-block: 26px 22px;
+}
+
+.bench p {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.bench .switch input {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: radial-gradient(circle at 14px 50%, #fff 9px, transparent 9.5px);
+}
+
+.bench .switch input:checked {
+  border-color: var(--tag);
+  background: radial-gradient(circle at 38px 50%, var(--text) 9px, var(--tag) 9.5px);
+}
+
+.bench :focus-visible {
+  outline-color: #fff;
+}
+
+.tins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+
+.tins [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 6px;
+}
+
+.tins [role="group"] > * {
+  position: relative;
+  width: 64px;
+  height: 87px;
+  padding: 0;
+  border: 0;
+  background: var(--tin) 0 0 / 100% 100%;
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease);
+}
+
+.tins [role="group"] > *::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--roll);
+  mask: var(--tinPaint) 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+}
+
+.tins [role="group"] > *:hover {
+  transform: translateY(-5px);
+}
+
+.tins [aria-pressed="true"],
+.tins .chosen {
+  transform: translateY(-10px);
+}
+
+.tins [aria-pressed="true"]::after,
+.tins .chosen::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px -12px;
+  height: 4px;
+  background: var(--tag);
+}
+
+.tins input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tins .own span {
+  position: absolute;
+  inset: 34% 0 auto;
+  color: var(--text);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tins .own:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.tins .btn {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: none;
+  color: inherit;
+}
+
+.tins .btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* The words, set the way its page shows them */
+.dresserStory {
+  padding-block: 40px 44px;
+}
+
+.dresserStory span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--soft);
+}
+
+.dresserStory textarea {
+  display: block;
+  width: 100%;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.dresserStory textarea:not(.storyLine) {
+  min-height: 6.4em;
+  resize: vertical;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.dresserStory textarea:focus {
+  outline: none;
+  border-bottom-color: var(--text);
+}
+
+.dresserStory textarea::placeholder {
+  color: var(--soft);
+  opacity: 0.62;
+}
+
+.dresserStory small {
+  display: block;
+  margin-top: 6px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.dresserThings {
+  overflow-anchor: none; /* the shelf keeps its own place */
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 30px 64px;
+  padding: 34px 0 60px;
+  border-top: 1px solid var(--text);
+}
+
+.dresserThings h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.dresserThings h2 + p {
+  min-height: 3em;
+  margin: 0 0 8px;
+  color: var(--soft);
+}
+
+.dresserThings ol,
+.shelfThings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dresserThings ol li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  cursor: grab;
+}
+
+.dresserThings ol li > button:first-child {
+  display: grid;
+  grid-template-columns: 1.6em 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font-weight: 640;
+  text-align: left;
+  cursor: inherit;
+}
+
+.dresserThings ol b {
+  font-size: 1.3rem;
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+}
+
+.dresserThings ol img {
+  width: 56px;
+  height: 70px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.dresserThings small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.92rem;
+  font-weight: 460;
+}
+
+.dresserThings ol .held {
+  opacity: 0.35;
+}
+
+.dresserThings ol [aria-pressed="true"] b {
+  justify-self: start;
+  padding: 0 7px;
+  background: var(--tag);
+}
+
+.dresserThings ol p {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0 20px;
+  margin: 0 0 8px;
+}
+
+.dresserThings ol p button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.dresserThings ol p button:disabled {
+  color: var(--line-strong);
+  text-decoration: none;
+  cursor: default;
+}
+
+.shelfFind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 26px;
+}
+
+.shelfFind .officeFind {
+  flex: 1 1 240px;
+}
+
+.shelfFind select {
+  height: 46px;
+  padding: 0 34px 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.shelf h3 {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+}
+
+.shelfThings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 20px 14px;
+  margin-bottom: 34px;
+}
+
+.shelfThings button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.98rem;
+  font-weight: 620;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shelfThings img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+.shelfThings button:hover img {
+  transform: translateY(-4px);
+}
+
+.shelfThings button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.shelfNone {
+  margin: 0;
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+}
+
+.dresserMore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 auto;
+  padding: 30px 0 80px;
+  border-top: 1px solid var(--text);
+  color: var(--soft);
+}
+
+@media (max-width: 1000px) {
+  .dresserThings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dresserThings h2 + p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .dresser .collectionHero {
+    height: 92vw;
+  }
+
+  .bench .wrap {
+    padding-block: 22px 16px;
+  }
+
+  /* One long row, to be pushed along */
+  .tins [role="group"] {
+    flex-wrap: nowrap;
+    width: 100vw;
+    margin-inline: calc(-1 * var(--side));
+    padding: 12px var(--side) 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tins [role="group"] > * {
+    flex: none;
+  }
+
+  .dresserStory {
+    padding-block: 28px 30px;
+  }
+
+  .shelfThings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dresserMore .btn {
+    width: 100%;
+  }
+}

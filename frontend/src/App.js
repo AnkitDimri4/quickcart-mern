@@ -45,7 +45,8 @@ const Payment = lazy(() => import("./component/Cart/Payment"));
 const Dashboard = lazy(() => import("./component/Admin/Dashboard"));
 const ProductList = lazy(() => import("./component/Admin/ProductList"));
 const ProductForm = lazy(() => import("./component/Admin/ProductForm"));
-const AdminCollections = lazy(() => import("./component/Admin/AdminCollections"));
+const CollectionList = lazy(() => import("./component/Admin/CollectionList"));
+const CollectionForm = lazy(() => import("./component/Admin/CollectionForm"));
 const OrderList = lazy(() => import("./component/Admin/OrderList"));
 const ProcessOrder = lazy(() => import("./component/Admin/ProcessOrder"));
 const UsersList = lazy(() => import("./component/Admin/UsersList"));
@@ -135,7 +136,9 @@ function App() {
             <Route path="/admin/products" element={<ProtectedRoute isAdmin><ProductList /></ProtectedRoute>} />
             <Route path="/admin/product" element={<ProtectedRoute isAdmin><ProductForm /></ProtectedRoute>} />
             <Route path="/admin/product/:id" element={<ProtectedRoute isAdmin><ProductForm /></ProtectedRoute>} />
-            <Route path="/admin/collections" element={<ProtectedRoute isAdmin><AdminCollections /></ProtectedRoute>} />
+            <Route path="/admin/collections" element={<ProtectedRoute isAdmin><CollectionList /></ProtectedRoute>} />
+            <Route path="/admin/collection" element={<ProtectedRoute isAdmin><CollectionForm /></ProtectedRoute>} />
+            <Route path="/admin/collection/:id" element={<ProtectedRoute isAdmin><CollectionForm /></ProtectedRoute>} />
             <Route path="/admin/orders" element={<ProtectedRoute isAdmin><OrderList /></ProtectedRoute>} />
             <Route path="/admin/order/:id" element={<ProtectedRoute isAdmin><ProcessOrder /></ProtectedRoute>} />
             <Route path="/admin/users" element={<ProtectedRoute isAdmin><UsersList /></ProtectedRoute>} />
