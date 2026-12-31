@@ -32,15 +32,6 @@
   margin-left: auto;
 }
 
-.stockBar select {
-  height: 46px;
-  padding: 0 34px 0 2px;
-  border: 0;
-  border-bottom: 1px solid var(--text);
-  border-radius: 0;
-  background-color: transparent;
-}
-
 .stockRows {
   padding: 0;
   list-style: none;

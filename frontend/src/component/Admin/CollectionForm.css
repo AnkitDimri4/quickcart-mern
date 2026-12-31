@@ -327,15 +327,6 @@
   flex: 1 1 240px;
 }
 
-.shelfFind select {
-  height: 46px;
-  padding: 0 34px 0 2px;
-  border: 0;
-  border-bottom: 1px solid var(--text);
-  border-radius: 0;
-  background-color: transparent;
-}
-
 .shelf h3 {
   margin: 0 0 14px;
   font-size: 1.35rem;

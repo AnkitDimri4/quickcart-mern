@@ -201,7 +201,7 @@ const ReviewList = () => {
       {!error && !data && <Loader />}
       {data && (
         <div className="wrap">
-          <div className="saidBar">
+          <div className="officeBar">
             <div className="officeLists" role="group" aria-label="Which reviews">
               {LISTS.map(([key, label, fits]) => (
                 <button key={key} type="button" aria-pressed={key === list[0]} onClick={() => smoothly(() => change({ show: key }))}>
@@ -230,7 +230,7 @@ const ReviewList = () => {
               ))}
             </ul>
           ) : (
-            <p className="saidNone">
+            <p className="officeNone">
               {!all.length
                 ? "Nobody has written a review yet. Everybody who's signed in can, on a product's page."
                 : list[0] === "wait" && !stars && !find

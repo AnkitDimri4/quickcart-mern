@@ -258,6 +258,19 @@
   opacity: 0.72;
 }
 
+.officeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 26px 0 22px;
+}
+
+.officeBar .officeFind {
+  margin-left: auto;
+}
+
 .officeFind {
   flex: 0 1 330px;
   min-width: 0;
@@ -267,6 +280,23 @@
   border-bottom: 1px solid var(--text);
   border-radius: 0;
   background: none;
+}
+
+/* A choice from a few, underlined like the search beside it */
+.officeSort {
+  height: 46px;
+  padding: 0 34px 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.officeNone {
+  margin: 0;
+  padding: 40px 0;
+  border-block: 1px solid var(--text);
+  font-size: 1.15rem;
 }
 
 .officeFoot {

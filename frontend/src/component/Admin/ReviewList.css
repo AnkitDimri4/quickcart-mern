@@ -72,15 +72,6 @@
   outline-color: #fff;
 }
 
-.saidBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 26px 0 22px;
-}
-
 /* What people said, in large words. Their faces are the ones of the panel. */
 .said {
   margin: 0;
@@ -224,13 +215,6 @@
   padding-block: 10px;
   line-height: 1.25;
   text-align: left;
-}
-
-.saidNone {
-  margin: 0;
-  padding: 40px 0;
-  border-block: 1px solid var(--text);
-  font-size: 1.15rem;
 }
 
 .happy + .wrap {

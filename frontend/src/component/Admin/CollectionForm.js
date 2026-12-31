@@ -94,7 +94,7 @@ const Shelf = ({ products, inside, onAdd }) => {
           placeholder="Name, brand or word"
           aria-label="Find something on the shelf"
         />
-        <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Which kind">
+        <select className="officeSort" value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Which kind">
           <option value="">Everything</option>
           {CATEGORIES.map(({ value, label }) => (
             <option key={value} value={value}>

@@ -216,7 +216,7 @@ const ProductList = () => {
               placeholder="Name, brand or kind"
               aria-label="Find a product"
             />
-            <select value={sort} onChange={({ target: { value } }) => smoothly(() => go({ sort: value }))} aria-label="Order of the list">
+            <select className="officeSort" value={sort} onChange={({ target: { value } }) => smoothly(() => go({ sort: value }))} aria-label="Order of the list">
               {Object.entries(SORTS).map(([key, [label]]) => (
                 <option key={key} value={key}>
                   {label}
