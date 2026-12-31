@@ -654,7 +654,7 @@
 }
 
 /* What's typed into the form, on the label at once */
-.labelTo {
+.labelTyped {
   display: block;
   width: 0;
   min-width: 100%;
@@ -825,14 +825,14 @@
   animation: search 1.7s 0.2s cubic-bezier(0.5, 0, 0.2, 1) backwards;
 }
 
-.glass {
+.lensGlass {
   position: absolute;
   inset: -1em;
   background: #fffdf6;
   clip-path: circle(0.66em at calc(var(--x) + 1em) calc(var(--y) + 1em));
 }
 
-.glass::before {
+.lensGlass::before {
   content: attr(data-words);
   position: absolute;
   inset: 1em;

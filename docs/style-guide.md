@@ -303,10 +303,12 @@ trolley beside the name, an outline, a gradient or a glow. (The lit sign glows b
 - Add a 3D or animation library. The street is plain CSS and pictures, and the whole site stays light.
 - Design only the home page. The small pages are where a shop shows that it cares.
 - Use one title style for every page, or the sign of another page. (Part 4)
+- Give two parts the same class name. All style files end up in one bundle, so a bare `.name` reaches every page. Once
+  `.glass` was both the street's glass and the search's magnifying glass, and the windows on the home page lost their names.
 
 ## 14. Before you call it done
 
-1. Look at it at 1440 x 860 and at 375 x 812, and at the bottom of the page too.
+1. Look at it at 1440 x 860 and at 375 x 812, and at the bottom of the page too. Then with the phone on its side, 844 x 390.
 2. Look at it with nothing in it, with one thing, and with many. Try a very long name and a product without a photo.
    Look at the end of every list, at each width.
 3. Use it with only the keyboard, and with animations turned off.

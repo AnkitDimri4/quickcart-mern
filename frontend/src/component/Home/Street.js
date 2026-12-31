@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useMediaQuery } from "@mui/material";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import { rupees } from "../../utils/catalog";
-import ShopWindow, { Flat, U, hang, scene } from "./ShopWindow";
+import ShopWindow, { Flat, LAP, U, hang, scene } from "./ShopWindow";
 import "./Street.css";
 
 // The street outside the shop. Scrolling walks you past the windows and in through the door.
@@ -39,6 +39,9 @@ const walk = (time, start) => {
   }
   return { x: stopX(DOOR), inside: INSIDE * ease(clamp(t / ENTER)), at: DOOR };
 };
+
+// On a phone a name is written word under word. A short first word stays with the next: "The quiet" over "corner".
+const inTwo = (name) => name.replace(/^(\S{1,3}) /, "$1\u00a0");
 
 const Street = ({ collections, total }) => {
   const still = useMediaQuery("(prefers-reduced-motion: reduce)", { noSsr: true });
@@ -227,7 +230,12 @@ const Street = ({ collections, total }) => {
             <ShopWindow key={slug} i={i} onOpen={open.current} />
           ))}
           {Array.from({ length: 8 }, (_, n) => (
-            <Flat key={n} file={`front${n}`} data-x={(n - 1) * pitch} style={hang((n - 1.5) * pitch, 0, pitch, 3.9)} />
+            <Flat
+              key={n}
+              file={`front${n}`}
+              data-x={(n - 1) * pitch}
+              style={hang((n - 1.5) * pitch - LAP, 0, pitch + 2 * LAP, 3.9)}
+            />
           ))}
         </div>
 
@@ -236,7 +244,7 @@ const Street = ({ collections, total }) => {
             (collection, i) =>
               collection && (
                 <h2 key={collection._id} style={{ left: `calc(var(--s) * (${i * pitch} - var(--edge)))` }}>
-                  {collection.name}
+                  {inTwo(collection.name)}
                 </h2>
               )
           )}

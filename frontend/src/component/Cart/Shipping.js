@@ -35,7 +35,7 @@ const Shipping = () => {
 
   return (
     // The address is written on the parcel's label while it's typed
-    <Checkout step={0} title="Where should it go?" below={<span className="labelTo" aria-hidden="true">{addressLine(form)}</span>}>
+    <Checkout step={0} title="Where should it go?" below={<span className="labelTyped" aria-hidden="true">{addressLine(form)}</span>}>
       <MetaData title="Where should it go? | QuickCart" />
       <form className="form pairs" onSubmit={submit}>
         <TextField label="Address" maxLength="300" autoComplete="street-address" value={form.address} onChange={set("address")} />

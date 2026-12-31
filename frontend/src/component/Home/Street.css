@@ -81,7 +81,8 @@
 /* The window's name, in white letters on the glass */
 .glass h2 {
   position: absolute;
-  top: calc(var(--s) * -0.98);
+  /* Up on the glass, but never under the header: that's where a phone on its side has too little room */
+  top: max(calc(var(--s) * -0.98), calc(var(--head) + 2px - var(--screen) / 2));
   font-size: calc(var(--s) * 0.27);
   font-weight: 820;
   font-stretch: 68%;
@@ -306,6 +307,32 @@
 
 .narrow .streetBar i {
   width: 22px;
+}
+
+/* A phone on its side has little height: the greeting stays clear of the header, the pillar and the lower edge */
+@media (max-height: 480px) {
+  .street:not(.narrow) .hello {
+    top: calc(50% + var(--head) / 2);
+    width: calc(50% - var(--s) * 0.55 - 24px);
+    translate: 0 -50%;
+  }
+
+  .street:not(.narrow) .hello h1 {
+    font-size: calc(var(--s) * 0.38);
+  }
+
+  .street:not(.narrow) .hello p {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .street:not(.narrow) .helloLinks {
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin-top: 12px;
+    white-space: nowrap;
+  }
 }
 
 /* For people who asked their device for less motion */
