@@ -7,7 +7,7 @@ import NotFound from "../layout/Not Found/NotFound";
 import ProductCard from "../Home/ProductCard";
 import NextDoor from "../Product/NextDoor";
 import ShopError from "../Home/ShopError";
-import WindowPicture from "./WindowPicture";
+import WindowPicture, { nameFit, nameLook } from "./WindowPicture";
 import "./Collections.css";
 
 const CollectionPage = () => {
@@ -25,7 +25,7 @@ const CollectionPage = () => {
   }
   if (!data) return <Loader />;
 
-  const { name, line, story, products } = data.collection;
+  const { name, line, story, accent, products } = data.collection;
   const cover = products.map((product) => ({ ...product, image: product.images[0] }));
   const list = all?.collections || [];
   const next = list.length > 1 && list[(list.findIndex((item) => item.slug === slug) + 1) % list.length];
@@ -34,12 +34,14 @@ const CollectionPage = () => {
     <div className="collectionPage">
       <MetaData title={`${name} | QuickCart`} />
       <header className="collectionHero">
-        <WindowPicture collection={{ slug, cover }} />
-        <h1 className="wrap">{name}</h1>
+        <WindowPicture collection={{ slug, accent, cover }} />
+        <h1 className={`wrap ${nameLook(slug, accent)}`} style={{ "--fit": nameFit(name) }}>
+          {name}
+        </h1>
       </header>
 
       <div className="wrap collectionStory">
-        <p>{line}</p>
+        <p className="storyLine">{line}</p>
         <div>
           {story && <p>{story}</p>}
           <Link to="/collections" className="backLink">

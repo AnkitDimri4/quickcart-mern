@@ -46,3 +46,13 @@ export const addressLine = ({ address, city, state, pinCode, country } = {}) =>
 
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 export const rupees = (amount) => `₹${format.format(amount || 0)}`;
+
+// Is white hard to read on this colour?
+export const isPale = (hex = "") => {
+  const [red, green, blue] = [1, 3, 5].map((at) => (parseInt(hex.slice(at, at + 2), 16) / 255) ** 2.2);
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.36;
+};
+
+// All the words a product is found by in the back office
+export const wordsOf = ({ name, brand, category, tags }) =>
+  [name, brand, categoryLabel(category), category, ...(tags || [])].join(" ").toLowerCase();
