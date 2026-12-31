@@ -440,4 +440,9 @@
     gap: 28px 20px;
     margin-top: 60px;
   }
+
+  /* As big as the longest one allows: "Wed, 28 Nov" in half a phone's width */
+  .officeFacts dd:nth-child(2) {
+    font-size: min(2.7rem, calc((50vw - 28px) / 4.2));
+  }
 }
