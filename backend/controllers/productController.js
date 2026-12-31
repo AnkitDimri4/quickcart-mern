@@ -204,6 +204,36 @@ exports.addStock = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// Starts an offer for several products, or ends it with 0 percent. A second offer starts from the full price again, so two
+// times 20% isn't 36% -- Admin
+exports.setOffer = catchAsyncErrors(async (req, res, next) => {
+  const { percent } = req.body;
+  const ids = [].concat(req.body.products || []).map(String);
+  if (!Number.isInteger(percent) || percent < 0 || percent > 90) {
+    return next(new ErrorHander("An offer is a whole number from 1 to 90 percent", 400));
+  }
+  if (!ids.length || ids.length > 500 || !ids.every((id) => /^[0-9a-f]{24}$/i.test(id))) {
+    return next(new ErrorHander("Choose the products first", 400));
+  }
+
+  const found = await Product.find({ _id: { $in: ids } }).select("price oldPrice");
+  const products = found.map(({ _id, price, oldPrice }) => {
+    const full = oldPrice || price;
+    const now = percent ? Math.min(full, Math.max(1, Math.round((full * (100 - percent)) / 100))) : full;
+    return { _id, price: now, oldPrice: now < full ? full : null };
+  });
+  if (products.length) {
+    await Product.bulkWrite(
+      products.map(({ _id, ...prices }) => ({ updateOne: { filter: { _id }, update: { $set: prices } } }))
+    );
+  }
+
+  res.status(200).json({
+    success: true,
+    products,
+  });
+});
+
 // Delete Product
 exports.deleteProduct = catchAsyncErrors(async (req, res, next) => {
   const product = await findProduct(req.params.id);
