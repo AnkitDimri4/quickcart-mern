@@ -84,7 +84,7 @@ These pages still have their first look. The new one comes next.
   <tr><td width="33%"><img src="docs/pictures/before/admin-orders.webp" alt="Back office: Orders"><br>Orders</td><td width="33%"><img src="docs/pictures/before/admin-people.webp" alt="Back office: Users"><br>Users</td><td width="33%"><img src="docs/pictures/before/admin-reviews.webp" alt="Back office: Reviews"><br>Reviews</td></tr>
 </table>
 
-Names, emails, phone numbers and addresses in the old pictures are covered. The customer in the new ones is made up.
+Personal details in the old pictures are covered. The customer in the new ones is made up.
 
 ---
 
