@@ -4,10 +4,12 @@ export const INDIA = 5.5 * 60 * 60 * 1000;
 
 const inIndia = (options) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", ...options });
 const day = inIndia({ weekday: "short", day: "numeric", month: "short" });
+const date = inIndia({ day: "numeric", month: "short", year: "numeric" });
 const moment = inIndia({ day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
 const hour = inIndia({ hour: "numeric", hourCycle: "h23" });
 
 export const dayText = (time) => day.format(new Date(time));
+export const dateText = (time) => date.format(new Date(time));
 export const momentText = (time) => moment.format(new Date(time));
 export const hourNow = () => Number(hour.format(new Date()));
 

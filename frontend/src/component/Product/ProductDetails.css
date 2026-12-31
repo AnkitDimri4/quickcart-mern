@@ -251,6 +251,16 @@
   gap: 8px;
 }
 
+.shopAnswer {
+  margin-top: 6px;
+  padding-left: 16px;
+  border-left: 3px solid var(--green);
+}
+
+.reviewCard p {
+  white-space: pre-line;
+}
+
 .noReviews {
   margin-top: 14px;
   color: var(--soft);

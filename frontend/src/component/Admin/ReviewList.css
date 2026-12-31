@@ -1,0 +1,288 @@
+/* The panel at the door. Its display and its five buttons lie on the picture, in percent of it. */
+.happy {
+  position: relative;
+  overflow: hidden;
+  background: #164f3e;
+  container-type: inline-size;
+}
+
+.happyDisplay {
+  position: absolute;
+  top: 66.6%;
+  left: 5.15%;
+  display: grid;
+  width: 36.5%;
+  height: 20.3%;
+  margin: 0;
+  place-content: center start;
+  padding-left: 1.6cqi;
+  color: #b6f7d0;
+  font-size: 2.35cqi;
+  font-weight: 560;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.7cqi rgba(94, 255, 160, 0.4);
+}
+
+.happy button {
+  position: absolute;
+  top: 24.2%;
+  left: calc((47.3 + 9.94 * var(--at)) * 1%);
+  width: 10.05%;
+  height: 58.7%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The same place on the picture where all five are pressed and lit */
+.happy button i {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1.01;
+  border-radius: 50%;
+  background: var(--lit) calc(-1cqi * (47.3 + 9.94 * var(--at))) -6.45cqi / 100cqi auto;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.happy button:hover i {
+  opacity: 0.45;
+}
+
+.happy button[aria-pressed="true"] i,
+.happy button:active i {
+  opacity: 1;
+}
+
+.happy button b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: var(--text);
+  font-size: 2.1cqi;
+  font-weight: 760;
+  line-height: 3.43cqi;
+  font-variant-numeric: tabular-nums;
+}
+
+.happy :focus-visible {
+  outline-color: #fff;
+}
+
+.saidBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 26px 0 22px;
+}
+
+/* What people said, in large words. Their faces are the ones of the panel. */
+.said {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--text);
+  list-style: none;
+}
+
+.said li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 132px;
+  gap: 0 32px;
+  padding: 34px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.face {
+  width: 56px;
+  height: 56px;
+}
+
+.face circle {
+  fill: currentColor;
+}
+
+.face path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.stars5 {
+  color: #2fb56a;
+}
+
+.stars4 {
+  color: #a9d63f;
+}
+
+.stars3 {
+  color: #ffd62e;
+}
+
+.stars2 {
+  color: #ff9a3d;
+}
+
+.stars1 {
+  color: #f0574b;
+}
+
+.said blockquote {
+  max-width: 34ch;
+  margin: 0 0 14px;
+  font: 700 clamp(1.5rem, 2.7vw, 2.3rem) / 1.14 var(--display);
+  font-stretch: 84%;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.said p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.said p b {
+  color: var(--text);
+}
+
+.said li > a {
+  font-size: 0.98rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.said li > a:hover {
+  text-decoration: underline;
+}
+
+.said li > a img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.saidAnswer {
+  max-width: 60ch;
+  margin-top: 20px;
+  padding-left: 18px;
+  border-left: 3px solid var(--green);
+}
+
+.saidAnswer p {
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.saidDo,
+.saidForm p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 10px;
+}
+
+.saidForm {
+  max-width: 640px;
+  margin-top: 18px;
+}
+
+.saidForm textarea {
+  display: block;
+  width: 100%;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background: none;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.saidForm textarea:focus {
+  outline: none;
+}
+
+.saidForm p {
+  gap: 10px 20px;
+  color: var(--text);
+}
+
+.saidForm .quiet {
+  height: auto;
+  min-height: 44px;
+  padding-block: 10px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.saidNone {
+  margin: 0;
+  padding: 40px 0;
+  border-block: 1px solid var(--text);
+  font-size: 1.15rem;
+}
+
+.happy + .wrap {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 700px) {
+  .happyDisplay {
+    top: 37.7%;
+    left: 9.5%;
+    width: 81%;
+    height: 11%;
+    padding-left: 3.4cqi;
+    font-size: 5.4cqi;
+  }
+
+  .happy button {
+    top: 57.5%;
+    left: calc((7.31 + 17.21 * var(--at)) * 1%);
+    width: 16.6%;
+    height: 31%;
+  }
+
+  .happy button i {
+    background: var(--litPhone) calc(-1cqi * (7.31 + 17.21 * var(--at))) -51.54cqi / 100cqi auto;
+  }
+
+  .happy button b {
+    font-size: 4.6cqi;
+    line-height: 7.3cqi;
+  }
+
+  .said li {
+    grid-template-columns: 44px minmax(0, 1fr) 76px;
+    gap: 0 14px;
+    padding: 26px 0 20px;
+  }
+
+  .face {
+    width: 44px;
+    height: 44px;
+  }
+
+  .said li > a {
+    font-size: 0.86rem;
+  }
+
+  .said li:has(form) > a {
+    display: none;
+  }
+
+  .said li:has(form) > div {
+    grid-column: 2 / -1;
+  }
+}
