@@ -144,7 +144,7 @@ const Title = ({ look = "block", edge, tag, below, children }) => {
       )}
       {lens && (
         <>
-          <i className="glass" data-words={words.join(" ")} aria-hidden="true" />
+          <i className="lensGlass" data-words={words.join(" ")} aria-hidden="true" />
           <i className="handle" aria-hidden="true" />
         </>
       )}
