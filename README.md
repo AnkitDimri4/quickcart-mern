@@ -99,7 +99,6 @@
 * React Router DOM
 * Material UI
 * Axios
-* Chart.js
 * Stripe Payment Integration
 * React Toastify
 

@@ -25,3 +25,13 @@ export const waitText = (time) => {
 export const shortNumber = (id) => id.slice(-8).toUpperCase();
 
 export const count = (number, one, more = `${one}s`) => `${number} ${number === 1 ? one : more}`;
+
+// The steps of an order: the list it's under, and what comes next. There's no way back.
+export const STEPS = {
+  Processing: { list: "pack", next: "Shipped", button: "Mark as sent", ask: "Yes, it's sent", news: "is on its way" },
+  Shipped: { list: "way", next: "Delivered", button: "Mark as delivered", ask: "Yes, it arrived", news: "has arrived" },
+  Delivered: { list: "there" },
+};
+
+export const things = ({ orderItems }) => orderItems.reduce((sum, { quantity }) => sum + quantity, 0);
+export const customer = ({ user }) => user?.name || "A closed account";

@@ -125,8 +125,11 @@ The back office is the room behind the shop: painted bricks, a cork board, a pac
 everything real in the picture is real on the page: the sheet shows the last 30 days, the notes count, the clock tells the
 time in India, and there are as many parcels on the table as orders to pack. The picture (`public/shop/office/`) has blank
 places for them, and `Dashboard.css` lays them on it in % of the picture. Its title is a strip from a label maker. An order
-is a shipping label (`.label` in `Office.css`) with a barcode that can be scanned (`Barcode.js`, Code 39). The other pages of
-the back office still have their old look, under the new row of links.
+is a shipping label (`.label` in `Office.css`) with a barcode that can be scanned (`Barcode.js`, Code 39). The orders page
+has the lid of a carton on top, closed with printed tape. One order is the side of its carton: a big label, and a rubber
+stamp for paid, sent and delivered (`Orders.css`). A step that can't be undone asks once more (`AskTwice.js`), and packing
+slips are only on the paper, never on the screen (`Slips.js`). The other pages of the back office still have their old look,
+under the new row of links.
 
 A new kind of page gets a new sign:
 
