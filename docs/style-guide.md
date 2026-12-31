@@ -20,7 +20,7 @@ Everything on the site is something you'd find in or on that shop:
 | Title of a page | The sign of that shop, so every page has a different one |
 | Your orders | The green wall of the account page. Each order hangs on a rail from the shop to the door, at the stop it has reached |
 | Your account | Behind the counter: a green wall in the afternoon sun, and what's yours hangs on a rail |
-| Sign-in and every small form | A look into one of the windows, with the form beside it |
+| Sign-in and every small form | A real place of its own (`layout/Place.js`), with the form written on its wall |
 | About | One window taken apart, layer by layer |
 | Contact | The door, with its "Come in" sign, and someone saying hello |
 | Loading | The logo's price tag sliding round its ring |
@@ -109,11 +109,7 @@ one**. `<Title look="board">Your orders</Title>` makes it. All of them are in `l
 | `packed`, `moving`, `stamped` | One order: being packed, on its way, delivered | Stencil on a cardboard box, letters in a hurry, a worn stamp |
 | `label`, `checked`, `card` | Checkout: address, check, pay | A parcel label, a yellow marker, a bank card |
 | `paper` | Saved | Letters cut out of coloured paper. They swing when you brush past |
-| `door`, `door-back` | Sign in, new here | The sign on the shop's door. It turns round when you choose the other side |
-| `badge` | Edit profile | A name badge on a ribbon, with the photo and the name you're typing |
-| `keys` | Change password | Typed on a keyboard |
-| `fob` | Forgotten password | A key with a hotel's tag |
-| `dots` | New password | A password field that shows what's typed |
+| A picture, no `look` | Sign in, new here, forgotten password, new password, change password, edit profile | A place each: the shop's door with its sign, keys with a tag, a lock, a keyboard, a staff badge (`layout/Place.js`) |
 | `lens` | Search | A magnifying glass that follows the pointer |
 
 **The open shop (About).** The house stands there with its front taken off. While you scroll, the camera goes into the
@@ -121,15 +117,33 @@ shop, the checkout, the account room and the back office, and the other rooms go
 CSS moves one picture, so it stays smooth. The rooms and the roof letters are 3D pictures in `public/shop/open`, with a
 second set of letters for upright screens. With animations off, the camera is simply there.
 
-The back office is the room behind the shop: painted bricks, a cork board, a packing table. Work comes first there, so
-everything real in the picture is real on the page: the sheet shows the last 30 days, the notes count, the clock tells the
-time in India, and there are as many parcels on the table as orders to pack. The picture (`public/shop/office/`) has blank
-places for them, and `Dashboard.css` lays them on it in % of the picture. Its title is a strip from a label maker. An order
-is a shipping label (`.label` in `Office.css`) with a barcode that can be scanned (`Barcode.js`, Code 39). The orders page
-has the lid of a carton on top, closed with printed tape. One order is the side of its carton: a big label, and a rubber
-stamp for paid, sent and delivered (`Orders.css`). A step that can't be undone asks once more (`AskTwice.js`), and packing
-slips are only on the paper, never on the screen (`Slips.js`). The other pages of the back office still have their old look,
-under the new row of links.
+The back office is the room behind the shop. Work comes first there, so everything real in a picture is real on the page.
+A title is a thing from that work, and again no two pages share one:
+
+| Page | The title, and what's real in it |
+| --- | --- |
+| Dashboard | A strip from a label maker on painted bricks. The sheet on the cork board shows the last 30 days, the notes count, the clock tells the time in India, and there are as many parcels on the table as orders to pack |
+| Orders | The lid of a carton, closed with printed tape |
+| One order | The side of its carton: a big shipping label with a barcode that can be scanned (`Barcode.js`, Code 39), and a rubber stamp for paid, sent and delivered |
+| Products | Letters on the front of a shelf, with things from the shop on top |
+| One product | A photo studio. Its name, kind and price are written on the film slate, its first pictures stand on paper in the product's colour, and the slate claps when it's saved |
+| Collections | A letter on each tin of paint |
+| One collection | Its own window. The name is typed on the glass, and what's chosen hangs in it |
+| Reviews | A panel with a display and five smiley buttons. The display shows the real average, and a button shows the reviews with that many stars |
+| People | Name badges on a row of pegs |
+
+The pictures are in `public/shop/office/`. They have blank places for what's real, and the CSS lays it on them in % of the
+picture. A title that's only a picture is made by `OfficeTitle.js`, with one shape for wide windows and one for phones.
+
+Under the title come calm rows again, with these rules for the work:
+
+- **What can be changed on the spot is changed on the spot:** a price, the stock, the light in a window.
+- What a list shows is in the page's address (`utils/useAddress.js`), so a link or the back button brings the same again.
+- A long form keeps what was typed when you go away (`utils/useDraft.js`). A bar at the lower edge says what isn't saved yet,
+  and what's still needed (`SaveBar.js`).
+- Whatever can be dragged can also be moved with buttons (`MoveButtons.js`).
+- A step that can't be undone asks once more, on the same button (`AskTwice.js`). There are no pop-up questions.
+- Packing slips are only on the paper, never on the screen (`Slips.js`).
 
 A new kind of page gets a new sign:
 
@@ -160,7 +174,6 @@ A new kind of page gets a new sign:
 | Text link | plain `<a>` | Underlined, `text-underline-offset: 5px`, weight 560 to 640 |
 | Picture tabs | `Product/KindTabs.js` | One row. A 4:5 photo, at least 84px wide (76px on phones), with its name on the shelf label below. The chosen label turns yellow. "Everything" is the logo's sign on green |
 | Filter buttons | `.filterTools` in `Products.css` | Outlined, fully round, 46px high, on the same line as the title. A pressed one turns yellow |
-| Count | `.shopCount` in `Products.css` | "7 things", small and ink, beside the title at the height of its capitals |
 | Large first photo | `.mosaic` in `Products.css`, `Product/mosaic.js` | The first thing in a section, two columns wide and two rows high |
 | Sign to the next | `Product/NextDoor.js` | Green, "Next door" and the next section's name in huge letters, a yellow arrow. It's as wide as the room left in the last row, and its letters follow |
 | Product card | `Home/ProductCard.js` | 4:5 photo, tag at the bottom left with a soft shadow (so it also shows on yellow), heart at the top right. Pointing at it shows a second photo. Name and maker underneath, round + button |
@@ -172,14 +185,21 @@ A new kind of page gets a new sign:
 | Counter page | `.counterPage` in `Receipt.css` | Work on the left, green counter with the receipt on the right |
 | Steps | `.steps` in `Checkout.css` | Words in a row. Done ones get a tick, the present one a yellow block |
 | Wall | `layout/WallNotice.js` | Full-screen dark panelled wall, one large sign (`look`), one sentence, one light button |
-| Small form | `.formPage`, `layout/FormArt.js` | A shop window on the left, the sign and the form on the right |
-| Fields | `styles/forms.css` | 58px high, white, 1px border, ink border when you're in it, a small icon in front |
+| Small form | `layout/Place.js`, `Place.css` | One picture over the whole page: the thing with the title on it at 28% from the left, a calm wall on the right with the form. Scenes: `door`, `keys`, `lock`, `keyboard`, `badge`, made in Blender. Loose parts (the sign, the bow of the lock, the badge) are pictures of the same size, so they fit by themselves and only move by `transform`. Metal is brushed and has rubbed edges, titles in metal are cut in, and things are turned a little so you see how thick they are. Form pages: one column only on an upright screen up to 860px; on a phone held sideways the form stands beside the picture |
+| Fields | `User/Fields.js`, `styles/forms.css` | No boxes and no icons: a small label, large type (1.5rem), a 1px line that gets thick where you are. `TextField`, `ChoiceField`, `PhotoField`; `half` puts two side by side, `meter` shows how good a new password is |
 | Facts | `.facts` in `Checkout.css` | Label on the left in soft grey, answer on the right, soft lines |
 | Loading | `layout/Loader/Loader.js` | The logo's tag runs round its ring. After four seconds it says the shop is waking up |
 | Logo, trolley | `layout/Logo.js`, `layout/CartIcon.js` | See part 12 |
 | Footer | `layout/Footer/Footer.js` | One full screen at the end of every page: the lit shopfront and the links. The header slides away there, and comes back when you scroll up or tab into it |
 | Things that swing | `utils/useSway.js` | Whatever has `data-sway` inside the box swings when the pointer brushes past, and a little when the page scrolls |
 | Shop window | `Home/ShopWindow.js` | One window from flat pictures standing at their real depth |
+| Belt | `Admin/PackLine.js` | The orders that wait longest, as cartons with their things looking out. Marked as sent, a carton closes and rolls away |
+| Stock shelf | `Admin/NearlyGone.js` | As many pictures behind each other as there are left, and a place to add what has arrived |
+| Photo bars | `Admin/BestSellers.js` | A bar chart whose bars are the products' own pictures, as long as they sold |
+| Number to change | `Admin/Amount.js` | Changed right where it stands. Enter saves it, Escape takes it back |
+| Colours | `Admin/Colours.js` | Rolls of paper or tins of paint to choose from, or a colour of your own |
+| Painted window | `Collection/WindowPicture.js` | For a collection that wasn't photographed. Its wall gets the collection's colour, and photos of its first five things hang in it. A long name is smaller, and on a pale wall it's dark |
+| Name badge | `Admin/PeopleList.js` | Hangs on a band in its own colour, green for people who work here. Press it, and it turns round |
 
 The receipt's teeth, because they're hard to guess:
 
@@ -240,7 +260,7 @@ The shop talks like a good shopkeeper: short, warm, a little dry, never selling 
 
 ## 10. Phones
 
-- Up to 860px everything becomes one column: the picture first (58vw high on forms), then the words. The counter goes under the list.
+- Up to 860px everything becomes one column: the picture first (42% of the screen's height on forms), then the words. The counter goes under the list.
 - The first product takes the full width, then two in a row. The picture tabs scroll sideways, with the chosen one rolled into the middle. The menu fills the screen.
 - The street keeps its walk: the window sits higher and the greeting stands on the pavement below (`.narrow`).
 - Nothing may scroll sideways at 375px, and everything you can press is at least 44px high.
