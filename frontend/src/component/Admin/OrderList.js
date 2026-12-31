@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo, useState } from "react";
-import { flushSync } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { rupees } from "../../utils/catalog";
 import { customer, dayText, shortNumber, STEPS, things, waitText } from "../../utils/office";
+import smoothly from "../../utils/smoothly";
 import { saveTable } from "../../utils/table";
 import useFetch from "../../utils/useFetch";
 import ShopError from "../Home/ShopError";
@@ -59,12 +59,6 @@ const saveOrders = (orders) =>
       order.totalPrice,
     ]),
   ]);
-
-// The other rows glide into the gap, where the browser can do that
-const smoothly = (change) => {
-  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) change();
-  else document.startViewTransition(() => flushSync(change));
-};
 
 // Such as "2 × Road Jacket and 1 more"
 const inside = (order) => {

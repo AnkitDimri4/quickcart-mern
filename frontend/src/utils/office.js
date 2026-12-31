@@ -33,5 +33,13 @@ export const STEPS = {
   Delivered: { list: "there" },
 };
 
+// How long something is still there if people go on buying it like in the last 30 days
+export const lastsText = (stock, sold) => {
+  if (!stock) return "Sold out";
+  const days = Math.max(1, Math.round((stock / sold) * 30));
+  if (!sold || days > 60) return `${stock} left`;
+  return `${stock} left, for about ${days < 14 ? count(days, "day") : `${Math.round(days / 7)} weeks`}`;
+};
+
 export const things = ({ orderItems }) => orderItems.reduce((sum, { quantity }) => sum + quantity, 0);
 export const customer = ({ user }) => user?.name || "A closed account";

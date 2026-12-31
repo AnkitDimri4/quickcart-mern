@@ -2,19 +2,21 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { rupees } from "../../utils/catalog";
-import { count, dayText, daysSince, hourNow, INDIA, shortNumber, waitText } from "../../utils/office";
-import useFetch from "../../utils/useFetch";
+import { count, dayText, daysSince, hourNow, INDIA } from "../../utils/office";
+import useLive from "../../utils/useLive";
 import ShopError from "../Home/ShopError";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
-import Photo from "../Product/Photo";
-import Barcode from "./Barcode";
+import BestSellers from "./BestSellers";
+import NearlyGone from "./NearlyGone";
 import OfficeNav from "./OfficeNav";
+import PackLine from "./PackLine";
 import "./Dashboard.css";
 
 const DAYS = 30;
 const PARCELS = 6; // as many as there are in the picture
 const sumOf = (days) => days.reduce((sum, day) => sum + day.sum, 0);
+const ordersOf = (days) => days.reduce((sum, day) => sum + day.orders, 0);
 const within = (i) => Math.min(DAYS - 1, Math.max(0, i));
 
 const compare = (now, before) => {
@@ -106,25 +108,16 @@ const Clock = () => {
   );
 };
 
-// An order that waits, as the label its parcel will get
-const OrderLabel = ({ order: { _id, createdAt, orderItems, shippingInfo, user } }) => (
-  <Link to={`/admin/order/${_id}`} className="label">
-    <span className="labelTo">
-      <small>{waitText(createdAt)}</small>
-      <strong>{shippingInfo.city}</strong>
-      {user?.name || "A closed account"}
-    </span>
-    <span className="labelThings">
-      {orderItems.slice(0, 3).map(({ _id: line, image }) => (
-        <Photo key={line} src={image} small width="200" height="250" />
-      ))}
-      <span>{count(orderItems.reduce((sum, { quantity }) => sum + quantity, 0), "thing")}</span>
-    </span>
-    <span className="labelFoot">
-      <Barcode number={shortNumber(_id)} />
-      <small>{shortNumber(_id)}</small>
-    </span>
-  </Link>
+// One large number, and how it compares with the 30 days before
+const Fact = ({ name, value, more, text, children }) => (
+  <div>
+    <dt>{name}</dt>
+    <dd>{value}</dd>
+    <dd>
+      {children}
+      {more !== undefined && (more ? `${text(Math.abs(more))} ${more > 0 ? "more" : "less"} than before` : "The same as before")}
+    </dd>
+  </div>
 );
 
 const greeting = (name) => {
@@ -142,7 +135,7 @@ const waitingText = (toPack, first) => {
 
 const Dashboard = () => {
   const { user } = useSelector((state) => state.user);
-  const { data, error, retry } = useFetch("/api/v1/admin/numbers");
+  const { data, error, retry, refresh } = useLive("/api/v1/admin/numbers");
 
   if (error) {
     return (
@@ -156,7 +149,10 @@ const Dashboard = () => {
 
   const { days, best, toPack, first, onTheWay, nearlyGone, nearlyGoneCount, products, people } = data;
   const month = days.slice(DAYS);
-  const orders = month.reduce((sum, day) => sum + day.orders, 0);
+  const orders = ordersOf(month);
+  const ordersBefore = ordersOf(days.slice(0, DAYS));
+  const worth = orders ? Math.round(sumOf(month) / orders) : 0;
+  const worthBefore = ordersBefore ? Math.round(sumOf(days.slice(0, DAYS)) / ordersBefore) : 0;
   const bestDay = month.reduce((a, b) => (b.sum > a.sum ? b : a));
 
   return (
@@ -204,79 +200,22 @@ const Dashboard = () => {
         </div>
       </section>
 
-      {toPack > 0 && (
-        <section className="wrap officePart">
-          <h2>Pack these first</h2>
-          {toPack > first.length && <Link to="/admin/orders">All {toPack} to pack</Link>}
-          <div className="labels">
-            {first.map((order) => (
-              <OrderLabel key={order._id} order={order} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="wrap officePair">
-        <section>
-          <h2>Selling best</h2>
-          {best.length ? (
-            <ol className="sellers">
-              {best.map(({ product, name, image, sold, sum }) => (
-                <li key={product} style={{ "--share": sold / best[0].sold }}>
-                  <Photo src={image} small width="200" height="250" />
-                  <Link to={`/product/${product}`}>{name}</Link>
-                  <span>
-                    <b>{sold} sold</b> {rupees(Math.round(sum))}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p>Nothing was sold in the last 30 days.</p>
-          )}
-        </section>
-
-        <section id="nearly-gone">
-          <h2>Nearly gone</h2>
-          {nearlyGone.length ? (
-            <ul className="shelf">
-              {nearlyGone.map(({ _id, name, image, Stock }) => (
-                <li key={_id}>
-                  <Link to={`/admin/product/${_id}`}>
-                    <Photo src={image} small width="200" height="250" />
-                    {name}
-                    <b className={Stock ? undefined : "redColor"}>{Stock ? `${Stock} left` : "Sold out"}</b>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>There's more than five of everything.</p>
-          )}
-        </section>
-      </div>
+      <PackLine orders={first} toPack={toPack} onGone={refresh} />
+      <BestSellers best={best} />
+      <NearlyGone products={nearlyGone} total={nearlyGoneCount} onRefill={refresh} />
 
       <dl className="wrap officeFacts">
-        <div>
-          <dt>Orders in 30 days</dt>
-          <dd>{orders}</dd>
-        </div>
-        <div>
-          <dt>An order is worth</dt>
-          <dd>{rupees(orders ? Math.round(sumOf(month) / orders) : 0)}</dd>
-        </div>
-        <div>
-          <dt>Best day</dt>
-          <dd>{bestDay.sum ? dayText(bestDay.day) : "None yet"}</dd>
-        </div>
-        <div>
-          <dt>In the shop</dt>
-          <dd>{count(products, "product")}</dd>
-        </div>
-        <div>
-          <dt>With an account</dt>
-          <dd>{count(people, "person", "people")}</dd>
-        </div>
+        <Fact name="Orders in 30 days" value={orders} more={orders - ordersBefore} text={(n) => count(n, "order")} />
+        <Fact name="An order is worth" value={rupees(worth)} more={ordersBefore ? worth - worthBefore : 0} text={rupees} />
+        <Fact name="Best day" value={bestDay.sum ? dayText(bestDay.day) : "None yet"}>
+          {bestDay.sum > 0 && rupees(Math.round(bestDay.sum))}
+        </Fact>
+        <Fact name="In the shop" value={products}>
+          <Link to="/admin/products">See all products</Link>
+        </Fact>
+        <Fact name="With an account" value={people}>
+          <Link to="/admin/users">See all people</Link>
+        </Fact>
       </dl>
     </div>
   );

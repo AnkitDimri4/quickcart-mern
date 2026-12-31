@@ -45,12 +45,6 @@
   border: 1.5px solid var(--text);
   border-radius: var(--radius);
   background: var(--panel);
-  text-decoration: none;
-  transition: transform 0.35s var(--ease);
-}
-
-a.label:hover {
-  transform: translateY(-4px) rotate(-0.6deg);
 }
 
 .label > * {
@@ -76,24 +70,6 @@ a.label:hover {
   line-height: 0.95;
   overflow-wrap: anywhere;
   text-transform: uppercase;
-}
-
-.labelThings {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.labelThings img {
-  width: 44px;
-  height: 55px;
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-.labelThings span {
-  margin-left: auto;
-  text-align: right;
 }
 
 .labelFoot {
