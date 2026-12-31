@@ -134,7 +134,7 @@ const OrderList = () => {
       {data && (
         <div className="wrap">
           <div className="ordersBar">
-            <div className="ordersLists" role="group" aria-label="Which orders">
+            <div className="officeLists" role="group" aria-label="Which orders">
               {LISTS.map(([name, label]) => (
                 <button key={name} type="button" aria-pressed={name === list} onClick={() => go({ show: name })}>
                   {label} <b>{found[name].length}</b>
@@ -143,6 +143,7 @@ const OrderList = () => {
             </div>
             <input
               type="search"
+              className="officeFind"
               value={find}
               onChange={(e) => go({ find: e.target.value })}
               placeholder="Name, city, product or number"
@@ -172,7 +173,7 @@ const OrderList = () => {
           )}
 
           {orders.length > 0 && (
-            <div className="ordersFoot">
+            <div className="officeFoot">
               {orders.length > shown && (
                 <button type="button" className="btn" onClick={() => setShown(shown + AT_ONCE)}>
                   Show more

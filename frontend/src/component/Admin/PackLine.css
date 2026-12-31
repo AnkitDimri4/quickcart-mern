@@ -155,11 +155,6 @@
   min-width: 190px;
 }
 
-.packLine .btn.asked {
-  background: var(--tag);
-  color: var(--text);
-}
-
 /* Sent: the things go down, the flaps close, and the carton rolls away. The next one moves up. */
 .closed .cartonThings {
   opacity: 0;
@@ -194,7 +189,7 @@
 .packLine .packNone {
   flex: 1;
   max-width: none;
-  padding: calc(var(--m) * 0.3) var(--side) calc(var(--m) * 0.55);
+  padding: calc(var(--m) * 0.3) 0 calc(var(--m) * 0.55);
   font-size: 1.15rem;
   text-align: left;
 }

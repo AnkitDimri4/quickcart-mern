@@ -1,0 +1,411 @@
+/* The title: the shop's own things on a shelf, and letter cards in its price rail */
+.stockTitle img {
+  width: 100%;
+  background: #1d4a3a;
+}
+
+.stockBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 26px 0 0;
+}
+
+.stockBar + .stockBar {
+  justify-content: flex-start;
+  padding: 18px 0 20px;
+}
+
+.stockAll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.stockPage input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+.stockBar .officeFind {
+  margin-left: auto;
+}
+
+.stockBar select {
+  height: 46px;
+  padding: 0 34px 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.stockRows {
+  padding: 0;
+  list-style: none;
+}
+
+.stockRows li {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 210px 172px 104px;
+  align-items: center;
+  gap: 0 28px;
+  padding: 14px 0;
+  border-top: 1px solid var(--text);
+}
+
+.stockRows li:last-child {
+  border-bottom: 1px solid var(--text);
+}
+
+.stockRows p {
+  margin: 0;
+}
+
+.stockRows small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.stockPick {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.stockPick img {
+  width: 76px;
+  height: 95px;
+  border-radius: 5px;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+.stockRows li:hover .stockPick img,
+.stockRows .chosen .stockPick img {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.stockName {
+  color: var(--soft);
+}
+
+.stockName a {
+  display: block;
+  width: fit-content;
+  color: var(--text);
+  font-size: 1.62rem;
+  font-weight: 820;
+  font-stretch: 72%;
+  line-height: 1.08;
+  text-decoration: none;
+}
+
+.stockName a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* The price is on its tag, and it's changed there */
+.stockTag {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 16px 0 30px;
+  background: radial-gradient(circle at 15px 50%, transparent 3.6px, var(--tag) 4.1px);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  font-size: 1.62rem;
+  font-weight: 820;
+  font-stretch: 72%;
+}
+
+.amount {
+  display: inline-flex;
+  align-items: center;
+}
+
+.amount input {
+  box-sizing: content-box;
+  min-width: 1ch;
+  max-width: 9ch;
+  height: 34px;
+  padding: 0 1px;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+}
+
+.amount input:hover {
+  border-bottom-color: currentColor;
+}
+
+.amount input:focus {
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.stockTag:focus-within,
+.stockLeft .amount:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.amount[aria-busy="true"] {
+  opacity: 0.5;
+}
+
+.stockLeft {
+  text-align: center;
+}
+
+.stockLeft .amount {
+  justify-content: space-between;
+  width: 148px;
+  height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.stockLeft .amount input {
+  font-size: 1.5rem;
+  font-weight: 820;
+  font-stretch: 72%;
+  text-align: center;
+}
+
+.stockLeft .amount button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stockLeft .amount button:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.stockLeft .amount button:disabled {
+  color: var(--line-strong);
+  cursor: default;
+}
+
+.few .amount input,
+.few small {
+  color: var(--bad);
+}
+
+/* A switch: is it on the stage of the home page? */
+.stockStage {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.stockStage::before {
+  content: "";
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: radial-gradient(circle at 12px 50%, var(--line-strong) 7.5px, transparent 8px);
+}
+
+.stockStage[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.stockStage[aria-pressed="true"]::before {
+  border-color: var(--green);
+  background: radial-gradient(circle at 32px 50%, #fff 7.5px, var(--green) 8px);
+}
+
+.stockNone {
+  margin: 0;
+  padding: 40px 0;
+  border-block: 1px solid var(--text);
+  font-size: 1.15rem;
+}
+
+.stockPage > .wrap {
+  padding-bottom: 96px;
+}
+
+/* What can be done with the chosen ones stays at the lower edge of the window */
+.stockTogether {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--night);
+  color: #fff;
+  animation: riseUp 0.35s var(--ease);
+}
+
+.stockTogether .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  padding-block: 14px;
+}
+
+.stockTogether b {
+  margin-right: auto;
+  font-size: 1.6rem;
+  font-weight: 820;
+  font-stretch: 72%;
+}
+
+.stockTogether input {
+  width: 3.4ch;
+  height: 44px;
+  margin-right: 2px;
+  border: 0;
+  border-bottom: 1.5px solid #fff;
+  border-radius: 0;
+  background: none;
+  color: var(--tag);
+  font-size: 1.7rem;
+  font-weight: 820;
+  font-stretch: 72%;
+  text-align: center;
+}
+
+.stockTogether :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .stockRows li {
+    grid-template-columns: 112px minmax(0, 1fr) 160px 84px;
+    gap: 12px 20px;
+  }
+
+  .stockPick {
+    grid-row: 1 / 3;
+  }
+
+  .stockName {
+    grid-column: 2 / 5;
+  }
+
+  .stockPrice {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .stockBar {
+    padding-top: 20px;
+  }
+
+  .stockBar > .btn {
+    width: 100%;
+  }
+
+  .stockBar + .stockBar {
+    padding: 14px 0 18px;
+  }
+
+  .stockBar .officeFind {
+    order: -1;
+    margin: 0;
+  }
+
+  .stockBar select {
+    margin-left: auto;
+  }
+
+  .stockRows li {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 12px 14px;
+    padding: 16px 0;
+  }
+
+  .stockPick {
+    grid-row: auto;
+    position: relative;
+  }
+
+  .stockPick img {
+    width: 64px;
+    height: 80px;
+  }
+
+  .stockPick input[type="checkbox"] {
+    position: absolute;
+    z-index: 1;
+    top: 5px;
+    left: 5px;
+  }
+
+  .stockName {
+    grid-column: 2 / 4;
+  }
+
+  .stockName a {
+    font-size: 1.4rem;
+  }
+
+  .stockPrice {
+    grid-column: 1 / 3;
+  }
+
+  .stockTag {
+    height: 46px;
+    font-size: 1.45rem;
+  }
+
+  .stockLeft {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .stockStage {
+    grid-column: 1 / 4;
+    grid-auto-flow: column;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  .stockTogether .wrap {
+    gap: 8px 18px;
+    padding-block: 10px;
+  }
+
+  .stockTogether .btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stockTogether {
+    animation: none;
+  }
+}
