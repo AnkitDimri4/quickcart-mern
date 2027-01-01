@@ -70,6 +70,7 @@ On the left is the first version. On the right is the shop as it looks today, wh
 ### New since the first version
 
 <table>
+  <tr><td colspan="2"><img src="docs/pictures/now/find.webp" alt="The search answers while you type"><br>The search answers while you type, and a magnifying glass lies on the thing you point at</td></tr>
   <tr><td width="50%"><img src="docs/pictures/now/turn.webp" alt="Products that turn"><br>Products that turn: drag the picture to see all the way round</td><td width="50%"><img src="docs/pictures/now/collections.webp" alt="Collections, each with a shop window"><br>Collections, each with a shop window</td></tr>
   <tr><td width="50%"><img src="docs/pictures/now/collection.webp" alt="One collection"><br>One collection: its window first, then the things in it</td><td width="50%"><img src="docs/pictures/now/saved.webp" alt="Saved things"><br>Saved things</td></tr>
   <tr><td width="50%"><img src="docs/pictures/now/parcel.webp" alt="One order"><br>One order: the parcel, how far it is, and the receipt</td><td width="50%"><img src="docs/pictures/now/lock.webp" alt="New password"><br>New password: the lock closes as it gets harder to guess</td></tr>
@@ -118,7 +119,8 @@ Personal details in the old pictures are covered. The people in the new ones are
 * The lock counts the letters of a new password and closes as it gets harder to guess
 * User Authentication (Login / Signup using JWT cookies)
 * Profile Management
-* Product Search, Filtering & Pagination
+* Search that answers while you type: a magnifying glass lies on the thing you point at, the arrow keys work, and a slip of the finger is forgiven ("hedfones")
+* Filtering & Pagination
 * Shopping Cart Management
 * Order Placement System
 * Secure Stripe Payment Integration
