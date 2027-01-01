@@ -8,6 +8,7 @@
 ---
 
 > **Live Frontend:** [https://quickcart-mern.vercel.app/](https://quickcart-mern.vercel.app/)
+> **Behind the counter:** [https://quickcart-mern.vercel.app/look-around](https://quickcart-mern.vercel.app/look-around) opens the back office without an account. Its orders and people are made up, and whatever you press only happens in your own browser.
 > **Server:** on Render. The website passes everything under `/api` on to it, so there's only one address to remember.
 ---
 ## Before and now
@@ -103,6 +104,10 @@ New since the first version:
 
 Personal details in the old pictures are covered. The people in the new ones are made up.
 
+**Try it yourself:** [look around in the back office](https://quickcart-mern.vercel.app/look-around). Pack an order, change a price or dress a window.
+
+<img src="docs/pictures/now/look-around.webp" alt="The invitation on the home page: run the shop for a while, with no account and no card">
+
 ---
 
 ##  Features
@@ -144,6 +149,7 @@ Personal details in the old pictures are covered. The people in the new ones are
 * Sections with picture tabs, a large first photo and a sign to the next section
 * One look for every page, written down in the [style guide](docs/style-guide.md), with less motion for people who ask for it
 * Checkout and admin pages load only when they're opened
+* A look around without an account: the whole shop runs in the visitor's browser (`frontend/src/demo`), with made-up orders and people. `desk.js` answers every request in the server's place, so nothing is sent and nothing real can be seen or changed
 
 ---
 
@@ -200,6 +206,7 @@ quickcart-mern
 │   ├── src
 │   │   ├── actions
 │   │   ├── reducers
+│   │   ├── demo          (the made-up shop for a look around)
 │   │   ├── components
 │   │   │   ├── Admin
 │   │   │   ├── Cart
