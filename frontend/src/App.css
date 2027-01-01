@@ -35,6 +35,12 @@ html {
   background: var(--bg);
 }
 
+/* Not while somebody types in the header. The browser would think that field is hidden, and move the page up with every
+   letter. */
+html:has(.siteHeader :focus) {
+  scroll-padding-top: 0;
+}
+
 /* Set by the street on the home page while it's on screen */
 html[data-night] {
   background: var(--night);
