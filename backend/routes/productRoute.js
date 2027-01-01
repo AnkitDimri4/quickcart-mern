@@ -20,6 +20,7 @@ const {
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
 
 const { forEveryone } = require("../utils/site");
+const { customerForm, officeForm } = require("../utils/forms");
 
 const router = express.Router();
 
@@ -43,7 +44,7 @@ router
 
 router
   .route("/admin/product/new")
-  .post(isAuthenticatedUser, authorizeRoles("admin"), createProduct);
+  .post(isAuthenticatedUser, authorizeRoles("admin"), officeForm, createProduct);
 
 router
   .route("/admin/product/:id/stock")
@@ -51,12 +52,12 @@ router
 
 router
   .route("/admin/product/:id")
-  .put(isAuthenticatedUser, authorizeRoles("admin"), updateProduct)
+  .put(isAuthenticatedUser, authorizeRoles("admin"), officeForm, updateProduct)
   .delete(isAuthenticatedUser, authorizeRoles("admin"), deleteProduct);
 
 router.route("/product/:id").get(forEveryone, getProductDetails);
 
-router.route("/review").put(isAuthenticatedUser, createProductReview);
+router.route("/review").put(isAuthenticatedUser, customerForm, createProductReview);
 
 router.route("/admin/reviews").get(isAuthenticatedUser, authorizeRoles("admin"), getAdminReviews);
 router.route("/admin/reviews/:product/:id").put(isAuthenticatedUser, authorizeRoles("admin"), answerReview);

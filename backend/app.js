@@ -2,13 +2,11 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const bodyParser = require("body-parser");
-const fileUpload = require("express-fileupload");
 
 require("dotenv").config();
 
 const errorMiddleware = require("./middleware/error");
 const { SITES } = require("./utils/site");
-const { MOST } = require("./utils/pictures");
 
 const app = express();
 
@@ -29,7 +27,7 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(fileUpload({ limits: { fieldSize: MOST } })); // without this, a picture over 1 MB was cut off
+// Forms with pictures are read by the routes that take them, after they know who is asking (utils/forms.js)
 
 // Routes
 app.use("/api/v1", require("./routes/productRoute"));
