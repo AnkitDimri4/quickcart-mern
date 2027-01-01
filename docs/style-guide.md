@@ -199,6 +199,8 @@ A new kind of page gets a new sign:
 | Number to change | `Admin/Amount.js` | Changed right where it stands. Enter saves it, Escape takes it back |
 | Colours | `Admin/Colours.js` | Rolls of paper or tins of paint to choose from, or a colour of your own |
 | Painted window | `Collection/WindowPicture.js` | For a collection that wasn't photographed. Its wall gets the collection's colour, and photos of its first five things hang in it. A long name is smaller, and on a pale wall it's dark |
+| The back office's room | `Admin/Room.css`, `Admin/Clock.js` | A blue brick wall with a board, a clock and a table. The sheet, the notes and the clock are empty in the picture, and the page writes on them. The dashboard uses it, and so does the invitation on the home page (`Home/BackRoom.js`) |
+| Yellow tape | `Admin/LookNote.js` | On every page of the back office while somebody only looks around: what they see is made up |
 | Name badge | `Admin/PeopleList.js` | Hangs on a band in its own colour, green for people who work here. Press it, and it turns round |
 
 The receipt's teeth, because they're hard to guess:
@@ -314,3 +316,5 @@ trolley beside the name, an outline, a gradient or a glow. (The lit sign glows b
 3. Use it with only the keyboard, and with animations turned off.
 4. The console shows no errors, and `CI=true npm run build` passes, where any warning counts as an error.
 5. Every new picture opens after the commit too. Tools that change line endings break pictures.
+6. When the server learns something new, `frontend/src/demo/desk.js` learns it too. It answers in the server's place while
+   somebody looks around without an account, and refuses what it doesn't know.

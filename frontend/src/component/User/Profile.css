@@ -65,3 +65,14 @@ main:has(.railPage) ~ .siteFooter {
     grid-column: 1 / -1;
   }
 }
+
+/* On a phone the button goes under the email, which can be long */
+@media (max-width: 480px) {
+  .railHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .railHead .btn {
+    justify-self: start;
+  }
+}

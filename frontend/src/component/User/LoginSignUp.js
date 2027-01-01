@@ -87,6 +87,9 @@ const LoginSignUp = () => {
           {busy ? "One moment…" : isNew ? "Create account" : "Sign in"}
         </button>
       </form>
+      <p className="lookIn">
+        Only looking? <Link to="/look-around">See the back office</Link> without an account.
+      </p>
     </Place>
   );
 };

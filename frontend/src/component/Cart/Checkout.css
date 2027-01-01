@@ -61,3 +61,11 @@
     grid-template-columns: 96px minmax(0, 1fr);
   }
 }
+
+/* Under the card of somebody who only looks around */
+.noCard {
+  max-width: 44ch;
+  margin-top: 38px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}

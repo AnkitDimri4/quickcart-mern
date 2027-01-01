@@ -1,3 +1,8 @@
+.lookIn {
+  margin-top: 34px;
+  line-height: 1.5;
+}
+
 /* Two big words: the one you chose is bright, the other waits */
 .authTabs {
   display: flex;

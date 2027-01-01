@@ -28,6 +28,7 @@ const ROOMS = [
   {
     name: "The back office",
     text: "Admins add products and collections, move orders along, manage people and remove reviews.",
+    link: ["/look-around", "Look around in it"],
     col: 1,
     row: 0,
   },

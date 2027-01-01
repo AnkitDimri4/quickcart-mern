@@ -28,7 +28,7 @@ const UserOptions = ({ user }) => {
     ["Your orders", <ListAltIcon />, go("/orders")],
     ["Saved", <FavoriteBorderIcon />, go("/saved")],
     ["Your profile", <PersonIcon />, go("/account")],
-    ["Sign out", <ExitToAppIcon />, logoutUser],
+    [user?.demo ? "Stop looking around" : "Sign out", <ExitToAppIcon />, logoutUser],
   ];
 
   return (
