@@ -11,6 +11,9 @@ const { NO_PICTURE, isPicture, savePicture, removePictures } = require("../utils
 const { tooMany, countTry, forgetTries } = require("../utils/tries");
 
 const AVATAR = { folder: "avatars", width: 150, crop: "scale" };
+// New accounts in a quarter of an hour: from one address, which a whole office can share, and from everywhere together
+const NEW_HERE = 20;
+const NEW_IN_ALL = 200;
 const TAKEN = "There's already an account with this email";
 const emailOf = (text) => String(text || "").trim().toLowerCase();
 
@@ -21,6 +24,15 @@ exports.registerUser = catchAsyncErrors(async (req, res, next) => {
   // Everything is checked before the picture is uploaded, so a mistake in the form leaves no picture behind
   const user = new User({ name, email, password, avatar: { public_id: NO_PICTURE, url: "" } });
   await user.validate();
+
+  // So nobody can fill the shop with made-up accounts and their pictures
+  const here = `new ${req.ip}`;
+  if (tooMany(here, NEW_HERE) || tooMany("new", NEW_IN_ALL)) {
+    return next(new ErrorHander("Too many new accounts right now. Try again in 15 minutes.", 429));
+  }
+  countTry(here);
+  countTry("new");
+
   if (await User.findOne({ email: user.email })) return next(new ErrorHander(TAKEN, 400));
 
   if (isPicture(avatar)) user.avatar = await savePicture(avatar, AVATAR);

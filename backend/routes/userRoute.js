@@ -18,9 +18,11 @@ const {
 } = require("../controllers/userController");
 const { isAuthenticatedUser, authorizeRoles } = require("../middleware/auth");
 
+const { customerForm } = require("../utils/forms");
+
 const router = express.Router();
 
-router.route("/register").post(registerUser);
+router.route("/register").post(customerForm, registerUser);
 
 router.route("/login").post(loginUser);
 
@@ -41,7 +43,7 @@ router
 
 router.route("/password/update").put(isAuthenticatedUser, updatePassword);
 
-router.route("/me/update").put(isAuthenticatedUser, updateProfile);
+router.route("/me/update").put(isAuthenticatedUser, customerForm, updateProfile);
 
 router
   .route("/admin/users")
