@@ -197,7 +197,7 @@ Personal details in the old pictures are covered. The people in the new ones are
 The website is a set of static files. Everything that changes comes from one server, and only that server talks to the database, to Cloudinary and to the mailbox.
 
 ```mermaid
-flowchart LR
+flowchart TB
   visitor(["Visitor's browser<br/>React and Redux"])
 
   subgraph vercel["Vercel"]
@@ -234,7 +234,7 @@ flowchart LR
 ### What happens to a request
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["Request"] --> B["CORS and<br/>safety headers"]
   B --> C{"Needs an<br/>account?"}
   C -->|"no"| F["Controller"]
