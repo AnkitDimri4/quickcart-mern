@@ -1,0 +1,9 @@
+# Keys and passwords stay on your own computer
+.env
+.env.*
+!.env.example
+
+node_modules/
+build/
+.DS_Store
+*.log
