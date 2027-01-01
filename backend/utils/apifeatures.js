@@ -28,11 +28,14 @@ class ApiFeatures {
     this.queryStr = queryStr;
   }
 
+  // Every word has to be somewhere, in any order: "backpack night" finds the Night Shift Backpack
   search() {
-    const keyword = String(this.queryStr.keyword || "").trim().slice(0, 80);
-    if (keyword) {
-      const match = { $regex: escapeRegex(keyword), $options: "i" };
-      this.query = this.query.find({ $or: [{ name: match }, { brand: match }, { category: match }, { tags: match }] });
+    const words = String(this.queryStr.keyword || "").trim().slice(0, 80).split(/\s+/).filter(Boolean);
+    if (words.length) {
+      const matches = words.map((word) => ({ $regex: escapeRegex(word), $options: "i" }));
+      this.query = this.query.find({
+        $and: matches.map((match) => ({ $or: [{ name: match }, { brand: match }, { category: match }, { tags: match }] })),
+      });
     }
     return this;
   }

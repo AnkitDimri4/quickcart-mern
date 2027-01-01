@@ -12,6 +12,7 @@ const {
   answerReview,
   getAdminProducts,
   getKinds,
+  getFinds,
   addSamples,
   addStock,
   setOffer,
@@ -25,6 +26,8 @@ const router = express.Router();
 router.route("/products").get(forEveryone, getAllProducts);
 
 router.route("/kinds").get(forEveryone, getKinds);
+
+router.route("/finds").get(forEveryone, getFinds);
 
 router
   .route("/admin/products")

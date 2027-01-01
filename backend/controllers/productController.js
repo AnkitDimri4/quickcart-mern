@@ -109,6 +109,20 @@ exports.getAllProducts = catchAsyncErrors(async (req, res, next) => {
   });
 });
 
+// Everything in the shop in short: what the search needs to answer while somebody types
+exports.getFinds = catchAsyncErrors(async (req, res, next) => {
+  const [products, collections] = await Promise.all([
+    Product.find().sort({ featured: -1, createdAt: -1, _id: 1 }).select("name brand category tags price oldPrice Stock images").lean(),
+    Collection.find({ hidden: false }).sort({ position: 1, _id: 1 }).select("slug name").lean(),
+  ]);
+
+  res.status(200).json({
+    success: true,
+    products: products.map(({ images, ...product }) => ({ ...product, image: images?.[0]?.url })),
+    collections: collections.map(({ slug, name }) => ({ slug, name })),
+  });
+});
+
 // Each kind of product in the shop: how many there are, and one to show for it
 exports.getKinds = catchAsyncErrors(async (req, res, next) => {
   const kinds = await Promise.all(
