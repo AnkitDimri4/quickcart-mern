@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { categoryLabel, rupees, smallPhoto } from "../../utils/catalog";
 import { pieces } from "../../utils/finder";
+import Photo from "../Product/Photo";
 import "./Finds.css";
 
 // The magnifying glass lies on the thing you point at
@@ -50,7 +51,7 @@ const Finds = ({ id, found, text, at, all, onPoint, onLeave }) => {
               onPointerMove={() => i !== at && onPoint(i)}
               onClick={onLeave}
             >
-              <img src={smallPhoto(image)} alt="" width="200" height="250" loading="lazy" />
+              <Photo src={image} small width="200" height="250" loading="lazy" fallback={<i />} />
               <span>
                 <strong>{pieces(name, meant || text).map(([part, on], n) => (on ? <mark key={n}>{part}</mark> : part))}</strong>
                 <small>{[categoryLabel(category), brand].filter(Boolean).join(", ")}</small>
