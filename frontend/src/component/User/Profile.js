@@ -68,7 +68,7 @@ const Profile = () => {
           {user.createdAt && <span>A customer since {month.format(new Date(user.createdAt))}</span>}
         </p>
         <button type="button" className="btn light" onClick={signOut}>
-          Sign out
+          {user.demo ? "Stop looking around" : "Sign out"}
         </button>
       </div>
       <Rail label="Your account" tags={tags} />

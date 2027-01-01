@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
+import LookNote from "./LookNote";
 import "./Office.css";
 
 // Where a link leads, what its pages' addresses start with, and its name
@@ -24,15 +25,18 @@ const OfficeNav = () => {
   }, [pathname]);
 
   return (
-    <nav className="officeNav" aria-label="Back office" ref={row}>
-      <div className="wrap">
-        {ROOMS.map(([to, start, name]) => (
-          <Link key={to} to={to} aria-current={pathname.startsWith(start) ? "page" : undefined}>
-            {name}
-          </Link>
-        ))}
-      </div>
-    </nav>
+    <>
+      <nav className="officeNav" aria-label="Back office" ref={row}>
+        <div className="wrap">
+          {ROOMS.map(([to, start, name]) => (
+            <Link key={to} to={to} aria-current={pathname.startsWith(start) ? "page" : undefined}>
+              {name}
+            </Link>
+          ))}
+        </div>
+      </nav>
+      <LookNote />
+    </>
   );
 };
 

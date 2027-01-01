@@ -5,6 +5,7 @@ import axios from "../../axiosIn";
 import { getProduct } from "../../actions/productAction";
 import useFetch from "../../utils/useFetch";
 import MetaData from "../layout/MetaData";
+import BackRoom from "./BackRoom";
 import ColourRoom from "./ColourRoom";
 import Kinds from "./Kinds";
 import ProductCard from "./ProductCard";
@@ -66,6 +67,7 @@ const Home = () => {
 
       <ColourRoom />
       <Kinds kinds={kinds} />
+      <BackRoom />
     </>
   );
 };

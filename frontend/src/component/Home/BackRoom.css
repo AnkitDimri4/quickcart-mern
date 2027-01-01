@@ -1,0 +1,103 @@
+/* The room itself is in Admin/Room.css. Here it's as wide as the page, with an invitation on the wall and a list on the sheet. */
+.backRoom .deskRoom {
+  width: 100%;
+}
+
+/* In line with the page, but never as far as the board */
+.backRoom .deskWords {
+  --from: clamp(24px, calc((100% - 1360px) / 2), calc(var(--u) * 12));
+  left: var(--from);
+  top: 46%;
+  width: calc(var(--u) * 37 - var(--from));
+  translate: 0 -50%;
+}
+
+.backRoom h2 {
+  font-size: clamp(2.3rem, calc(var(--u) * 5.4), 6.4rem);
+  font-weight: 850;
+  font-stretch: 64%;
+  line-height: 0.86;
+  letter-spacing: -0.018em;
+}
+
+.backRoom .deskWords p {
+  max-width: 30ch;
+  margin: calc(var(--u) * 1.5) 0 calc(var(--u) * 1.8);
+}
+
+.backRoom .deskWords .btn {
+  margin: 0;
+}
+
+.backRoom h3 {
+  font-size: calc(var(--u) * 1.5);
+  font-weight: 640;
+  line-height: 1;
+}
+
+.todo {
+  display: grid;
+  align-content: space-evenly;
+  flex: 1;
+  margin: calc(var(--u) * 0.5) 0 0;
+  padding: 0;
+  font-size: calc(var(--u) * 2.3);
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 1;
+  list-style: none;
+}
+
+.todo li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.todo li::before {
+  content: "";
+  flex: none;
+  width: 0.72em;
+  height: 0.72em;
+  border: 0.09em solid currentColor;
+}
+
+.todo .done {
+  color: #6d747b;
+  text-decoration: line-through 0.09em;
+}
+
+.todo .done::before {
+  background: linear-gradient(currentColor, currentColor) center / 0.36em 0.36em no-repeat;
+}
+
+.backRoom .deskNote {
+  padding: 0 4%;
+  font-size: max(10.5px, calc(var(--u) * 1.16));
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+@media (max-width: 700px) {
+  .backRoom .deskWords {
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: 26px var(--side) 0;
+    translate: none;
+  }
+
+  .backRoom h2 {
+    width: 70%; /* the clock hangs beside it */
+    font-size: clamp(2.6rem, 14.6vw, 5.6rem);
+  }
+
+  .backRoom .deskWords p {
+    max-width: 34ch;
+    margin: 16px 0 18px;
+  }
+
+  .backRoom .deskWords .btn {
+    margin-bottom: 22px;
+  }
+}

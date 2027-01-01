@@ -4,7 +4,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ThemeProvider } from "@mui/material/styles";
 import { Elements } from "@stripe/react-stripe-js";
-import { loadStripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js/pure"; // without "pure", every visitor of every page loads Stripe
 import { toast } from "react-toastify";
 
 import axios from "./axiosIn";
@@ -17,6 +17,7 @@ import Header from "./component/layout/Header/Header";
 import Footer from "./component/layout/Footer/Footer";
 import Loader from "./component/layout/Loader/Loader";
 import ProtectedRoute from "./component/Route/ProtectedRoute";
+import LookAround from "./component/Route/LookAround";
 
 import Home from "./component/Home/Home";
 import ProductDetails from "./component/Product/ProductDetails";
@@ -42,6 +43,7 @@ import NotFound from "./component/layout/Not Found/NotFound";
 const Shipping = lazy(() => import("./component/Cart/Shipping"));
 const ConfirmOrder = lazy(() => import("./component/Cart/ConfirmOrder"));
 const Payment = lazy(() => import("./component/Cart/Payment"));
+const NoCard = lazy(() => import("./component/Cart/NoCard"));
 const Dashboard = lazy(() => import("./component/Admin/Dashboard"));
 const ProductList = lazy(() => import("./component/Admin/ProductList"));
 const ProductForm = lazy(() => import("./component/Admin/ProductForm"));
@@ -55,7 +57,7 @@ const MyOrders = lazy(() => import("./component/Order/MyOrders"));
 
 function App() {
   const location = useLocation();
-  const { isAuthenticated } = useSelector((state) => state.user);
+  const { isAuthenticated, user } = useSelector((state) => state.user);
   const [stripeApiKey, setStripeApiKey] = useState("");
 
   useEffect(() => {
@@ -103,6 +105,7 @@ function App() {
             <Route path="/password/forgot" element={<ForgotPassword />} />
             <Route path="/password/reset/:token" element={<ResetPassword />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/look-around" element={<LookAround />} />
 
             {/* Protected Routes */}
             <Route path="/account" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
@@ -118,7 +121,9 @@ function App() {
               path="/process/payment"
               element={
                 <ProtectedRoute>
-                  {stripePromise ? (
+                  {user?.demo ? (
+                    <NoCard />
+                  ) : stripePromise ? (
                     <Elements stripe={stripePromise}>
                       <Payment />
                     </Elements>

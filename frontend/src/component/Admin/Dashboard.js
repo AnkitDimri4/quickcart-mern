@@ -1,16 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { rupees } from "../../utils/catalog";
-import { count, dayText, daysSince, hourNow, INDIA } from "../../utils/office";
+import { count, dayText, daysSince, hourNow } from "../../utils/office";
 import useLive from "../../utils/useLive";
 import ShopError from "../Home/ShopError";
 import Loader from "../layout/Loader/Loader";
 import MetaData from "../layout/MetaData";
 import BestSellers from "./BestSellers";
+import Clock from "./Clock";
 import NearlyGone from "./NearlyGone";
 import OfficeNav from "./OfficeNav";
 import PackLine from "./PackLine";
+import "./Room.css";
 import "./Dashboard.css";
 
 const DAYS = 30;
@@ -82,29 +84,6 @@ const Sheet = ({ days }) => {
         <span>Today</span>
       </p>
     </div>
-  );
-};
-
-// The hands of the clock on the wall. They show the shop's time.
-const Clock = () => {
-  const read = () => ((Date.now() + INDIA) / 1000) % 43200;
-  const [seconds, setSeconds] = useState(read);
-  const [start] = useState(() => Math.floor(read() % 60));
-
-  useEffect(() => {
-    const tick = setInterval(() => setSeconds(read()), 5000);
-    return () => clearInterval(tick);
-  }, []);
-
-  return (
-    <span className="deskClock" aria-hidden="true">
-      <img src="/shop/office/clock.webp" alt="" />
-      <span>
-        <i style={{ rotate: `${seconds / 120}deg` }} />
-        <i style={{ rotate: `${(seconds / 10) % 360}deg` }} />
-        <i style={{ animationDelay: `-${start}s` }} />
-      </span>
-    </span>
   );
 };
 

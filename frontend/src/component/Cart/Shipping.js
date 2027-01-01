@@ -16,11 +16,14 @@ const Shipping = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { shippingInfo } = useSelector((state) => state.cart);
+  const { user } = useSelector((state) => state.user);
   const [form, setForm] = useState(() => {
-    const { address = "", city = "", state = "", country = "", pinCode = "", phoneNo = "" } = shippingInfo;
+    // Nobody has to type an address while they only look around
+    const known = user.demo && !shippingInfo.address ? user.place : shippingInfo;
+    const { address = "", city = "", state = "", country = "", pinCode = "", phoneNo = "" } = known;
     // An address from before states were kept by name says "UT" for Uttarakhand
-    const known = statesOf(country).find(({ name, isoCode }) => name === state || isoCode === state);
-    return { address, city, state: known?.name || "", country, pinCode, phoneNo };
+    const inList = statesOf(country).find(({ name, isoCode }) => name === state || isoCode === state);
+    return { address, city, state: inList?.name || "", country, pinCode, phoneNo };
   });
   const set = (key) => (value) => setForm({ ...form, [key]: value });
   const { country } = form;

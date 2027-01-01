@@ -60,6 +60,7 @@ const Footer = () => {
           <Link to="/collections">Collections</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
+          <Link to="/look-around">The back office</Link>
           <a href="https://github.com/AnkitDimri4/quickcart-mern" target="_blank" rel="noreferrer">
             Code on GitHub
           </a>
