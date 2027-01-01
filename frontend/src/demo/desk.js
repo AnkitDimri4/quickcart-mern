@@ -37,10 +37,10 @@ const SORTS = {
 };
 
 const listProducts = ({ products }, { query }) => {
-  const word = (query.keyword || "").trim().toLowerCase();
+  const words = (query.keyword || "").toLowerCase().split(/\s+/).filter(Boolean);
   const inRange = (value, name) => value >= (query[`${name}[gte]`] || 0) && value <= (query[`${name}[lte]`] || Infinity);
   const found = products
-    .filter(({ name, brand, category, tags }) => !word || [name, brand, category, ...tags].some((text) => text?.toLowerCase().includes(word)))
+    .filter(({ name, brand, category, tags }) => words.every((word) => [name, brand, category, ...tags].some((text) => text?.toLowerCase().includes(word))))
     .filter(({ category }) => !CATEGORIES.some(({ value }) => value === query.category) || category === query.category)
     .filter(({ price, ratings }) => inRange(price, "price") && inRange(ratings, "ratings"))
     .filter(({ colors }) => !query.colours || colors.length > 1)
@@ -54,6 +54,14 @@ const listProducts = ({ products }, { query }) => {
     resultPerPage: PER_PAGE,
   };
 };
+
+// Everything in short, for the search that answers while you type
+const finds = ({ products, collections }) => ({
+  products: [...products]
+    .sort(SORTS.featured)
+    .map(({ _id, name, brand, category, tags, price, oldPrice, Stock, images }) => ({ _id, name, brand, category, tags, price, oldPrice, Stock, image: images[0]?.url })),
+  collections: inOrder(collections).filter(({ hidden }) => !hidden).map(({ slug, name }) => ({ slug, name })),
+});
 
 const listKinds = ({ products }) => ({
   kinds: CATEGORIES.map(({ value }) => {
@@ -274,7 +282,7 @@ const setOffer = ({ products }, { body: { percent, products: ids } }) => ({
 // ---- Collections ----
 
 const addressFor = ({ collections }, name) => {
-  const start = name.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "collection";
+  const start = name.toLowerCase().normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "collection";
   const taken = new Set(collections.map(({ slug }) => slug));
   let address = start;
   for (let n = 2; taken.has(address); n++) address = `${start}-${n}`;
@@ -328,6 +336,7 @@ const DESK = [
   ["get /products", listProducts],
   ["get /product/:id", oneProduct],
   ["get /kinds", listKinds],
+  ["get /finds", finds],
   ["get /collections", listCollections],
   ["get /collections/:slug", oneCollection],
   ["get /reviews", (shop, { query }) => ({ reviews: reviewsOf(shop, query.id) })],

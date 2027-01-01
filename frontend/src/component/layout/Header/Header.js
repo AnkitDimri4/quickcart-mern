@@ -6,7 +6,9 @@ import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import CartIcon from "../CartIcon";
 import Logo from "../Logo";
+import Finds from "../Finds";
 import UserOptions from "./UserOptions";
+import useFinder from "../../../utils/useFinder";
 import "./Header.css";
 
 const Header = () => {
@@ -16,6 +18,7 @@ const Header = () => {
   const [keyword, setKeyword] = useState("");
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const finder = useFinder(keyword, () => setOpen(false));
   const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -28,9 +31,8 @@ const Header = () => {
 
   const search = (e) => {
     e.preventDefault();
-    const text = keyword.trim();
-    navigate(text ? `/products/${encodeURIComponent(text)}` : "/products");
-    setOpen(false);
+    navigate(finder.all);
+    finder.leave();
   };
 
   return (
@@ -47,16 +49,20 @@ const Header = () => {
           <NavLink to="/products">Shop</NavLink>
           <NavLink to="/collections">Collections</NavLink>
           <NavLink to="/about">About</NavLink>
-          <form className="headerSearch" role="search" onSubmit={search}>
-            <SearchIcon fontSize="small" />
-            <input
-              type="search"
-              placeholder="Search"
-              aria-label="Search products"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-            />
-          </form>
+          <div className="searchBox" {...finder.around}>
+            <form className="headerSearch" role="search" onSubmit={search}>
+              <SearchIcon fontSize="small" />
+              <input
+                type="search"
+                placeholder="Search"
+                aria-label="Search products"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                {...finder.field}
+              />
+            </form>
+            {finder.open && <Finds {...finder.finds} />}
+          </div>
         </nav>
 
         <div className="headerActions">
