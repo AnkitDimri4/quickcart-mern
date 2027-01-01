@@ -4,9 +4,7 @@
 # 🛒 QuickCart – MERN E-Commerce Application (Backend)
 
 QuickCart is a full-stack E-Commerce web application built using the **MERN Stack**.
-This repository currently contains the **Backend (Node.js + Express + MongoDB)** API for managing users, products, orders, authentication, and payments.
-
-Frontend will be pushed separately.
+This folder is its **server**: the API for people, products, collections, orders and payments. The website is in [`frontend`](../frontend), and the [main README](../README.md#architecture) shows how the two work together.
 
 ---
 
@@ -28,7 +26,9 @@ Frontend will be pushed separately.
 * Role-based Authorization (Admin/User)
 * Product Management (CRUD)
 * Order Management
-* Cart System
+* Payments checked with Stripe before an order is saved
+* Stock that goes down when an order is paid
+* Limits on wrong passwords, new accounts and the size of uploads
 * Secure Password Hashing (bcrypt)
 * Environment-based configuration
 * Error Handling Middleware
@@ -56,7 +56,7 @@ backend/
 
 ##  Environment Variables
 
-Create a `.env` file in the root directory and add:
+They go into `backend/.env`. The [main README](../README.md#run-it-on-your-own-computer) explains each one.
 
 ```
 PORT=4000
@@ -69,7 +69,14 @@ CLOUDINARY_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 
-STRIPE_SECRET_KEY=your_stripe_secret
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_API_KEY=your_stripe_publishable_key
+
+SMPT_HOST=your_mail_server
+SMPT_PORT=465
+SMPT_SERVICE=your_mail_service
+SMPT_MAIL=your_mail_address
+SMPT_PASSWORD=your_mail_password
 ```
 
 ---
@@ -114,21 +121,13 @@ An admin can add the ones that aren't there yet with **Add sample products** on 
 http://localhost:4000/api/v1
 ```
 
+Every address is listed in the [main README](../README.md#api).
+
 ---
 
 ##  Authentication
 
-This project uses **JWT (JSON Web Tokens)** for secure authentication and protected routes.
-
----
-
-##  Future Enhancements
-
-* Push frontend (React)
-* Add payment webhooks
-* Add product reviews
-* Admin dashboard analytics
-* Deploy on AWS / Render / Vercel
+A signed JWT travels in an httpOnly cookie. `middleware/auth.js` reads it, finds the person and checks their role. A new password makes older cookies useless.
 
 ---
 

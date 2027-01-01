@@ -10,6 +10,9 @@
 > **Live Frontend:** [https://quickcart-mern.vercel.app/](https://quickcart-mern.vercel.app/)
 > **Behind the counter:** [https://quickcart-mern.vercel.app/look-around](https://quickcart-mern.vercel.app/look-around) opens the back office without an account. Its orders and people are made up, and whatever you press only happens in your own browser.
 > **Server:** on Render. The website passes everything under `/api` on to it, so there's only one address to remember.
+
+**On this page:** [Before and now](#before-and-now) · [Features](#features) · [Tech stack](#tech-stack) · [Architecture](#architecture) · [How it works](#how-it-works) · [Data](#data) · [Safety](#safety) · [API](#api) · [Run it yourself](#run-it-on-your-own-computer) · [If the shop grows](#if-the-shop-grows)
+
 ---
 ## Before and now
 
@@ -111,7 +114,7 @@ Personal details in the old pictures are covered. The people in the new ones are
 
 ---
 
-##  Features
+## Features
 
 ### 👤 User Features
 
@@ -174,27 +177,279 @@ Personal details in the old pictures are covered. The people in the new ones are
 
 ---
 
-##  Tech Stack
+## Tech Stack
 
-### Frontend
+| Part | Built with |
+| --- | --- |
+| Website | React 18, Redux with Redux Thunk, React Router 6, Material UI, Axios, React Toastify |
+| Server | Node.js, Express 4, Mongoose |
+| Database | MongoDB Atlas |
+| Payments | Stripe (Payment Intents and card fields drawn by Stripe) |
+| Uploaded pictures | Cloudinary |
+| Emails | Nodemailer, over SMTP |
+| Sign-in | JWT in an httpOnly cookie, passwords hashed with bcrypt |
+| Hosting | Vercel for the website, Render for the server |
 
-* React.js
-* Redux + Redux Thunk
-* React Router DOM
-* Material UI
-* Axios
-* Stripe Payment Integration
-* React Toastify
+---
 
-### Backend
+## Architecture
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose ODM
-* JWT Authentication
-* Cloudinary Storage
-* Stripe Payment Gateway
+The website is a set of static files. Everything that changes comes from one server, and only that server talks to the database, to Cloudinary and to the mailbox.
+
+```mermaid
+flowchart TB
+  visitor(["Visitor's browser<br/>React and Redux"])
+
+  subgraph vercel["Vercel"]
+    files["Website files<br/>pages and sample pictures"]
+    cache["Cache for public lists"]
+  end
+
+  subgraph render["Render"]
+    api["Express server<br/>/api/v1"]
+  end
+
+  db[("MongoDB Atlas")]
+  cloud["Cloudinary<br/>uploaded pictures"]
+  stripe["Stripe<br/>card payments"]
+  mail["SMTP mailbox<br/>password links"]
+
+  visitor -->|"opens a page"| files
+  visitor -->|"/api requests"| cache
+  cache -->|"passes on"| api
+  api --> db
+  api --> cloud
+  api -->|"starts and checks payments"| stripe
+  api --> mail
+  visitor -->|"card details, never to the shop"| stripe
+```
+
+**Why it's built this way**
+
+* **One address.** The browser only talks to the shop's own address, and Vercel passes `/api` on to the server (`frontend/vercel.json`). So the sign-in cookie belongs to the shop itself, and Safari keeps it.
+* **Static where it can be, live where it has to be.** Product lists, categories and collections look the same to everyone, so Vercel keeps them for a minute. After that it shows the old list while it fetches the new one. The shop opens at once, even when the free server is asleep. Baskets, accounts and orders are never cached.
+* **One server, not many small ones.** A shop of this size doesn't need microservices. The code is split by subject instead, into products, collections, people, orders and payments.
+* **Small first visit.** The checkout, the back office and Stripe only load when they're opened.
+
+### What happens to a request
+
+```mermaid
+flowchart TB
+  A["Request"] --> B["CORS and<br/>safety headers"]
+  B --> C{"Needs an<br/>account?"}
+  C -->|"no"| F["Controller"]
+  C -->|"yes"| D["Read the cookie,<br/>find the person"]
+  D -->|"not signed in"| X["401"]
+  D --> E{"Admins only?"}
+  E -->|"no"| G["Read the form,<br/>up to its size limit"]
+  E -->|"yes, and not an admin"| Y["403"]
+  E -->|"yes, and an admin"| G
+  G -->|"too large"| Z["413"]
+  G --> F
+  F --> H["Mongoose checks<br/>every field"]
+  H --> I[("MongoDB")]
+  F -->|"something went wrong"| J["One error handler,<br/>plain words"]
+```
+
+Forms with pictures are read after the server knows who is asking. Signing up is the one exception, and its form has the small limit.
+
+---
+
+## How it works
+
+### Buying something
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant W as Website
+  participant S as Server
+  participant D as MongoDB
+  participant P as Stripe
+
+  C->>W: Presses Pay
+  W->>S: Which products, how many, size, colour, address
+  S->>D: Looks up the prices and the stock
+  alt A price has changed or something is sold out
+    S-->>W: 409, nothing is charged
+    W-->>C: Back to the basket, with the new price
+  else Everything is right
+    S->>P: Starts a payment for the server's own total
+    P-->>S: Client secret
+    S-->>W: Client secret
+    W->>P: Card details, straight to Stripe
+    P-->>W: Paid
+    W->>S: Save the order for this payment
+    S->>P: Is it really paid, and by this customer?
+    P-->>S: Yes, and this is what was bought
+    S->>D: Saves the order, then takes the stock down
+    S-->>W: The order
+    W-->>C: Order placed
+  end
+```
+
+The server never trusts the page with money:
+
+* The page says which products, how many, and which size and colour. The server looks up the prices, works out the total itself and checks the stock and the address, all before the card is charged.
+* The total is the products, 18% GST, and ₹200 shipping up to ₹1,000. Above that, shipping is free.
+* If a price has changed since something went into the basket, nothing is charged. The customer goes back to the basket and sees the new price.
+* An order is only saved after the server has asked Stripe whether it's paid, and only for the customer who paid. What was bought is read from the payment, not from the page.
+* One payment makes one order. If the connection drops after paying, the payment page finishes the order later without charging again.
+
+The code is in `backend/utils/checkout.js`, `backend/controllers/paymentController.js`, `backend/controllers/orderController.js` and `frontend/src/component/Cart/Payment.js`.
+
+### An order's life
+
+```mermaid
+stateDiagram-v2
+  [*] --> Processing: paid, stock goes down
+  Processing --> Shipped: packed and sent
+  Shipped --> Delivered: arrived
+  Processing --> Deleted: stock comes back
+  Delivered --> [*]
+  Deleted --> [*]
+```
+
+An order moves one step at a time. An admin can also delete orders that were already sent, but then the stock stays as it is.
+
+### Signing in
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant W as Website
+  participant S as Server
+  participant D as MongoDB
+
+  C->>W: Email and password
+  W->>S: POST /login
+  S->>S: Too many wrong tries? Then 429
+  S->>D: Finds the account
+  S->>S: bcrypt compares the password
+  S-->>W: Cookie that scripts can't read
+  W->>S: Later requests, with the cookie
+  S->>D: Is this account still there, and the cookie newer than its password?
+  S-->>W: The answer, or 401
+```
+
+* **A new password signs out every other device**, because older cookies stop working.
+* **A forgotten password** is replaced through a link by email. It works once, for 15 minutes, and only its hash is stored. The page gives the same answer whether the email has an account or not.
+
+### Searching
+
+The website loads one short list of everything in the shop (`GET /finds`) and searches it in the browser, so it answers on every letter. A word can be the start of a name, a brand, a category or a tag, and small typing mistakes are forgiven. The code is in `frontend/src/utils/finder.js`.
+
+### Looking around without an account
+
+On [/look-around](https://quickcart-mern.vercel.app/look-around) the whole shop runs in the visitor's own browser tab. `frontend/src/demo/desk.js` takes the server's place and answers every request with made-up orders and people, so nothing real can be seen or changed.
+
+---
+
+## Data
+
+```mermaid
+erDiagram
+  USER ||--o{ ORDER : places
+  USER }o--o{ PRODUCT : saves
+  ORDER ||--|{ ORDER_ITEM : holds
+  PRODUCT ||--o{ ORDER_ITEM : "is copied into"
+  PRODUCT ||--o{ REVIEW : has
+  USER ||--o{ REVIEW : writes
+  COLLECTION }o--o{ PRODUCT : groups
+
+  USER {
+    string name
+    string email "unique"
+    string password "bcrypt hash"
+    string role "user or admin"
+    list saved "up to 100 products"
+  }
+  PRODUCT {
+    string name
+    string category "one of 13"
+    number price
+    number oldPrice "only on offer"
+    number Stock
+    list sizes
+    list colors
+    list images
+  }
+  REVIEW {
+    number rating "1 to 5"
+    string comment
+    string answer "from the shop"
+  }
+  ORDER {
+    string orderStatus
+    number totalPrice
+    string paymentId "unique"
+    bool stockTaken
+    date paidAt
+  }
+  ORDER_ITEM {
+    string name
+    number price
+    number quantity
+    string size
+    string color
+  }
+  COLLECTION {
+    string slug "unique"
+    string name
+    number position
+    bool hidden
+  }
+```
+
+Reviews are kept inside their product, and order items inside their order. An order keeps its own copy of the name, price and picture, so it still reads right after a product changes.
+
+---
+
+## Safety
+
+| What could go wrong | What the shop does |
+| --- | --- |
+| Somebody changes a price on the page | The server uses its own prices, and checks with Stripe before it saves an order |
+| Somebody guesses passwords | An account closes for 15 minutes after 10 wrong tries from one address, or 50 from everywhere |
+| Somebody makes endless accounts | 20 new accounts from one address in 15 minutes, 200 in all |
+| Somebody floods a mailbox | 3 password links in 15 minutes |
+| Somebody sends huge uploads | Customers' forms can be 3 MB, the back office's 40 MB. Larger ones are refused before they fill the memory |
+| Somebody opens another person's order | The same "not found" answer as for an order that doesn't exist |
+| A script tries to read the sign-in cookie | It's httpOnly, so scripts can't |
+| A search tries to slip in a database query | Only known filters are read, and every value is checked |
+| Something else is sent as a picture | Only PNG, JPG, WebP, GIF and AVIF are taken, and files are skipped |
+
+Card numbers never reach the shop's server. The live shop uses Stripe's test mode, so no real money moves.
+
+---
+
+## API
+
+Every address starts with `/api/v1`.
+
+| Who | Method and address | What it does |
+| --- | --- | --- |
+| Everyone | `GET /products`, `/product/:id`, `/kinds`, `/finds` | Products with filters and pages, one product, the categories, the list for the search |
+| Everyone | `GET /collections`, `/collections/:slug` | The collections that can be seen |
+| Everyone | `GET /reviews?id=` | A product's reviews |
+| Everyone | `POST /register`, `POST /login`, `GET /logout` | New account, sign in, sign out |
+| Everyone | `POST /password/forgot`, `PUT /password/reset/:token` | A new password by email |
+| Customers | `GET /me`, `PUT /me/update`, `PUT /password/update` | Their own account |
+| Customers | `GET /me/saved`, `PUT` or `DELETE /me/saved/:id` | Saved products |
+| Customers | `GET /stripeapikey`, `POST /payment/process` | Start a payment |
+| Customers | `POST /order/new`, `GET /orders/me`, `GET /order/:id` | Save and see their own orders |
+| Customers | `PUT /review`, `DELETE /reviews` | Write, change or remove their own review |
+| Admins | `GET /admin/numbers` | The dashboard |
+| Admins | `GET /admin/products`, `POST /admin/product/new`, `PUT` or `DELETE /admin/product/:id` | Products |
+| Admins | `PUT /admin/product/:id/stock`, `PUT /admin/products/offer`, `POST /admin/products/samples` | Stock, offers, sample products |
+| Admins | `GET` or `POST /admin/collections`, `PUT /admin/collections/order`, `PUT` or `DELETE /admin/collections/:id` | Collections |
+| Admins | `GET /admin/orders`, `PUT` or `DELETE /admin/order/:id` | Orders |
+| Admins | `GET /admin/reviews`, `PUT /admin/reviews/:product/:id` | Reviews and the shop's answers |
+| Admins | `GET /admin/users`, `GET`, `PUT` or `DELETE /admin/user/:id` | People and their roles |
+
+Filters for `/products`: `keyword`, `category`, `price[gte]`, `price[lte]`, `ratings[gte]`, `offers=1`, `colours=1`, `sort` (`featured`, `newest`, `price-low`, `price-high`, `rating`) and `page`.
 
 ---
 
@@ -204,104 +459,83 @@ Personal details in the old pictures are covered. The people in the new ones are
 quickcart-mern
 │
 ├── frontend
-│   ├── public
-│   ├── src
-│   │   ├── actions
-│   │   ├── reducers
-│   │   ├── demo          (the made-up shop for a look around)
-│   │   ├── components
-│   │   │   ├── Admin
-│   │   │   ├── Cart
-│   │   │   ├── Home
-│   │   │   ├── Product
-│   │   │   ├── User
-│   │   │   └── layout
-│   │   ├── store.js
-│   │   ├── axios.js
-│   │   └── App.js
+│   ├── public/shop       pictures of the sample products
+│   ├── vercel.json       passes /api on to the server, and caches public lists
+│   └── src
+│       ├── component     pages and their parts
+│       │   ├── Admin     the back office
+│       │   ├── Cart      basket, address, payment
+│       │   ├── Collection, Home, Order, Product, User
+│       │   ├── Route     pages only for signed-in people or admins
+│       │   └── layout    header, footer, about, contact
+│       ├── actions       what can happen (Redux)
+│       ├── reducers      what the shop remembers (Redux)
+│       ├── demo          the made-up shop for a look around
+│       ├── utils         search, totals, pictures, shared hooks
+│       ├── axiosIn.js    every request to the server
+│       ├── store.js
+│       └── App.js        every page's address
 │
 ├── backend
-│   ├── controllers
-│   ├── middleware
-│   ├── models
-│   ├── routes
-│   ├── utils
+│   ├── config            the database connection
+│   ├── routes            addresses, and who may use them
+│   ├── controllers       what each address does
+│   ├── middleware        sign-in, roles, errors
+│   ├── models            the data and its rules
+│   ├── utils             checkout sums, limits, pictures, emails
+│   ├── seed.js           sample products and collections
 │   ├── app.js
 │   └── server.js
+│
+└── docs                  style guide and pictures
 ```
 
 ---
 
-## Authentication Flow
+## Run it on your own computer
 
-```
-React Frontend
-     ↓
-Axios API Calls
-     ↓
-Express Backend Authentication
-     ↓
-JWT Cookie Token
-     ↓
-Redux Global State Update
-```
+You need Node.js 20.19 or newer, a MongoDB database, and free accounts at Stripe (use its test keys) and Cloudinary.
 
----
-
-## Payment Integration
-
-Paying is by card, with Stripe. The server never trusts the page with money:
-
-* The page says which products, how many, and which size and colour. The server looks up the prices, works out the total itself and checks the stock and the address, all before the card is charged.
-* If a price has changed since something went into the basket, nothing is charged. The customer goes back to the basket and sees the new price.
-* An order is only saved after the server has asked Stripe whether it's paid, and only for the customer who paid. What was bought is read from the payment, not from the page.
-* One payment makes one order. If the connection drops after paying, the payment page finishes the order later without charging again.
-* What was bought then leaves the basket.
-
-The code is in `backend/utils/checkout.js`, `backend/controllers/paymentController.js`, `backend/controllers/orderController.js` and `frontend/src/component/Cart/Payment.js`.
-
----
-
-## Environment Variables
-
-### Frontend `.env`
-
-Only needed on your own computer. The live site asks its own address, and `frontend/vercel.json` passes that on to the
-server. Safari only keeps the sign-in cookie that way. A new server address goes into that file.
-
-```
-REACT_APP_API_URL=https://your-backend-url.onrender.com
-REACT_APP_STRIPE_KEY=your_stripe_key
-```
-
-### Backend `.env`
-
-```
-PORT=4000
-DB_URI=database_connection_string
-JWT_SECRET=secret_key
-COOKIE_EXPIRE=7
-CLOUDINARY_NAME=xxx
-CLOUDINARY_API_KEY=xxx
-CLOUDINARY_API_SECRET=xxx
-STRIPE_SECRET_KEY=xxx
-```
-
-⚠ Never push `.env` files to GitHub.
-
----
-
-## Installation
-
-### Clone Repository
+**1. Get the code**
 
 ```bash
 git clone https://github.com/AnkitDimri4/quickcart-mern.git
+cd quickcart-mern
 ```
 
-### Install Dependencies
+**2. Settings for the server**, in `backend/.env`
 
-Frontend:
+| Name | What it is |
+| --- | --- |
+| `PORT` | `4000` |
+| `DB_URI` | The address of your MongoDB database |
+| `JWT_SECRET` | A long random text that signs the cookies |
+| `JWT_EXPIRE` | How long a sign-in lasts, such as `7d` |
+| `COOKIE_EXPIRE` | The same in days, such as `7` |
+| `CLOUDINARY_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | For uploaded pictures |
+| `STRIPE_SECRET_KEY` | Stripe's secret test key |
+| `STRIPE_API_KEY` | Stripe's publishable test key. The website asks the server for it |
+| `SMPT_HOST`, `SMPT_PORT`, `SMPT_SERVICE`, `SMPT_MAIL`, `SMPT_PASSWORD` | The mailbox that sends password links. The names are spelled this way in the code |
+
+**3. Settings for the website**, in `frontend/.env`
+
+```
+REACT_APP_API_URL=http://localhost:4000
+```
+
+The live site doesn't need this one. It asks its own address, and `frontend/vercel.json` passes that on. A new server address goes into that file.
+
+**4. Start the server**
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+A new, empty database gets 70 sample products and 8 collections by itself.
+
+**5. Start the website**, in a second terminal
 
 ```bash
 cd frontend
@@ -309,13 +543,22 @@ npm install --legacy-peer-deps
 npm start
 ```
 
-Backend:
+It opens at `http://localhost:3000`.
 
-```bash
-cd backend
-npm install
-npm run dev
-```
+**6. Get into the back office.** Make an account on the website, then change its `role` from `user` to `admin` in the `users` collection of your database. After that you can give others the key on the People page.
+
+⚠ Never push `.env` files to GitHub. The `.gitignore` leaves them out.
+
+---
+
+## If the shop grows
+
+In this order:
+
+1. A server that never sleeps.
+2. Stripe webhooks, so an order is saved even if the customer never comes back to the page after paying.
+3. Holding the stock while somebody pays, so two people can't buy the last one.
+4. A second copy of the server. The limits on tries then move out of its memory into a shared store.
 
 ---
 
