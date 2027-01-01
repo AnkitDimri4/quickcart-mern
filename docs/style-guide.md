@@ -192,6 +192,7 @@ A new kind of page gets a new sign:
 | Logo, trolley | `layout/Logo.js`, `layout/CartIcon.js` | See part 12 |
 | Footer | `layout/Footer/Footer.js` | One full screen at the end of every page: the lit shopfront and the links. The header slides away there, and comes back when you scroll up or tab into it |
 | Things that swing | `utils/useSway.js` | Whatever has `data-sway` inside the box swings when the pointer brushes past, and a little when the page scrolls |
+| Search sheet | `layout/Finds.js`, `utils/useFinder.js`, `utils/finder.js` | Drops from a search field while you type. The magnifying glass of the search page lies on the row you point at, which is yellow. On a phone it's a part of the page, without the glass |
 | Shop window | `Home/ShopWindow.js` | One window from flat pictures standing at their real depth |
 | Belt | `Admin/PackLine.js` | The orders that wait longest, as cartons with their things looking out. Marked as sent, a carton closes and rolls away |
 | Stock shelf | `Admin/NearlyGone.js` | As many pictures behind each other as there are left, and a place to add what has arrived |

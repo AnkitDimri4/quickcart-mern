@@ -6,7 +6,7 @@
   ],
   "headers": [
     {
-      "source": "/api/v1/(products|kinds|collections|collections/.*|product/.*)",
+      "source": "/api/v1/(products|kinds|finds|collections|collections/.*|product/.*)",
       "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "1" }]
     },
     {

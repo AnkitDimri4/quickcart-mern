@@ -1,0 +1,246 @@
+/* A sheet under the search field: a magnifying glass on the left, and what it can lie on. The header's menu has rules of its
+   own for links, so these name the sheet too. */
+.finds {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  width: min(800px, calc(100vw - 230px)); /* the basket and the account stand to the right of the field */
+  max-height: calc(100svh - var(--head) - 20px);
+  overflow: hidden auto;
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  animation: findsIn 0.28s var(--ease);
+}
+
+.finds:not(:has(.findsGlass)) {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(460px, calc(100vw - 48px));
+}
+
+@keyframes findsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* ---- The glass ---- */
+.findsGlass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  overflow: hidden;
+  border-right: 1.5px solid var(--text);
+  background: var(--raised);
+}
+
+.findsGlass > span {
+  position: relative;
+  z-index: 1;
+  width: 212px;
+  aspect-ratio: 1;
+  margin: -46px 20px 0 0;
+  overflow: hidden;
+  border: 9px solid var(--text);
+  border-radius: 50%;
+  background: center / cover;
+}
+
+/* A little light on the glass */
+.findsGlass > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5), transparent 34%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.findsGlass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.16;
+  animation: lookCloser 0.5s var(--ease);
+}
+
+@keyframes lookCloser {
+  from {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Its handle */
+.findsGlass::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 23px);
+  left: calc(50% - 10px);
+  width: 124px;
+  height: 27px;
+  border: 5px solid var(--text);
+  border-radius: 14px;
+  background: var(--tag);
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(46deg) translateX(104px);
+}
+
+.findsGlass .priceTag {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  bottom: 26px;
+  font-size: 1.35rem;
+  rotate: -3deg;
+}
+
+/* ---- The list ---- */
+.findsList {
+  padding: 8px 0;
+}
+
+.findsSaid {
+  padding: 12px 18px 8px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.findsPlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px 10px;
+}
+
+.finds .findsPlaces a {
+  padding: 6px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  font: 600 1rem/1.3 var(--body);
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.finds .findsPlaces a:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: #fff;
+}
+
+.findsPlaces small {
+  margin-left: 7px;
+  color: inherit;
+  font-size: 0.86em;
+  opacity: 0.75;
+}
+
+.finds .find {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 18px 7px 16px;
+  border: 0;
+  font: 400 1rem/1.2 var(--body);
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.find img {
+  width: 48px;
+  height: 60px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.find strong {
+  display: block;
+  overflow: hidden;
+  font-size: 1.24rem;
+  font-weight: 720;
+  font-stretch: 78%;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.find mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline 2.5px var(--green);
+  text-underline-offset: 3px;
+}
+
+.find small {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+.find > b {
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.finds .find[aria-selected="true"],
+.finds .find:hover {
+  background: var(--tag);
+  color: var(--text);
+}
+
+.find[aria-selected="true"] small,
+.find:hover small {
+  color: inherit;
+}
+
+.finds .findAll {
+  display: block;
+  padding: 13px 18px;
+  font-weight: 640;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---- In the phone's menu and on the search page it's a part of the page, without the glass ---- */
+.formCard .finds {
+  position: static;
+  grid-template-columns: minmax(0, 1fr);
+  width: auto;
+  max-height: none;
+}
+
+.formCard .findsGlass {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .finds,
+  .finds:not(:has(.findsGlass)) {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    width: auto;
+    max-height: none;
+  }
+
+  .findsGlass {
+    display: none;
+  }
+
+  /* While it answers, the menu's large words make room */
+  .siteNav:has(.finds) > a {
+    display: none;
+  }
+
+  .siteNav .finds {
+    margin-top: 14px;
+  }
+}
